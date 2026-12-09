@@ -650,14 +650,64 @@ kinds:
   skip: "org-wide: the admin notifications a whole administrator role gets, the admin's included"
 - kind: UserSubscription
   skip: "subscribes or unsubscribes a user to admin notifications; the only user who gets them is the admin"
+# Two custom authorization servers made for the run; the first trusts the
+# second.
 - kind: TrustedServer
-  skip: "not yet written: needs two custom authorization servers made for the run, the second named by the first's ID"
+  replaceSample: true
+  before:
+  - method: POST
+    path: /api/v1/authorizationServers
+    body: {name: "{{name}}-trusting", audiences: ["api://{{name}}-trusting"]}
+    save: {tsFirst: id}
+  - method: POST
+    path: /api/v1/authorizationServers
+    body: {name: "{{name}}-trusted", audiences: ["api://{{name}}-trusted"]}
+    save: {tsSecond: id}
+  after:
+  - {method: POST, path: "/api/v1/authorizationServers/{{var:tsFirst}}/lifecycle/deactivate", ok: [404]}
+  - {method: DELETE, path: "/api/v1/authorizationServers/{{var:tsFirst}}", ok: [404]}
+  - {method: POST, path: "/api/v1/authorizationServers/{{var:tsSecond}}/lifecycle/deactivate", ok: [404]}
+  - {method: DELETE, path: "/api/v1/authorizationServers/{{var:tsSecond}}", ok: [404]}
+  spec: {authserverid: "{{var:tsFirst}}", associatedserverid: "{{var:tsSecond}}"}
+  noUpdate: a trust cannot be changed, only made again
 - kind: IdentitySourceGroupMembership
   skip: "needs a custom identity source (Okta's Identity Source API), which the Integrator org has none of"
+# An OIDC web app made for the run, with no client secret and no assignments.
 - kind: AppOauthRedirectUri
-  skip: "not yet written: needs an OIDC app made for the run, whose ID the kind's appId takes"
+  replaceSample: true
+  before:
+  - method: POST
+    path: /api/v1/apps
+    body:
+      name: oidc_client
+      label: "{{name}}-app"
+      signOnMode: OPENID_CONNECT
+      credentials: {oauthClient: {token_endpoint_auth_method: private_key_jwt}}
+      settings: {oauthClient: {grant_types: [authorization_code], response_types: [code], application_type: web, jwks_uri: "https://www.example.com/{{name}}/jwks", redirect_uris: ["https://www.example.com/{{name}}/base"], post_logout_redirect_uris: ["https://www.example.com/{{name}}/base-logout"]}}
+    save: {aoruApp: id}
+  after:
+  - {method: POST, path: "/api/v1/apps/{{var:aoruApp}}/lifecycle/deactivate", ok: [404]}
+  - {method: DELETE, path: "/api/v1/apps/{{var:aoruApp}}", ok: [404]}
+  spec: {appid: "{{var:aoruApp}}", uri: "https://www.example.com/{{name}}/callback"}
+  noUpdate: the URI is the entry itself; another URI is another entry
+# An OIDC web app made for the run, with no client secret and no assignments.
 - kind: AppOauthPostLogoutRedirectUri
-  skip: "not yet written: needs an OIDC app made for the run, whose ID the kind's appId takes"
+  replaceSample: true
+  before:
+  - method: POST
+    path: /api/v1/apps
+    body:
+      name: oidc_client
+      label: "{{name}}-app"
+      signOnMode: OPENID_CONNECT
+      credentials: {oauthClient: {token_endpoint_auth_method: private_key_jwt}}
+      settings: {oauthClient: {grant_types: [authorization_code], response_types: [code], application_type: web, jwks_uri: "https://www.example.com/{{name}}/jwks", redirect_uris: ["https://www.example.com/{{name}}/base"], post_logout_redirect_uris: ["https://www.example.com/{{name}}/base-logout"]}}
+    save: {aopuApp: id}
+  after:
+  - {method: POST, path: "/api/v1/apps/{{var:aopuApp}}/lifecycle/deactivate", ok: [404]}
+  - {method: DELETE, path: "/api/v1/apps/{{var:aopuApp}}", ok: [404]}
+  spec: {appid: "{{var:aopuApp}}", uri: "https://www.example.com/{{name}}/logout"}
+  noUpdate: the URI is the entry itself; another URI is another entry
 - kind: AppSamlAppSettings
   skip: "settings.app holds a catalog SAML app's own settings (a preconfigured app such as Amazon AWS); not yet tried whether the Integrator org takes such an app, and a custom SAML app has none to set"
 - kind: Device

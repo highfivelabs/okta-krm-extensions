@@ -86,14 +86,14 @@
       "body": "{\"members\":[\"rehearsal-arcaIssuer/api/v1/groups/280000035\"],\"role\":280000037}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_links\":{}}\n"
+      "response": "{\"_links\":{},\"id\":\"example-id\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v1/iam/resource-sets/280000036/bindings/280000037",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"_links\":{}}\n"
+      "response": "{\"_links\":{},\"id\":\"example-id\"}\n"
     },
     {
       "method": "DELETE",

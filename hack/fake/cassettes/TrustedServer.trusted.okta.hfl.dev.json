@@ -43,42 +43,84 @@
     "rsGroup": 280000002,
     "thBrand": 280000023,
     "thTheme": "rehearsal-thTheme",
+    "tsFirst": 280000053,
+    "tsSecond": 280000054,
     "uarUser": 280000028
   },
   "interactions": [
     {
+      "method": "POST",
+      "path": "/api/v1/authorizationServers",
+      "body": "{\"audiences\":[\"api://{{name}}-trusting\"],\"name\":\"{{name}}-trusting\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"audiences\":[\"api://{{name}}-trusting\"],\"id\":280000053,\"name\":\"{{name}}-trusting\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/authorizationServers",
+      "body": "{\"audiences\":[\"api://{{name}}-trusted\"],\"name\":\"{{name}}-trusted\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"audiences\":[\"api://{{name}}-trusted\"],\"id\":280000054,\"name\":\"{{name}}-trusted\"}\n"
+    },
+    {
       "method": "GET",
-      "path": "/api/v1/authorizationServers/example-authServerId/associatedServers?trusted=true",
+      "path": "/api/v1/authorizationServers/280000053/associatedServers?trusted=true",
       "status": 200,
       "contentType": "application/json",
       "response": "[]\n"
     },
     {
       "method": "POST",
-      "path": "/api/v1/authorizationServers/example-authServerId/associatedServers",
-      "body": "{\"trusted\":[\"example-associatedServerId\"]}",
+      "path": "/api/v1/authorizationServers/280000053/associatedServers",
+      "body": "{\"trusted\":[\"280000054\"]}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_links\":{},\"accessTokenEncryptedResponseAlgorithm\":\"{{redacted}}\",\"audiences\":[],\"created\":\"2000-01-01T00:00:00Z\",\"credentials\":{},\"description\":\"example-description\",\"id\":\"example-associatedServerId\",\"issuer\":\"example-issuer\",\"issuerMode\":\"example-issuerMode\",\"jwks\":{},\"jwks_uri\":\"example-jwks-uri\",\"lastUpdated\":\"2000-01-01T00:00:00Z\",\"name\":\"example-name\",\"status\":\"example-status\",\"trusted\":[\"example-associatedServerId\"]}"
+      "response": "{\"_links\":{},\"accessTokenEncryptedResponseAlgorithm\":\"{{redacted}}\",\"audiences\":[],\"created\":\"2000-01-01T00:00:00Z\",\"credentials\":{},\"description\":\"example-description\",\"id\":\"280000054\",\"issuer\":\"example-issuer\",\"issuerMode\":\"example-issuerMode\",\"jwks\":{},\"jwks_uri\":\"example-jwks-uri\",\"lastUpdated\":\"2000-01-01T00:00:00Z\",\"name\":\"example-name\",\"status\":\"example-status\",\"trusted\":[\"280000054\"]}"
     },
     {
       "method": "GET",
-      "path": "/api/v1/authorizationServers/example-authServerId/associatedServers?trusted=true",
+      "path": "/api/v1/authorizationServers/280000053/associatedServers?trusted=true",
       "status": 200,
       "contentType": "application/json",
-      "response": "[{\"id\":\"example-associatedServerId\",\"trusted\":[\"example-associatedServerId\"]}]\n"
+      "response": "[{\"id\":\"280000054\",\"trusted\":[\"280000054\"]}]\n"
     },
     {
       "method": "DELETE",
-      "path": "/api/v1/authorizationServers/example-authServerId/associatedServers/example-associatedServerId",
+      "path": "/api/v1/authorizationServers/280000053/associatedServers/280000054",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/api/v1/authorizationServers/example-authServerId/associatedServers?trusted=true",
+      "path": "/api/v1/authorizationServers/280000053/associatedServers?trusted=true",
       "status": 200,
       "contentType": "application/json",
       "response": "[]\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/authorizationServers/280000053/lifecycle/deactivate",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000055}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/authorizationServers/280000053",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/authorizationServers/280000054/lifecycle/deactivate",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000056}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/authorizationServers/280000054",
+      "status": 204
     }
   ]
 }

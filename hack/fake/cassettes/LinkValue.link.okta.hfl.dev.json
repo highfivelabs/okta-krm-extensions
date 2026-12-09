@@ -7,6 +7,8 @@
     "agaGroup": 280000004,
     "aoasApp": 280000047,
     "aoasIssuer": "rehearsal-aoasIssuer",
+    "aopuApp": 280000059,
+    "aoruApp": 280000057,
     "apaApp": 280000043,
     "apaPolicy": 280000044,
     "arcaIssuer": "rehearsal-arcaIssuer",
@@ -36,9 +38,9 @@
     "gmUser": 280000052,
     "grGroup": 280000026,
     "grlGroup": 280000027,
-    "lvA": 280000055,
-    "lvB": 280000056,
-    "lvPrimary": 280000054,
+    "lvA": 280000063,
+    "lvB": 280000064,
+    "lvPrimary": 280000062,
     "orgId": 280000001,
     "prGroup": 280000010,
     "prPolicy": 280000009,
@@ -46,6 +48,8 @@
     "rsGroup": 280000002,
     "thBrand": 280000023,
     "thTheme": "rehearsal-thTheme",
+    "tsFirst": 280000053,
+    "tsSecond": 280000054,
     "uarUser": 280000028
   },
   "interactions": [
@@ -55,7 +59,7 @@
       "body": "{\"associated\":{\"description\":\"hfl-live\",\"name\":\"{{name_}}_lr\",\"title\":\"Report\",\"type\":\"USER\"},\"primary\":{\"description\":\"hfl-live\",\"name\":\"{{name_}}_lm\",\"title\":\"Manager\",\"type\":\"USER\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"associated\":{\"description\":\"hfl-live\",\"name\":\"{{name_}}_lr\",\"title\":\"Report\",\"type\":\"USER\"},\"id\":280000053,\"primary\":{\"description\":\"hfl-live\",\"name\":\"{{name_}}_lm\",\"title\":\"Manager\",\"type\":\"USER\"}}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"associated\":{\"description\":\"hfl-live\",\"name\":\"{{name_}}_lr\",\"title\":\"Report\",\"type\":\"USER\"},\"id\":280000061,\"primary\":{\"description\":\"hfl-live\",\"name\":\"{{name_}}_lm\",\"title\":\"Manager\",\"type\":\"USER\"}}\n"
     },
     {
       "method": "POST",
@@ -63,7 +67,7 @@
       "body": "{\"profile\":{\"email\":\"{{name}}-p@example.com\",\"firstName\":\"hfl\",\"lastName\":\"live\",\"login\":\"{{name}}-p@example.com\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000054,\"profile\":{\"email\":\"{{name}}-p@example.com\",\"firstName\":\"hfl\",\"lastName\":\"live\",\"login\":\"{{name}}-p@example.com\"}}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000062,\"profile\":{\"email\":\"{{name}}-p@example.com\",\"firstName\":\"hfl\",\"lastName\":\"live\",\"login\":\"{{name}}-p@example.com\"}}\n"
     },
     {
       "method": "POST",
@@ -71,7 +75,7 @@
       "body": "{\"profile\":{\"email\":\"{{name}}-a@example.com\",\"firstName\":\"hfl\",\"lastName\":\"live\",\"login\":\"{{name}}-a@example.com\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000055,\"profile\":{\"email\":\"{{name}}-a@example.com\",\"firstName\":\"hfl\",\"lastName\":\"live\",\"login\":\"{{name}}-a@example.com\"}}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000063,\"profile\":{\"email\":\"{{name}}-a@example.com\",\"firstName\":\"hfl\",\"lastName\":\"live\",\"login\":\"{{name}}-a@example.com\"}}\n"
     },
     {
       "method": "POST",
@@ -79,81 +83,81 @@
       "body": "{\"profile\":{\"email\":\"{{name}}-b@example.com\",\"firstName\":\"hfl\",\"lastName\":\"live\",\"login\":\"{{name}}-b@example.com\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000056,\"profile\":{\"email\":\"{{name}}-b@example.com\",\"firstName\":\"hfl\",\"lastName\":\"live\",\"login\":\"{{name}}-b@example.com\"}}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000064,\"profile\":{\"email\":\"{{name}}-b@example.com\",\"firstName\":\"hfl\",\"lastName\":\"live\",\"login\":\"{{name}}-b@example.com\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/api/v1/users/280000054/linkedObjects/{{name_}}_lr",
+      "path": "/api/v1/users/280000062/linkedObjects/{{name_}}_lr",
       "status": 200,
       "contentType": "application/json",
       "response": "[]\n"
     },
     {
       "method": "PUT",
-      "path": "/api/v1/users/280000055/linkedObjects/{{name_}}_lm/280000054",
+      "path": "/api/v1/users/280000063/linkedObjects/{{name_}}_lm/280000062",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"userId\":\"280000055\"}\n"
+      "response": "{\"userId\":\"280000063\"}\n"
     },
     {
       "method": "PUT",
-      "path": "/api/v1/users/280000056/linkedObjects/{{name_}}_lm/280000054",
+      "path": "/api/v1/users/280000064/linkedObjects/{{name_}}_lm/280000062",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"userId\":\"280000056\"}\n"
+      "response": "{\"userId\":\"280000064\"}\n"
     },
     {
       "method": "GET",
-      "path": "/api/v1/users/280000054/linkedObjects/{{name_}}_lr",
+      "path": "/api/v1/users/280000062/linkedObjects/{{name_}}_lr",
       "status": 200,
       "contentType": "application/json",
-      "response": "[{\"_links\":{\"self\":{\"href\":\"/280000055\"}}},{\"_links\":{\"self\":{\"href\":\"/280000056\"}}}]\n"
+      "response": "[{\"_links\":{\"self\":{\"href\":\"/280000063\"}}},{\"_links\":{\"self\":{\"href\":\"/280000064\"}}}]\n"
     },
     {
       "method": "DELETE",
-      "path": "/api/v1/users/280000055/linkedObjects/{{name_}}_lm",
+      "path": "/api/v1/users/280000063/linkedObjects/{{name_}}_lm",
       "status": 204
     },
     {
       "method": "DELETE",
-      "path": "/api/v1/users/280000056/linkedObjects/{{name_}}_lm",
+      "path": "/api/v1/users/280000064/linkedObjects/{{name_}}_lm",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/api/v1/users/280000054/linkedObjects/{{name_}}_lr",
+      "path": "/api/v1/users/280000062/linkedObjects/{{name_}}_lr",
       "status": 200,
       "contentType": "application/json",
       "response": "[]\n"
     },
     {
       "method": "DELETE",
-      "path": "/api/v1/users/280000055",
+      "path": "/api/v1/users/280000063",
       "status": 204
     },
     {
       "method": "DELETE",
-      "path": "/api/v1/users/280000055",
+      "path": "/api/v1/users/280000063",
       "status": 204
     },
     {
       "method": "DELETE",
-      "path": "/api/v1/users/280000056",
+      "path": "/api/v1/users/280000064",
       "status": 204
     },
     {
       "method": "DELETE",
-      "path": "/api/v1/users/280000056",
+      "path": "/api/v1/users/280000064",
       "status": 204
     },
     {
       "method": "DELETE",
-      "path": "/api/v1/users/280000054",
+      "path": "/api/v1/users/280000062",
       "status": 204
     },
     {
       "method": "DELETE",
-      "path": "/api/v1/users/280000054",
+      "path": "/api/v1/users/280000062",
       "status": 204
     },
     {

@@ -7,6 +7,8 @@
     "agaGroup": 280000004,
     "aoasApp": 280000047,
     "aoasIssuer": "rehearsal-aoasIssuer",
+    "aopuApp": 280000059,
+    "aoruApp": 280000057,
     "apaApp": 280000043,
     "apaPolicy": 280000044,
     "arcaIssuer": "rehearsal-arcaIssuer",
@@ -43,6 +45,8 @@
     "rsGroup": 280000002,
     "thBrand": 280000023,
     "thTheme": "rehearsal-thTheme",
+    "tsFirst": 280000053,
+    "tsSecond": 280000054,
     "uarUser": 280000028
   },
   "interactions": [
