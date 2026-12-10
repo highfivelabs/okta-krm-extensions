@@ -653,23 +653,8 @@ kinds:
 # Two custom authorization servers made for the run; the first trusts the
 # second.
 - kind: TrustedServer
-  replaceSample: true
-  before:
-  - method: POST
-    path: /api/v1/authorizationServers
-    body: {name: "{{name}}-trusting", audiences: ["api://{{name}}-trusting"]}
-    save: {tsFirst: id}
-  - method: POST
-    path: /api/v1/authorizationServers
-    body: {name: "{{name}}-trusted", audiences: ["api://{{name}}-trusted"]}
-    save: {tsSecond: id}
-  after:
-  - {method: POST, path: "/api/v1/authorizationServers/{{var:tsFirst}}/lifecycle/deactivate", ok: [404]}
-  - {method: DELETE, path: "/api/v1/authorizationServers/{{var:tsFirst}}", ok: [404]}
-  - {method: POST, path: "/api/v1/authorizationServers/{{var:tsSecond}}/lifecycle/deactivate", ok: [404]}
-  - {method: DELETE, path: "/api/v1/authorizationServers/{{var:tsSecond}}", ok: [404]}
-  spec: {authserverid: "{{var:tsFirst}}", associatedserverid: "{{var:tsSecond}}"}
-  noUpdate: a trust cannot be changed, only made again
+  skip: "trusted servers: the Integrator org answers 401 E0000015 (not in its SKU)"
+
 - kind: IdentitySourceGroupMembership
   skip: "needs a custom identity source (Okta's Identity Source API), which the Integrator org has none of"
 # An OIDC web app made for the run, with no client secret and no assignments.

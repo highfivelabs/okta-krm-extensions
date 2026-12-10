@@ -71,7 +71,7 @@ kinds:
   serverFields:
     _links: {}
     id: example-id
-  readiness: fake
+  readiness: live
 - kind: AdminRoleGroupTarget
   group: admin.okta.hfl.dev
   version: v1alpha1
@@ -113,7 +113,7 @@ kinds:
     objectClass: []
     profile: {}
     type: example-type
-  readiness: fake
+  readiness: live
 - kind: AgentPoolUpdate
   group: agent.okta.hfl.dev
   version: v1alpha1
@@ -245,7 +245,7 @@ kinds:
     status: example-status
     universalLogout: ACTIVE
     visibility: {}
-  readiness: fake
+  readiness: live
 - kind: Application
   group: application.okta.hfl.dev
   version: v1alpha1
@@ -452,7 +452,7 @@ kinds:
     source: ADMIN
     status: ACTIVE
     userId: 00u5t60iloOHN9pBi0h7
-  readiness: fake
+  readiness: live
 - kind: AppOauthPostLogoutRedirectUri
   group: app.okta.hfl.dev
   version: v1alpha1
@@ -479,7 +479,7 @@ kinds:
   sample:
     appid: example-appId-holder
     uri: example-uri
-  readiness: fake
+  readiness: live
 - kind: AppOauthRedirectUri
   group: app.okta.hfl.dev
   version: v1alpha1
@@ -506,7 +506,7 @@ kinds:
   sample:
     appid: example-appId-holder
     uri: example-uri
-  readiness: fake
+  readiness: live
 - kind: ClientRoleAssignment
   group: client.okta.hfl.dev
   version: v1alpha1
@@ -553,7 +553,7 @@ kinds:
     label: example-label
     lastUpdated: '2000-01-01T00:00:00Z'
     status: example-status
-  readiness: fake
+  readiness: live
 - kind: Policy
   group: policy.okta.hfl.dev
   version: v1alpha1
@@ -1755,7 +1755,7 @@ kinds:
     statusChanged: '2000-01-01T00:00:00Z'
     transitioningToStatus: ACTIVE
     type: {}
-  readiness: fake
+  readiness: live
 - kind: GroupOwner
   group: group.okta.hfl.dev
   version: v1alpha1
@@ -3554,7 +3554,7 @@ kinds:
     associatedUserIds:
     - example-user-id-1
     - example-user-id-2
-  readiness: fake
+  readiness: live
 - kind: RequestSequence
   group: request.okta.hfl.dev
   version: v1alpha1

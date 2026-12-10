@@ -1,0 +1,76 @@
+{
+  "recorded": "2026-12-10T00:45:41Z",
+  "target": "Okta Integrator org",
+  "vars": {
+    "aoasApp": "{{id:1}}",
+    "aoasIssuer": "{{baseURL}}",
+    "apaApp": "0oa1asqnwf69KScmd698",
+    "apaPolicy": "rst1asqkyyvVZdcAV698",
+    "arcaIssuer": "{{baseURL}}",
+    "arcaMember": "00g1asqov03bz5K4c698",
+    "arcaOrg": "{{redacted}}",
+    "arcaRS": "iam1asqoncc6vTlNr698",
+    "arcaRole": "cr01asqpp03uk2oFA698",
+    "arcaTarget": "00g1asqqofpFRgrZa698",
+    "argGroup": "00g1asqn02vFIjBdj698",
+    "argKeep": "00g1asqquissIlqYz698",
+    "argRole": "I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA",
+    "argUser": "00u1asqllankLaNsh698"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/.well-known/openid-configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"authorization_endpoint\":\"{{redacted}}\",\"backchannel_authentication_request_signing_alg_values_supported\":[\"HS256\",\"HS384\",\"HS512\",\"RS256\",\"RS384\",\"RS512\",\"ES256\",\"ES384\",\"ES512\"],\"backchannel_token_delivery_modes_supported\":[\"poll\"],\"claims_supported\":[\"iss\",\"ver\",\"sub\",\"aud\",\"iat\",\"exp\",\"jti\",\"auth_time\",\"amr\",\"idp\",\"nonce\",\"name\",\"nickname\",\"preferred_username\",\"given_name\",\"middle_name\",\"family_name\",\"email\",\"email_verified\",\"profile\",\"zoneinfo\",\"locale\",\"address\",\"phone_number\",\"picture\",\"website\",\"gender\",\"birthdate\",\"updated_at\",\"at_hash\",\"c_hash\"],\"client_id_metadata_document_supported\":true,\"code_challenge_methods_supported\":[\"S256\"],\"device_authorization_endpoint\":\"{{redacted}}\",\"dpop_signing_alg_values_supported\":[\"RS256\",\"RS384\",\"RS512\",\"ES256\",\"ES384\",\"ES512\"],\"end_session_endpoint\":\"{{baseURL}}/oauth2/v1/logout\",\"grant_types_supported\":[\"authorization_code\",\"implicit\",\"refresh_token\",\"password\",\"urn:ietf:params:oauth:grant-type:device_code\",\"urn:openid:params:grant-type:ciba\",\"urn:okta:params:oauth:grant-type:otp\",\"http://auth0.com/oauth/grant-type/mfa-otp\",\"urn:okta:params:oauth:grant-type:oob\",\"http://auth0.com/oauth/grant-type/mfa-oob\",\"urn:ietf:params:oauth:grant-type:token-exchange\"],\"id_token_encryption_alg_values_supported\":[\"RSA-OAEP-256\",\"RSA-OAEP-384\",\"RSA-OAEP-512\"],\"id_token_encryption_enc_values_supported\":[\"A256GCM\"],\"id_token_signing_alg_values_supported\":[\"RS256\"],\"identity_chaining_requested_token_types_supported\":[\"{{redacted}}\"],\"introspection_endpoint\":\"{{baseURL}}/oauth2/v1/introspect\",\"introspection_endpoint_auth_methods_supported\":[\"client_secret_basic\",\"client_secret_post\",\"client_secret_jwt\",\"private_key_jwt\",\"none\"],\"issuer\":\"{{baseURL}}\",\"jwks_uri\":\"{{baseURL}}/oauth2/v1/keys\",\"pushed_authorization_request_endpoint\":\"{{redacted}}\",\"registration_endpoint\":\"{{baseURL}}/oauth2/v1/clients\",\"request_object_signing_alg_values_supported\":[\"HS256\",\"HS384\",\"HS512\",\"RS256\",\"RS384\",\"RS512\",\"ES256\",\"ES384\",\"ES512\"],\"request_parameter_supported\":true,\"response_modes_supported\":[\"query\",\"fragment\",\"form_post\",\"okta_post_message\"],\"response_types_supported\":[\"code\",\"id_token\",\"code id_token\",\"code token\",\"id_token token\",\"code id_token token\"],\"revocation_endpoint\":\"{{baseURL}}/oauth2/v1/revoke\",\"revocation_endpoint_auth_methods_supported\":[\"client_secret_basic\",\"client_secret_post\",\"client_secret_jwt\",\"private_key_jwt\",\"none\"],\"scopes_supported\":[\"openid\",\"email\",\"profile\",\"address\",\"phone\",\"offline_access\",\"groups\"],\"subject_types_supported\":[\"public\"],\"token_endpoint\":\"{{redacted}}\",\"token_endpoint_auth_methods_supported\":[\"client_secret_basic\",\"client_secret_post\",\"client_secret_jwt\",\"private_key_jwt\",\"none\"],\"userinfo_endpoint\":\"{{baseURL}}/oauth2/v1/userinfo\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/apps",
+      "body": "{\"credentials\":{\"oauthClient\":{\"token_endpoint_auth_method\":\"private_key_jwt\"}},\"label\":\"{{name}}-app\",\"name\":\"oidc_client\",\"settings\":{\"oauthClient\":{\"application_type\":\"service\",\"grant_types\":[\"client_credentials\"],\"jwks_uri\":\"https://www.example.com/{{name}}/jwks\",\"response_types\":[\"token\"]}},\"signOnMode\":\"OPENID_CONNECT\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_links\":{\"accessPolicy\":{\"href\":\"{{baseURL}}/api/v1/policies/rst19y29o1kfDk353698\"},\"appLinks\":[{\"href\":\"{{baseURL}}/home/oidc_client/{{id:1}}/aln177a159h7Zf52X0g8\",\"name\":\"oidc_client_link\",\"type\":\"text/html\"}],\"clientCredentials\":[{\"href\":\"{{redacted}}\",\"name\":\"jwks\"}],\"deactivate\":{\"href\":\"{{baseURL}}/api/v1/apps/{{id:1}}/lifecycle/deactivate\"},\"groups\":{\"href\":\"{{baseURL}}/api/v1/apps/{{id:1}}/groups\"},\"logo\":[{\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/default.6770228fb0dab49a1695ef440a5279bb.png\",\"name\":\"medium\",\"type\":\"image/png\"}],\"policies\":{\"hints\":{\"allow\":[\"PUT\"]},\"href\":\"{{baseURL}}/api/v1/apps/{{id:1}}/policies\"},\"profileEnrollment\":{\"href\":\"{{baseURL}}/api/v1/policies/rst19y29o1mWcG8j3698\"},\"uploadLogo\":{\"hints\":{\"allow\":[\"POST\"]},\"href\":\"{{baseURL}}/api/v1/apps/{{id:1}}/logo\"},\"users\":{\"href\":\"{{baseURL}}/api/v1/apps/{{id:1}}/users\"}},\"accessibility\":{\"errorRedirectUrl\":null,\"loginRedirectUrl\":null,\"selfService\":false},\"created\":\"2026-12-10T00:45:42.000Z\",\"credentials\":{\"oauthClient\":{\"autoKeyRotation\":true,\"client_id\":\"{{id:1}}\",\"pkce_required\":false,\"token_endpoint_auth_method\":\"private_key_jwt\"},\"signing\":{\"kid\":\"{{redacted}}\"},\"userNameTemplate\":{\"template\":\"{{redacted}}\",\"type\":\"BUILT_IN\"}},\"features\":[],\"id\":\"{{id:1}}\",\"label\":\"{{name}}-app\",\"lastUpdated\":\"2026-12-10T00:45:42.000Z\",\"name\":\"oidc_client\",\"orn\":\"orn:okta:idp:{{redacted}}:apps:oidc_client:{{id:1}}\",\"settings\":{\"app\":{},\"emOptInStatus\":\"NONE\",\"implicitAssignment\":false,\"manualProvisioning\":false,\"notes\":{\"admin\":null,\"enduser\":null},\"notifications\":{\"vpn\":{\"helpUrl\":null,\"message\":null,\"network\":{\"connection\":\"DISABLED\"}}},\"oauthClient\":{\"application_type\":\"service\",\"client_uri\":null,\"consent_method\":\"TRUSTED\",\"dpop_bound_access_tokens\":false,\"grant_types\":[\"client_credentials\"],\"idp_initiated_login\":{\"default_scope\":[],\"mode\":\"DISABLED\"},\"issuer_mode\":\"DYNAMIC\",\"jwks_uri\":\"https://www.example.com/{{name}}/jwks\",\"logo_uri\":null,\"redirect_uris\":[],\"response_types\":[\"token\"],\"wildcard_redirect\":\"DISABLED\"}},\"signOnMode\":\"OPENID_CONNECT\",\"status\":\"ACTIVE\",\"universalLogout\":{\"identityStack\":\"NOT_SHARED\",\"protocol\":\"GLOBAL_TOKEN_REVOCATION\",\"status\":\"DISABLED\",\"supportType\":\"FULL\"},\"visibility\":{\"appLinks\":{\"oidc_client_link\":true},\"autoLaunch\":false,\"autoSubmitToolbar\":false,\"hide\":{\"iOS\":true,\"web\":true}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/apps/{{id:1}}/grants",
+      "body": "{\"issuer\":\"{{baseURL}}\",\"scopeId\":\"okta.users.read\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"oag4wxpc8oxnx2muf697\",\"status\":\"ACTIVE\",\"created\":\"2026-12-10T00:45:42.000Z\",\"createdBy\":{\"id\":\"00u19y29o0laicDdi698\",\"type\":\"User\"},\"lastUpdated\":\"2026-12-10T00:45:42.000Z\",\"issuer\":\"{{baseURL}}\",\"clientId\":\"{{id:1}}\",\"scopeId\":\"okta.users.read\",\"source\":\"ADMIN\",\"_embedded\":{\"scope\":{\"id\":\"okta.users.read\"}},\"_links\":{\"app\":{\"href\":\"{{baseURL}}/api/v1/apps/{{id:1}}\",\"title\":\"{{name}}-app\"},\"self\":{\"href\":\"{{baseURL}}/api/v1/apps/{{id:1}}/grants/oag4wxpc8oxnx2muf697\",\"hints\":{\"allow\":[\"GET\",\"DELETE\"]}},\"client\":{\"href\":\"{{baseURL}}/oauth2/v1/clients/{{id:1}}\",\"title\":\"{{name}}-app\"}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/apps/{{id:1}}/grants/oag4wxpc8oxnx2muf697",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"oag4wxpc8oxnx2muf697\",\"status\":\"ACTIVE\",\"created\":\"2026-12-10T00:45:42.000Z\",\"createdBy\":{\"id\":\"00u19y29o0laicDdi698\",\"type\":\"User\"},\"lastUpdated\":\"2026-12-10T00:45:42.000Z\",\"issuer\":\"{{baseURL}}\",\"clientId\":\"{{id:1}}\",\"scopeId\":\"okta.users.read\",\"source\":\"ADMIN\",\"_links\":{\"app\":{\"href\":\"{{baseURL}}/api/v1/apps/{{id:1}}\",\"title\":\"{{name}}-app\"},\"self\":{\"href\":\"{{baseURL}}/api/v1/apps/{{id:1}}/grants/oag4wxpc8oxnx2muf697\",\"hints\":{\"allow\":[\"GET\",\"DELETE\"]}},\"client\":{\"href\":\"{{baseURL}}/oauth2/v1/clients/{{id:1}}\",\"title\":\"{{name}}-app\"}}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/apps/{{id:1}}/grants/oag4wxpc8oxnx2muf697",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/apps/{{id:1}}/grants/oag4wxpc8oxnx2muf697",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errorCode\":\"E0000007\",\"errorSummary\":\"Not found: Resource not found: oag4wxpc8oxnx2muf697 (OAuth2Grant)\",\"errorLink\":\"E0000007\",\"errorId\":\"oaef4AF4k8tRwO2ackKIpryZg\",\"errorCauses\":[]}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/apps/{{id:1}}/lifecycle/deactivate",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/apps/{{id:1}}",
+      "status": 204
+    }
+  ]
+}

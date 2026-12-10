@@ -1,0 +1,118 @@
+{
+  "recorded": "2026-12-10T00:45:36Z",
+  "target": "Okta Integrator org",
+  "vars": {
+    "arcaIssuer": "{{baseURL}}",
+    "arcaMember": "00g1asqov03bz5K4c698",
+    "arcaOrg": "{{redacted}}",
+    "arcaRS": "iam1asqoncc6vTlNr698",
+    "arcaRole": "cr01asqpp03uk2oFA698",
+    "arcaTarget": "00g1asqqofpFRgrZa698",
+    "argGroup": "00g1asqn02vFIjBdj698",
+    "argKeep": "00g1asqquissIlqYz698",
+    "argRole": "I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA",
+    "argUser": "00u1asqllankLaNsh698"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v1/users?activate=false",
+      "body": "{\"profile\":{\"email\":\"{{name}}-u@example.com\",\"firstName\":\"hfl\",\"lastName\":\"live\",\"login\":\"{{name}}-u@example.com\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"00u1asqllankLaNsh698\",\"status\":\"STAGED\",\"created\":\"2026-12-10T00:45:36.000Z\",\"activated\":null,\"statusChanged\":null,\"lastLogin\":null,\"lastUpdated\":\"2026-12-10T00:45:36.000Z\",\"passwordChanged\":null,\"type\":{\"id\":\"oty19y29nyfuxEes6698\"},\"profile\":{\"firstName\":\"hfl\",\"lastName\":\"live\",\"mobilePhone\":null,\"secondEmail\":null,\"login\":\"{{name}}-u@example.com\",\"email\":\"{{name}}-u@example.com\"},\"credentials\":{\"provider\":{\"type\":\"OKTA\",\"name\":\"OKTA\"}},\"_links\":{\"schema\":{\"href\":\"{{baseURL}}/api/v1/meta/schemas/user/osc19y29nyfuxEes6698\"},\"activate\":{\"href\":\"{{baseURL}}/api/v1/users/00u1asqllankLaNsh698/lifecycle/activate\",\"method\":\"POST\"},\"self\":{\"href\":\"{{baseURL}}/api/v1/users/00u1asqllankLaNsh698\"},\"resetFactors\":{\"href\":\"{{baseURL}}/api/v1/users/00u1asqllankLaNsh698/lifecycle/reset_factors\",\"method\":\"POST\"},\"type\":{\"href\":\"{{baseURL}}/api/v1/meta/types/user/oty19y29nyfuxEes6698\"}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/00u1asqllankLaNsh698/roles?disableNotifications=true",
+      "body": "{\"type\":\"GROUP_MEMBERSHIP_ADMIN\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"id\":\"I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA\",\"label\":\"Group Membership Administrator\",\"type\":\"GROUP_MEMBERSHIP_ADMIN\",\"status\":\"ACTIVE\",\"created\":\"2026-12-10T00:45:36.000Z\",\"lastUpdated\":\"2026-12-10T00:45:36.000Z\",\"assignmentType\":\"USER\",\"_links\":{\"assignee\":{\"href\":\"{{baseURL}}/api/v1/users/00u1asqllankLaNsh698\"}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/groups",
+      "body": "{\"profile\":{\"name\":\"{{name}}-g1\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"00g1asqquissIlqYz698\",\"created\":\"2026-12-10T00:45:37.000Z\",\"lastUpdated\":\"2026-12-10T00:45:37.000Z\",\"lastMembershipUpdated\":\"2026-12-10T00:45:37.000Z\",\"objectClass\":[\"okta:user_group\"],\"type\":\"OKTA_GROUP\",\"profile\":{\"name\":\"{{name}}-g1\"},\"_links\":{\"logo\":[{\"name\":\"medium\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-medium.30ce6d4085dff29412984e4c191bc874.png\",\"type\":\"image/png\"},{\"name\":\"large\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-large.c3cb8cda8ae0add1b4fe928f5844dbe3.png\",\"type\":\"image/png\"}],\"users\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqquissIlqYz698/users\"},\"apps\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqquissIlqYz698/apps\"}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/groups",
+      "body": "{\"profile\":{\"name\":\"{{name}}-g2\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"00g1asqn02vFIjBdj698\",\"created\":\"2026-12-10T00:45:37.000Z\",\"lastUpdated\":\"2026-12-10T00:45:37.000Z\",\"lastMembershipUpdated\":\"2026-12-10T00:45:37.000Z\",\"objectClass\":[\"okta:user_group\"],\"type\":\"OKTA_GROUP\",\"profile\":{\"name\":\"{{name}}-g2\"},\"_links\":{\"logo\":[{\"name\":\"medium\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-medium.30ce6d4085dff29412984e4c191bc874.png\",\"type\":\"image/png\"},{\"name\":\"large\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-large.c3cb8cda8ae0add1b4fe928f5844dbe3.png\",\"type\":\"image/png\"}],\"users\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqn02vFIjBdj698/users\"},\"apps\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqn02vFIjBdj698/apps\"}}}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/00u1asqllankLaNsh698/roles/I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA/targets/groups/00g1asqquissIlqYz698",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/00u1asqllankLaNsh698/roles/I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA/targets/groups?limit=200",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[{\"id\":\"00g1asqquissIlqYz698\",\"created\":\"2026-12-10T00:45:37.000Z\",\"lastUpdated\":\"2026-12-10T00:45:37.000Z\",\"lastMembershipUpdated\":\"2026-12-10T00:45:37.000Z\",\"objectClass\":[\"okta:user_group\"],\"type\":\"OKTA_GROUP\",\"profile\":{\"name\":\"{{name}}-g1\"},\"_links\":{\"logo\":[{\"name\":\"medium\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-medium.30ce6d4085dff29412984e4c191bc874.png\",\"type\":\"image/png\"},{\"name\":\"large\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-large.c3cb8cda8ae0add1b4fe928f5844dbe3.png\",\"type\":\"image/png\"}],\"users\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqquissIlqYz698/users\"},\"apps\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqquissIlqYz698/apps\"}}}]",
+      "link": "\u003c{{baseURL}}/api/v1/users/00u1asqllankLaNsh698/roles/I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA/targets/groups?after=PGE73dvP66yRluDOhLPKXMxkg1\u0026limit=20\u003e; rel=\"self\""
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/00u1asqllankLaNsh698/roles/I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA/targets/groups/00g1asqn02vFIjBdj698",
+      "body": "{}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/00u1asqllankLaNsh698/roles/I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA/targets/groups?limit=200",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[{\"id\":\"00g1asqn02vFIjBdj698\",\"created\":\"2026-12-10T00:45:37.000Z\",\"lastUpdated\":\"2026-12-10T00:45:37.000Z\",\"lastMembershipUpdated\":\"2026-12-10T00:45:37.000Z\",\"objectClass\":[\"okta:user_group\"],\"type\":\"OKTA_GROUP\",\"profile\":{\"name\":\"{{name}}-g2\"},\"_links\":{\"logo\":[{\"name\":\"medium\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-medium.30ce6d4085dff29412984e4c191bc874.png\",\"type\":\"image/png\"},{\"name\":\"large\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-large.c3cb8cda8ae0add1b4fe928f5844dbe3.png\",\"type\":\"image/png\"}],\"users\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqn02vFIjBdj698/users\"},\"apps\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqn02vFIjBdj698/apps\"}}},{\"id\":\"00g1asqquissIlqYz698\",\"created\":\"2026-12-10T00:45:37.000Z\",\"lastUpdated\":\"2026-12-10T00:45:37.000Z\",\"lastMembershipUpdated\":\"2026-12-10T00:45:37.000Z\",\"objectClass\":[\"okta:user_group\"],\"type\":\"OKTA_GROUP\",\"profile\":{\"name\":\"{{name}}-g1\"},\"_links\":{\"logo\":[{\"name\":\"medium\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-medium.30ce6d4085dff29412984e4c191bc874.png\",\"type\":\"image/png\"},{\"name\":\"large\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-large.c3cb8cda8ae0add1b4fe928f5844dbe3.png\",\"type\":\"image/png\"}],\"users\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqquissIlqYz698/users\"},\"apps\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqquissIlqYz698/apps\"}}}]",
+      "link": "\u003c{{baseURL}}/api/v1/users/00u1asqllankLaNsh698/roles/I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA/targets/groups?after=PGEi6RI1UBLTHygyy4sg2Vz4Q1\u0026limit=20\u003e; rel=\"self\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/00u1asqllankLaNsh698/roles/I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA/targets/groups?limit=200",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[{\"id\":\"00g1asqn02vFIjBdj698\",\"created\":\"2026-12-10T00:45:37.000Z\",\"lastUpdated\":\"2026-12-10T00:45:37.000Z\",\"lastMembershipUpdated\":\"2026-12-10T00:45:37.000Z\",\"objectClass\":[\"okta:user_group\"],\"type\":\"OKTA_GROUP\",\"profile\":{\"name\":\"{{name}}-g2\"},\"_links\":{\"logo\":[{\"name\":\"medium\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-medium.30ce6d4085dff29412984e4c191bc874.png\",\"type\":\"image/png\"},{\"name\":\"large\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-large.c3cb8cda8ae0add1b4fe928f5844dbe3.png\",\"type\":\"image/png\"}],\"users\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqn02vFIjBdj698/users\"},\"apps\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqn02vFIjBdj698/apps\"}}},{\"id\":\"00g1asqquissIlqYz698\",\"created\":\"2026-12-10T00:45:37.000Z\",\"lastUpdated\":\"2026-12-10T00:45:37.000Z\",\"lastMembershipUpdated\":\"2026-12-10T00:45:37.000Z\",\"objectClass\":[\"okta:user_group\"],\"type\":\"OKTA_GROUP\",\"profile\":{\"name\":\"{{name}}-g1\"},\"_links\":{\"logo\":[{\"name\":\"medium\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-medium.30ce6d4085dff29412984e4c191bc874.png\",\"type\":\"image/png\"},{\"name\":\"large\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-large.c3cb8cda8ae0add1b4fe928f5844dbe3.png\",\"type\":\"image/png\"}],\"users\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqquissIlqYz698/users\"},\"apps\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqquissIlqYz698/apps\"}}}]",
+      "link": "\u003c{{baseURL}}/api/v1/users/00u1asqllankLaNsh698/roles/I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA/targets/groups?after=PGEy23yyi1PSyaIl9H7O2odAg1\u0026limit=20\u003e; rel=\"self\""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/00u1asqllankLaNsh698/roles/I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA/targets/groups/00g1asqn02vFIjBdj698",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/00u1asqllankLaNsh698/roles/I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA/targets/groups?limit=200",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[{\"id\":\"00g1asqquissIlqYz698\",\"created\":\"2026-12-10T00:45:37.000Z\",\"lastUpdated\":\"2026-12-10T00:45:37.000Z\",\"lastMembershipUpdated\":\"2026-12-10T00:45:37.000Z\",\"objectClass\":[\"okta:user_group\"],\"type\":\"OKTA_GROUP\",\"profile\":{\"name\":\"{{name}}-g1\"},\"_links\":{\"logo\":[{\"name\":\"medium\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-medium.30ce6d4085dff29412984e4c191bc874.png\",\"type\":\"image/png\"},{\"name\":\"large\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-large.c3cb8cda8ae0add1b4fe928f5844dbe3.png\",\"type\":\"image/png\"}],\"users\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqquissIlqYz698/users\"},\"apps\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqquissIlqYz698/apps\"}}}]",
+      "link": "\u003c{{baseURL}}/api/v1/users/00u1asqllankLaNsh698/roles/I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA/targets/groups?after=PGEtvb-5_EtRwS1GzQoZ-LyPw1\u0026limit=20\u003e; rel=\"self\""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/00u1asqllankLaNsh698",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/00u1asqllankLaNsh698",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/groups/00g1asqn02vFIjBdj698",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/groups/00g1asqquissIlqYz698",
+      "status": 204
+    }
+  ]
+}

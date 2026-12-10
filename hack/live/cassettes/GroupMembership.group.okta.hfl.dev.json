@@ -1,0 +1,124 @@
+{
+  "recorded": "2026-12-10T00:45:45Z",
+  "target": "Okta Integrator org",
+  "vars": {
+    "aoasApp": "0oa1asqo1ovKqMoaW698",
+    "aoasIssuer": "{{baseURL}}",
+    "apaApp": "0oa1asqnwf69KScmd698",
+    "apaPolicy": "rst1asqkyyvVZdcAV698",
+    "arcaIssuer": "{{baseURL}}",
+    "arcaMember": "00g1asqov03bz5K4c698",
+    "arcaOrg": "{{redacted}}",
+    "arcaRS": "iam1asqoncc6vTlNr698",
+    "arcaRole": "cr01asqpp03uk2oFA698",
+    "arcaTarget": "00g1asqqofpFRgrZa698",
+    "argGroup": "00g1asqn02vFIjBdj698",
+    "argKeep": "00g1asqquissIlqYz698",
+    "argRole": "I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA",
+    "argUser": "00u1asqllankLaNsh698",
+    "craApp": "0oa1asqquj3OQKkbt698",
+    "craClient": "0oa1asqquj3OQKkbt698",
+    "gmGroup": "00g1asqn036qKfZe5698",
+    "gmUser": "00u1asqpnfeCc1C63698"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v1/groups",
+      "body": "{\"profile\":{\"name\":\"{{name}}-g\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"00g1asqn036qKfZe5698\",\"created\":\"2026-12-10T00:45:46.000Z\",\"lastUpdated\":\"2026-12-10T00:45:46.000Z\",\"lastMembershipUpdated\":\"2026-12-10T00:45:46.000Z\",\"objectClass\":[\"okta:user_group\"],\"type\":\"OKTA_GROUP\",\"profile\":{\"name\":\"{{name}}-g\"},\"_links\":{\"logo\":[{\"name\":\"medium\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-medium.30ce6d4085dff29412984e4c191bc874.png\",\"type\":\"image/png\"},{\"name\":\"large\",\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/groups/odyssey/okta-large.c3cb8cda8ae0add1b4fe928f5844dbe3.png\",\"type\":\"image/png\"}],\"users\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqn036qKfZe5698/users\"},\"apps\":{\"href\":\"{{baseURL}}/api/v1/groups/00g1asqn036qKfZe5698/apps\"}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users?activate=false",
+      "body": "{\"profile\":{\"email\":\"{{name}}-u@example.com\",\"firstName\":\"hfl\",\"lastName\":\"live\",\"login\":\"{{name}}-u@example.com\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"00u1asqpnfeCc1C63698\",\"status\":\"STAGED\",\"created\":\"2026-12-10T00:45:46.000Z\",\"activated\":null,\"statusChanged\":null,\"lastLogin\":null,\"lastUpdated\":\"2026-12-10T00:45:46.000Z\",\"passwordChanged\":null,\"type\":{\"id\":\"oty19y29nyfuxEes6698\"},\"profile\":{\"firstName\":\"hfl\",\"lastName\":\"live\",\"mobilePhone\":null,\"secondEmail\":null,\"login\":\"{{name}}-u@example.com\",\"email\":\"{{name}}-u@example.com\"},\"credentials\":{\"provider\":{\"type\":\"OKTA\",\"name\":\"OKTA\"}},\"_links\":{\"schema\":{\"href\":\"{{baseURL}}/api/v1/meta/schemas/user/osc19y29nyfuxEes6698\"},\"activate\":{\"href\":\"{{baseURL}}/api/v1/users/00u1asqpnfeCc1C63698/lifecycle/activate\",\"method\":\"POST\"},\"self\":{\"href\":\"{{baseURL}}/api/v1/users/00u1asqpnfeCc1C63698\"},\"resetFactors\":{\"href\":\"{{baseURL}}/api/v1/users/00u1asqpnfeCc1C63698/lifecycle/reset_factors\",\"method\":\"POST\"},\"type\":{\"href\":\"{{baseURL}}/api/v1/meta/types/user/oty19y29nyfuxEes6698\"}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/groups/00g1asqn036qKfZe5698/users",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[]",
+      "link": "\u003c{{baseURL}}/api/v1/groups/00g1asqn036qKfZe5698/users?limit=1000\u003e; rel=\"self\""
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/groups/00g1asqn036qKfZe5698/users/00u1asqpnfeCc1C63698",
+      "body": "{}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/groups/00g1asqn036qKfZe5698/users",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[]",
+      "link": "\u003c{{baseURL}}/api/v1/groups/00g1asqn036qKfZe5698/users?limit=1000\u003e; rel=\"self\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/groups/00g1asqn036qKfZe5698/users",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[]",
+      "link": "\u003c{{baseURL}}/api/v1/groups/00g1asqn036qKfZe5698/users?limit=1000\u003e; rel=\"self\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/groups/00g1asqn036qKfZe5698/users",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[{\"id\":\"00u1asqpnfeCc1C63698\",\"status\":\"STAGED\",\"created\":\"2026-12-10T00:45:46.000Z\",\"activated\":null,\"statusChanged\":null,\"lastLogin\":null,\"lastUpdated\":\"2026-12-10T00:45:46.000Z\",\"passwordChanged\":null,\"type\":{\"id\":\"oty19y29nyfuxEes6698\"},\"profile\":{\"firstName\":\"hfl\",\"lastName\":\"live\",\"mobilePhone\":null,\"secondEmail\":null,\"login\":\"{{name}}-u@example.com\",\"email\":\"{{name}}-u@example.com\"},\"credentials\":{\"provider\":{\"type\":\"OKTA\",\"name\":\"OKTA\"}},\"_links\":{\"self\":{\"href\":\"{{baseURL}}/api/v1/users/00u1asqpnfeCc1C63698\"}}}]",
+      "link": "\u003c{{baseURL}}/api/v1/groups/00g1asqn036qKfZe5698/users?limit=1000\u003e; rel=\"self\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/groups/00g1asqn036qKfZe5698/users",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[{\"id\":\"00u1asqpnfeCc1C63698\",\"status\":\"STAGED\",\"created\":\"2026-12-10T00:45:46.000Z\",\"activated\":null,\"statusChanged\":null,\"lastLogin\":null,\"lastUpdated\":\"2026-12-10T00:45:46.000Z\",\"passwordChanged\":null,\"type\":{\"id\":\"oty19y29nyfuxEes6698\"},\"profile\":{\"firstName\":\"hfl\",\"lastName\":\"live\",\"mobilePhone\":null,\"secondEmail\":null,\"login\":\"{{name}}-u@example.com\",\"email\":\"{{name}}-u@example.com\"},\"credentials\":{\"provider\":{\"type\":\"OKTA\",\"name\":\"OKTA\"}},\"_links\":{\"self\":{\"href\":\"{{baseURL}}/api/v1/users/00u1asqpnfeCc1C63698\"}}}]",
+      "link": "\u003c{{baseURL}}/api/v1/groups/00g1asqn036qKfZe5698/users?limit=1000\u003e; rel=\"self\""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/groups/00g1asqn036qKfZe5698/users/00u1asqpnfeCc1C63698",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/groups/00g1asqn036qKfZe5698/users",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[{\"id\":\"00u1asqpnfeCc1C63698\",\"status\":\"STAGED\",\"created\":\"2026-12-10T00:45:46.000Z\",\"activated\":null,\"statusChanged\":null,\"lastLogin\":null,\"lastUpdated\":\"2026-12-10T00:45:46.000Z\",\"passwordChanged\":null,\"type\":{\"id\":\"oty19y29nyfuxEes6698\"},\"profile\":{\"firstName\":\"hfl\",\"lastName\":\"live\",\"mobilePhone\":null,\"secondEmail\":null,\"login\":\"{{name}}-u@example.com\",\"email\":\"{{name}}-u@example.com\"},\"credentials\":{\"provider\":{\"type\":\"OKTA\",\"name\":\"OKTA\"}},\"_links\":{\"self\":{\"href\":\"{{baseURL}}/api/v1/users/00u1asqpnfeCc1C63698\"}}}]",
+      "link": "\u003c{{baseURL}}/api/v1/groups/00g1asqn036qKfZe5698/users?limit=1000\u003e; rel=\"self\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/groups/00g1asqn036qKfZe5698/users",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[]",
+      "link": "\u003c{{baseURL}}/api/v1/groups/00g1asqn036qKfZe5698/users?limit=1000\u003e; rel=\"self\""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/00u1asqpnfeCc1C63698",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/00u1asqpnfeCc1C63698",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/groups/00g1asqn036qKfZe5698",
+      "status": 204
+    }
+  ]
+}

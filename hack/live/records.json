@@ -13,6 +13,32 @@
     "target": "Okta Integrator org",
     "lastPass": "2026-11-20T23:56:45Z"
   },
+  "AdminRoleCustomAssignments.admin.okta.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100045-e9f7",
+    "date": "2026-12-10T00:45:35Z",
+    "target": "Okta Integrator org",
+    "lastPass": "2026-12-10T00:45:35Z"
+  },
+  "AdminRoleGroupTarget.admin.okta.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100045-e9f7",
+    "date": "2026-12-10T00:45:38Z",
+    "target": "Okta Integrator org",
+    "lastPass": "2026-12-10T00:45:38Z"
+  },
   "AppFederatedClaim.app.okta.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -42,6 +68,57 @@
     "date": "2026-11-20T23:56:54Z",
     "target": "Okta Integrator org",
     "lastPass": "2026-11-20T23:56:54Z"
+  },
+  "AppOauthApiScope.app.okta.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100045-e9f7",
+    "date": "2026-12-10T00:45:43Z",
+    "target": "Okta Integrator org",
+    "lastPass": "2026-12-10T00:45:43Z"
+  },
+  "AppOauthPostLogoutRedirectUri.app.okta.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100045-e9f7",
+    "date": "2026-12-10T00:46:00Z",
+    "target": "Okta Integrator org",
+    "lastPass": "2026-12-10T00:46:00Z"
+  },
+  "AppOauthRedirectUri.app.okta.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100045-e9f7",
+    "date": "2026-12-10T00:45:56Z",
+    "target": "Okta Integrator org",
+    "lastPass": "2026-12-10T00:45:56Z"
+  },
+  "AppPolicyAssignment.app.okta.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete"
+    ],
+    "run": "hfl-live-2612100045-e9f7",
+    "date": "2026-12-10T00:45:41Z",
+    "target": "Okta Integrator org",
+    "lastPass": "2026-12-10T00:45:41Z"
   },
   "AppUser.app.okta.hfl.dev": {
     "result": "pass",
@@ -191,6 +268,19 @@
     "target": "Okta Integrator org",
     "lastPass": "2026-11-20T23:57:27Z"
   },
+  "ClientRoleAssignment.client.okta.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100045-e9f7",
+    "date": "2026-12-10T00:45:45Z",
+    "target": "Okta Integrator org",
+    "lastPass": "2026-12-10T00:45:45Z"
+  },
   "CustomizedSigninPage.customized.okta.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -289,6 +379,19 @@
     "date": "2026-11-20T23:56:42Z",
     "target": "Okta Integrator org",
     "lastPass": "2026-11-20T23:56:42Z"
+  },
+  "GroupMembership.group.okta.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100045-e9f7",
+    "date": "2026-12-10T00:45:51Z",
+    "target": "Okta Integrator org",
+    "lastPass": "2026-12-10T00:45:51Z"
   },
   "GroupRole.group.okta.hfl.dev": {
     "result": "pass",
@@ -389,6 +492,19 @@
     "date": "2026-11-20T23:57:54Z",
     "target": "Okta Integrator org",
     "lastPass": "2026-11-20T23:57:54Z"
+  },
+  "LinkValue.link.okta.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100045-e9f7",
+    "date": "2026-12-10T00:46:02Z",
+    "target": "Okta Integrator org",
+    "lastPass": "2026-12-10T00:46:02Z"
   },
   "NetworkZone.network.okta.hfl.dev": {
     "result": "pass",
