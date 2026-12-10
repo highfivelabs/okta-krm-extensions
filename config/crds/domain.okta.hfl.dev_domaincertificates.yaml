@@ -55,7 +55,6 @@ spec:
                 enum:
                 - PEM
               certificate:
-                description: The PEM-encoded certificate.
                 type: string
               certificateChain:
                 type: string

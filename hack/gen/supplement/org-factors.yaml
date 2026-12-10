@@ -8,10 +8,8 @@ paths:
     - {name: factorId, in: path, required: true, schema: {type: string}}
     get:
       operationId: getOrgFactor
-      summary: Retrieve an org factor
       responses:
         '200':
-          description: The factor
           content:
             application/json:
               schema: {$ref: '#/components/schemas/OrgFactor'}
@@ -23,7 +21,6 @@ components:
         id:
           type: string
           readOnly: true
-          description: The factor's ID.
         provider:
           type: string
           readOnly: true

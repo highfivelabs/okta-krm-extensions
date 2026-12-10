@@ -49,24 +49,15 @@ spec:
             type: object
             properties:
               parent:
-                description: Representation of a resource
                 type: object
                 properties:
                   externalId:
-                    description: 'The Okta `app.id` of the resource.
-
-
-                      See [List applications](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Application/#tag/Application/operation/listApplications) to retrieve app IDs.
-
-                      '
                     type: string
                   type:
-                    description: The type of resource
                     type: string
                     enum:
                     - APPLICATION
                 required:
-                - externalId
                 - type
               values:
                 type: array
@@ -74,31 +65,23 @@ spec:
                   type: object
                   properties:
                     name:
-                      description: The display name for an entitlement value
                       type: string
                     externalValue:
-                      description: The value of an entitlement property value
                       type: string
                     description:
-                      description: The description of an entitlement value
                       type: string
                   required:
                   - externalValue
                   - name
               name:
-                description: The display name for an entitlement property
                 type: string
               externalValue:
-                description: The value of an entitlement property
                 type: string
               description:
-                description: The description of an entitlement property
                 type: string
               multiValue:
-                description: Indicate if the entitlement property can hold multiple values. If this property is `true`, then the `dataType` property is set to  `array`.
                 type: boolean
               dataType:
-                description: The data type of the entitlement property
                 type: string
                 enum:
                 - string
@@ -155,6 +138,8 @@ spec:
               message: spec.parent is required (or set it from spec.fieldRefs.parent or spec.secretRefs.parent)
             - rule: has(self.values) || (has(self.fieldRefs) && 'values' in self.fieldRefs) || (has(self.secretRefs) && 'values' in self.secretRefs)
               message: spec.values is required (or set it from spec.fieldRefs.values or spec.secretRefs.values)
+            - rule: "!has(self.parent) || has(self.parent.externalId) || (has(self.fieldRefs) && 'parent.externalId' in self.fieldRefs)"
+              message: spec.parent.externalId is required (or set it from spec.fieldRefs.parent.externalId)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

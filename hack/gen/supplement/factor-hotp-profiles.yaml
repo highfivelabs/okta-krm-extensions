@@ -6,7 +6,6 @@ paths:
   /api/v1/org/factors/hotp/profiles:
     post:
       operationId: createHotpFactorProfile
-      summary: Create a TOTP factor profile
       requestBody:
         required: true
         content:
@@ -14,25 +13,21 @@ paths:
             schema: {$ref: '#/components/schemas/HotpFactorProfile'}
       responses:
         '200':
-          description: The profile made
           content:
             application/json:
               schema: {$ref: '#/components/schemas/HotpFactorProfile'}
   /api/v1/org/factors/hotp/profiles/{profileId}:
     parameters:
-    - {name: profileId, in: path, required: true, schema: {type: string}, description: The profile's ID}
+    - {name: profileId, in: path, required: true, schema: {type: string}}
     get:
       operationId: getHotpFactorProfile
-      summary: Retrieve a TOTP factor profile
       responses:
         '200':
-          description: The profile
           content:
             application/json:
               schema: {$ref: '#/components/schemas/HotpFactorProfile'}
     put:
       operationId: replaceHotpFactorProfile
-      summary: Replace a TOTP factor profile
       requestBody:
         required: true
         content:
@@ -45,7 +40,6 @@ paths:
               schema: {$ref: '#/components/schemas/HotpFactorProfile'}
     delete:
       operationId: deleteHotpFactorProfile
-      summary: Delete a TOTP factor profile
       responses:
         '204':
           description: Deleted
@@ -58,7 +52,6 @@ components:
         id:
           type: string
           readOnly: true
-          description: The profile's ID.
         name:
           type: string
         default:
@@ -81,8 +74,6 @@ components:
         encoding:
           type: string
           enum: [base32, base64, hexadecimal]
-          description: Shared secret encoding.
         hmacAlgorithm:
           type: string
           enum: [HMacSHA1, HMacSHA256, HMacSHA512]
-          description: HMAC algorithm.

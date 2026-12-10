@@ -52,9 +52,6 @@ spec:
                 type: string
                 description: Fills {resourceId} in /governance/api/v2/resources/{resourceId}/request-conditions/{requestConditionId}.
               requesterSettings:
-                description: 'Requester settings define who may submit an access request for the related resource and access scopes.
-
-                  '
                 type: object
                 properties:
                   type:
@@ -63,77 +60,46 @@ spec:
                     - EVERYONE
                     - GROUPS
                   groups:
-                    description: 'List of requestable groups
-
-
-                      > **Note:** Both standard Okta groups and AD-sourced groups are supported in Access Requests.
-
-                      > Standard Okta groups have the `okta:user_group` value, whereas AD-sourced groups have the `okta:windows_security_principal` value in their `objectClass` property.'
                     type: array
                     items:
                       type: object
                       properties:
                         id:
-                          description: 'Okta group ID
-
-
-                            > **Note:** See [List all groups](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Group/#tag/Group/operation/listGroups) for reference on how to retrieve group IDs.'
                           type: string
                       required:
                       - id
                 required:
                 - type
               accessScopeSettings:
-                description: Settings for the access request scope (such as groups, entitlement bundles, or default resources)
                 type: object
                 properties:
                   type:
-                    description: Request for resource access
                     type: string
                     enum:
                     - RESOURCE_DEFAULT
                     - ENTITLEMENT_BUNDLES
                     - GROUPS
                   entitlementBundles:
-                    description: Entitlement bundles that are made requestable
                     type: array
                     items:
-                      description: Entitlement bundle ID that is made requestable
                       type: object
                       properties:
                         id:
-                          description: Entitlement bundle ID
                           type: string
                       required:
                       - id
                   groups:
-                    description: 'List of requestable groups
-
-
-                      > **Note:** Both standard Okta groups and AD-sourced groups are supported in Access Requests.
-
-                      > Standard Okta groups have the `okta:user_group` value, whereas AD-sourced groups have the `okta:windows_security_principal` value in their `objectClass` property.'
                     type: array
                     items:
                       type: object
                       properties:
                         id:
-                          description: 'Okta group ID
-
-
-                            > **Note:** See [List all groups](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Group/#tag/Group/operation/listGroups) for reference on how to retrieve group IDs.'
                           type: string
                       required:
                       - id
                 required:
                 - type
               accessDurationSettings:
-                description: 'Settings that control who may specify the access duration allowed by this request condition or risk settings, as well as what duration may be requested.
-
-
-                  **Note:** The resource request settings affect what access duration settings are valid. See the `validAccessDurationSettings` property.
-
-                  '
                 type: object
                 properties:
                   type:
@@ -142,24 +108,18 @@ spec:
                     - ADMIN_FIXED_DURATION
                     - REQUESTER_SPECIFIED_DURATION
                   duration:
-                    description: "The duration set by the admin for access durations. Use ISO8061 notation for duration values, see https://tc39.es/proposal-temporal/docs/duration.html.\nYou can set up an access duration to a maximum of 72 hours (`PT72H`), 90 days (`90D`), or 12 weeks (`P12W`). For example:\n\n  - 24 hours (`PT24H`)\n  - 7 days (`P7D`)\n  - 2 weeks (`P2W`)\n"
                     type: string
                   maximumDuration:
-                    description: "The maximum duration set by the requester for access durations. Use ISO8061 notation for duration values, see https://tc39.es/proposal-temporal/docs/duration.html.\nThe admin sets the maximum duration that can be requested and can't exceed 72 hours (`PT72H`), 90 days (`90D`), or 12 weeks (`P12W`). For example:\n\n  - 24 hours (`PT24H`)\n  - 7 days (`P7D`)\n  - 2 weeks (`P2W`)\n"
                     type: string
                 required:
                 - type
               approvalSequenceId:
-                description: The ID of the approval sequence
                 type: string
               priority:
-                description: The priority of the condition. The smaller the number, the higher the priority. The highest priority is 0. A new condition will default to the lowest priority.
                 type: integer
               name:
-                description: Writable unique key on create. Modifiable on update.
                 type: string
               description:
-                description: Human readable description
                 type: string
               connectionRef:
                 type: object

@@ -2,10 +2,10 @@ terraform: [okta_review]
 kind: Review
 shape: settings
 params:
-  campaignId: {type: string, description: The ID of the campaign.}
+  campaignId: {type: string}
   reviewId: {type: string}
 fields:
-  reviewerId: {type: string, description: The Okta user ID of the reviewer.}
+  reviewerId: {type: string}
   note: {type: string}
   reviewerLevel: {type: string, in a multi-level campaign.}
 required: [reviewerId, note]

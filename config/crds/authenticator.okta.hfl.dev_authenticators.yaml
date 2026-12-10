@@ -55,26 +55,20 @@ spec:
                 - INACTIVE
                 description: "The state to put it in, by its call (ACTIVE: POST /api/v1/authenticators/{authenticatorId}/lifecycle/activate, INACTIVE: POST /api/v1/authenticators/{authenticatorId}/lifecycle/deactivate); deleting the object sets INACTIVE."
               description:
-                description: The description of the authenticator. This setting is only available for the `webauthn` authenticator type (Passkeys).
                 type: string
               key:
-                description: A human-readable string that identifies the authenticator
                 type: string
               name:
-                description: Display name of the authenticator
                 type: string
               type:
-                description: The type of authenticator
                 type: string
               _links:
                 type: object
                 properties:
                   self:
-                    description: Link to the resource (self)
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -82,16 +76,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   activate:
-                    description: Link to activate the resource
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -99,16 +90,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   deactivate:
-                    description: Link to deactivate the resource
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -116,16 +104,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   methods:
-                    description: Link to authenticator methods
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -133,102 +118,77 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
               agreeToTerms:
-                description: A value of `true` indicates that the administrator accepts the [terms](https://www.okta.com/privacy-policy/) for creating a new authenticator. Okta requires that you accept the terms when creating a new `custom_app` authenticator. Other authenticators don't require this field.
                 type: boolean
               provider:
                 type: object
                 properties:
                   type:
-                    description: Provider type
                     type: string
                     enum:
                     - PUSH
                     - DUO
                     - TAC
                   configuration:
-                    description: The configuration of the provider
                     type: object
                     properties:
                       apns:
                         type: object
                         properties:
                           id:
-                            description: ID of the APNs (Apple Push Notification Service) [configurations](https://developer.okta.com/docs/reference/api/push-providers/)
                             type: string
                           appBundleId:
-                            description: AppBundleId of the APNs (Apple Push Notification Service) [configurations](https://developer.okta.com/docs/reference/api/push-providers/)
                             type: string
                           debugAppBundleId:
-                            description: DebugAppBundleId of the APNs (Apple Push Notification Service) [configurations](https://developer.okta.com/docs/reference/api/push-providers/)
                             type: string
                       fcm:
                         type: object
                         properties:
                           id:
-                            description: ID of the FCM (Firebase Cloud Messaging Service) [configurations](https://developer.okta.com/docs/reference/api/push-providers/)
                             type: string
                       host:
-                        description: The Duo Security API hostname
                         type: string
                       integrationKey:
-                        description: The Duo Security integration key
                         type: string
                       secretKey:
-                        description: The Duo Security secret key
                         type: string
                       userNameTemplate:
                         type: object
                         properties:
                           template:
-                            description: The Duo Security user template name
                             type: string
                       minTtl:
-                        description: Minimum time-to-live (TTL) of the TAC in minutes. The `minTtl` indicates the minimum amount of time that a TAC is valid. The `minTtl` must be less than the `maxTtl`.
                         type: number
                       maxTtl:
-                        description: Maximum TTL of the TAC in minutes. The `maxTtl` indicates the maximum amount of time that a TAC is valid. The `maxTtl` must be greater than the `minTtl`.
                         type: number
                       defaultTtl:
-                        description: The default TTL in minutes when you create a TAC. The `defaultTtl` indicates the actual amount of time that a TAC is valid before it expires. The `defaultTtl` must be greater than the `minTtl` and less than the `maxTtl`.
                         type: number
                       length:
-                        description: Defines the number of characters in a TAC. For example, a `length` of `16` means that the TAC is 16 characters.
                         type: number
                       complexity:
-                        description: Define the complexity of the TAC
                         type: object
                         properties:
                           numbers:
-                            description: Use numbers in the TAC. `numbers` is always `true` for the TAC authenticator.
                             type: boolean
                           letters:
-                            description: Use letters in the TAC
                             type: boolean
                           specialCharacters:
-                            description: Use special characters in the TAC
                             type: boolean
                       multiUseAllowed:
-                        description: Indicates whether a TAC can be used multiple times. If set to `true`, the TAC can be used multiple times until it expires.
                         type: boolean
               settings:
                 type: object
                 properties:
                   userVerification:
-                    description: User verification setting
                     type: string
                   appInstanceId:
-                    description: The application instance ID. For custom_app, you need to create an OIDC native app using the [Apps API](https://developer.okta.com/docs/reference/api/apps/) with `Authorization Code` and `Refresh Token` grant types. You can leave both `Sign-in redirect URIs` and `Sign-out redirect URIs` as the default values.
                     type: string
                   allowedFor:
-                    description: The allowed types of uses for the authenticator
                     type: string
                   tokenLifetimeInMinutes:
-                    description: Specifies the lifetime of an email token. Default value is 5 minutes.
                     type: number
                   channelBinding:
                     type: object
@@ -243,18 +203,12 @@ spec:
                     type: object
                     properties:
                       fips:
-                        description: "The FIPS compliance mode. \n\n> <x-lifecycle class=\"ea\"></x-lifecycle> **Note:** When the Flexible Okta Verify authenticator configuration feature is enabled, this is a common setting shared across all per-method authenticators (`okta_verify_totp`, `okta_verify_push`, `okta_verify_fastpass`). Updating this value on any one authenticator applies the change to all three."
                         type: string
                   enrollmentSecurityLevel:
-                    description: 'The security level required for device enrollment. `HIGH` restricts enrollment to hardware-bound keys only. `ANY` allows all enrollment channels.
-
-
-                      > <x-lifecycle class="ea"></x-lifecycle> **Note:** When the Flexible Okta Verify authenticator configuration feature is enabled, this is a common setting shared across all per-method authenticators (`okta_verify_totp`, `okta_verify_push`, `okta_verify_f'
                     type: string
                   userVerificationMethods:
                     type: array
                     items:
-                      description: Allowed user verification methods for Okta Verify authenticators
                       type: string
               connectionRef:
                 type: object

@@ -49,10 +49,8 @@ spec:
             type: object
             properties:
               captchaId:
-                description: The unique key of the associated CAPTCHA instance
                 type: string
               enabledPages:
-                description: An array of pages that have CAPTCHA enabled
                 type: array
                 items:
                   type: string

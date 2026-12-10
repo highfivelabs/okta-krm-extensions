@@ -49,16 +49,12 @@ spec:
             type: object
             properties:
               name:
-                description: The name of the CAPTCHA instance
                 type: string
               secretKey:
-                description: The secret key issued from the CAPTCHA provider to perform server-side validation for a CAPTCHA token
                 type: string
               siteKey:
-                description: The site key issued from the CAPTCHA provider to render a CAPTCHA on a page
                 type: string
               type:
-                description: The type of CAPTCHA provider
                 type: string
               connectionRef:
                 type: object

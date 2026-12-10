@@ -52,35 +52,27 @@ spec:
                 type: string
                 description: Fills {identitySourceId} in /api/v1/identity-sources/{identitySourceId}/users/{externalId}.
               externalId:
-                description: The external ID of the user in the identity source
                 type: string
               profile:
                 type: object
                 properties:
                   email:
-                    description: Email address of the user
                     type: string
                   firstName:
-                    description: First name of the user
                     nullable: true
                     type: string
                   homeAddress:
-                    description: Home address of the user
                     nullable: true
                     type: string
                   lastName:
-                    description: Last name of the user
                     nullable: true
                     type: string
                   mobilePhone:
-                    description: Mobile phone number of the user
                     nullable: true
                     type: string
                   secondEmail:
-                    description: Alternative email address of the user
                     type: string
                   userName:
-                    description: Username of the user
                     type: string
                 required:
                 - email

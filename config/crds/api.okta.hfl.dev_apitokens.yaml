@@ -52,27 +52,21 @@ spec:
                 type: string
                 description: Fills {apiTokenId} in /api/v1/api-tokens/{apiTokenId}.
               name:
-                description: The name associated with the API Token
                 type: string
               network:
-                description: The Network Condition of the API Token
                 type: object
                 properties:
                   connection:
-                    description: The connection type of the Network Condition
                     type: string
                   include:
-                    description: List of included IP network zones
                     type: array
                     items:
                       type: string
                   exclude:
-                    description: List of excluded IP network zones
                     type: array
                     items:
                       type: string
               userId:
-                description: The userId of the user who created the API Token
                 type: string
               connectionRef:
                 type: object

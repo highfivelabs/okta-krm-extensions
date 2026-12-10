@@ -49,10 +49,8 @@ spec:
             type: object
             properties:
               accessTokenEncryptedResponseAlgorithm:
-                description: The algorithm for encrypting access tokens issued by this authorization server. If this is requested, the response is signed, and then encrypted. The result is a nested JWT. The default, if omitted, is that no encryption is performed.
                 type: string
               audiences:
-                description: The recipients that the tokens are intended for. This becomes the `aud` claim in an access token. Okta currently supports only one audience.
                 type: array
                 items:
                   type: string
@@ -63,56 +61,38 @@ spec:
                     type: object
                     properties:
                       rotationMode:
-                        description: The Key rotation mode for the authorization server
                         type: string
                       use:
-                        description: How the key is used
                         type: string
               description:
-                description: The description of the custom authorization server
                 type: string
               issuer:
-                description: The complete URL for the custom authorization server. This becomes the `iss` claim in an access token.
                 type: string
               issuerMode:
-                description: 'Indicates which value is specified in the issuer of the tokens that a custom authorization server returns: the Okta org domain URL or a custom domain URL.
-
-
-                  `issuerMode` is visible if you have a custom URL domain configured or the Dynamic Issuer Mode feature enabled. If you have a custom URL domain configured, you can set a custom domain URL in a custom authorization server, and this property is re'
                 type: string
               jwks:
-                description: A [JSON Web Key Set](https://tools.ietf.org/html/rfc7517#section-5) for encrypting JWTs minted by the custom authorization server
                 type: object
                 properties:
                   keys:
                     type: array
                     items:
-                      description: "A [JSON Web Key (JWK)](https://tools.ietf.org/html/rfc7517) is a JSON representation of a cryptographic key. Okta can use the active key to encrypt the access token minted by the authorization server. Okta supports only RSA keys with 'use: enc'."
                       type: object
                       properties:
                         e:
-                          description: The key exponent of a RSA key
                           type: string
                         kid:
-                          description: The unique identifier of the key
                           type: string
                         kty:
-                          description: The type of public key
                           type: string
                         "n":
-                          description: The modulus of the RSA key
                           type: string
                         status:
-                          description: The status of the public key
                           type: string
                         use:
-                          description: The intended use of the public key
                           type: string
               jwks_uri:
-                description: URL string that references a JSON Web Key Set for encrypting JWTs minted by the custom authorization server
                 type: string
               name:
-                description: The name of the custom authorization server
                 type: string
               status:
                 type: string
@@ -120,11 +100,9 @@ spec:
                 type: object
                 properties:
                   self:
-                    description: Link to the resource (self)
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -132,16 +110,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   claims:
-                    description: Link to the authorization server claims
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -149,7 +124,6 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
@@ -157,7 +131,6 @@ spec:
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -165,18 +138,15 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   metadata:
-                    description: Link to the authorization server metadata
                     type: array
                     items:
                       type: object
                       properties:
                         hints:
-                          description: Describes allowed HTTP verbs for the `href`
                           type: object
                           properties:
                             allow:
@@ -184,16 +154,13 @@ spec:
                               items:
                                 type: string
                         href:
-                          description: Link URI
                           type: string
                       required:
                       - href
                   policies:
-                    description: Link to the authorization server policies
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -201,16 +168,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   rotateKey:
-                    description: Link to the authorization server key rotation
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -218,16 +182,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   scopes:
-                    description: Link to the authorization server scopes
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -235,7 +196,6 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href

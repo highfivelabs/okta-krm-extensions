@@ -49,19 +49,13 @@ spec:
             type: object
             properties:
               name:
-                description: Human-readable name of the Template
                 type: string
               template:
-                description: Text of the Template, including any [macros](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Template/)
                 type: string
               translations:
-                description: '- Template translations are optionally provided when you want to localize the SMS messages. Translations are provided as an object that contains `key:value` pairs: the language and the translated Template text. The key portion is a two-letter country code that conforms to [ISO 639-1](https://www.loc.gov/standards/iso639-2/php/code_list.php). The value is the translated SMS Template.
-
-                  - Just like wi'
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               type:
-                description: Type of the Template
                 type: string
               connectionRef:
                 type: object

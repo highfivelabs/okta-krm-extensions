@@ -49,26 +49,20 @@ spec:
             type: object
             properties:
               name:
-                description: Unique name for this Network Zone
                 type: string
               status:
-                description: Network Zone status
                 type: string
               type:
-                description: The type of Network Zone
                 type: string
               usage:
-                description: The usage of the Network Zone
                 type: string
               _links:
                 type: object
                 properties:
                   self:
-                    description: Link to the resource (self)
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -76,16 +70,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   activate:
-                    description: Link to activate the resource
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -93,16 +84,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   deactivate:
-                    description: Link to deactivate the resource
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -110,53 +98,33 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
               useAsExemptList:
-                description: 'You can **only** use this parameter when making a request to the Replace the network zone endpoint (`/api/v1/zones/{zoneId}`).
-
-                  Set this parameter to `true` in your request when you update the `DefaultExemptIpZone` to allow IPs through the blocklist.'
                 type: boolean
               gateways:
-                description: 'The IP addresses (range or CIDR form) for an IP Network Zone.
-
-                  The maximum array length is 150 entries for admin-created IP zones, 1000 entries for IP blocklist zones, and 5000 entries for the default system IP Zone.'
                 type: array
                 items:
-                  description: Specifies the value of an IP address expressed using either `range` or `CIDR` form.
                   type: object
                   properties:
                     type:
-                      description: Format of the IP addresses
                       type: string
                     value:
-                      description: Value in CIDR/range form, depending on the `type` specified
                       type: string
               proxies:
-                description: 'The IP addresses (range or CIDR form) that are allowed to forward a request from gateway addresses for an IP Network Zone.
-
-                  These proxies are automatically trusted by Threat Insights and used to identify the client IP of a request.
-
-                  The maximum array length is 150 entries for admin-created zones and 5000 entries for the default system IP Zone.'
                 nullable: true
                 type: array
                 items:
-                  description: Specifies the value of an IP address expressed using either `range` or `CIDR` form.
                   type: object
                   properties:
                     type:
-                      description: Format of the IP addresses
                       type: string
                     value:
-                      description: Value in CIDR/range form, depending on the `type` specified
                       type: string
               asns:
                 x-kubernetes-preserve-unknown-fields: true
-                description: An array of ASNs for a Network Zone
               proxyType:
-                description: The proxy type used for a Dynamic Network Zone
                 type: string
                 enum:
                 - "null"
@@ -165,22 +133,16 @@ spec:
                 - NotTorAnonymizer
               locations:
                 x-kubernetes-preserve-unknown-fields: true
-                description: An array of geolocations for a Dynamic Network Zone
               ipServiceCategories:
-                description: IP services, such as a proxy or VPN, to include or exclude for an Enhanced Dynamic Network Zone
                 type: object
                 properties:
                   include:
-                    description: IP services to include for an Enhanced Dynamic Network Zone
                     type: array
                     items:
-                      description: An IP service offered by a provider, such as a proxy or VPN
                       type: string
                   exclude:
-                    description: IP services to exclude for an Enhanced Dynamic Network Zone
                     type: array
                     items:
-                      description: An IP service offered by a provider, such as a proxy or VPN
                       type: string
               connectionRef:
                 type: object

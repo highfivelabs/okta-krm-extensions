@@ -50,11 +50,9 @@ spec:
             properties:
               campaignId:
                 type: string
-                description: The ID of the campaign.
               reviewId:
                 type: string
               reviewerId:
-                description: The Okta user ID of the reviewer.
                 type: string
               note:
                 type: string
