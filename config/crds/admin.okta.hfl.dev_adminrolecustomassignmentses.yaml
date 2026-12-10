@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: okta_admin_role_custom_assignments
     hfl.dev/api-path: /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/bindings/{roleIdOrLabel}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: admin.okta.hfl.dev
   scope: Namespaced

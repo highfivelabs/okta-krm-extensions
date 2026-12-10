@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: okta_link_value
     hfl.dev/api-path: PUT /api/v1/users/{userId}/linkedObjects/{primaryName}/{primaryUserId}; GET /api/v1/users/{primaryUserId}/linkedObjects/{associatedName}; DELETE /api/v1/users/{userId}/linkedObjects/{primaryName}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: link.okta.hfl.dev
   scope: Namespaced

@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: okta_app_oauth_role_assignment, okta_oauth2_v1_clients_role_access_certifications_admin, okta_oauth2_v1_clients_role_access_requests_admin, okta_oauth2_v1_clients_role_api_access_management_admin, okta_oauth2_v1_clients_role_app_admin, okta_oauth2_v1_clients_role_custom, okta_oauth2_v1_clients_role_group_membership_admin, okta_oauth2_v1_clients_role_help_desk_admin, okta_oauth2_v1_clients_role_org_admin, okta_oauth2_v1_clients_role_read_only_admin, okta_oauth2_v1_clients_role_report_admin, okta_oauth2_v1_clients_role_super_admin, okta_oauth2_v1_clients_role_user_admin, okta_oauth2_v1_clients_role_workflows_admin
     hfl.dev/api-path: /oauth2/v1/clients/{clientId}/roles/{roleAssignmentId}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: client.okta.hfl.dev
   scope: Namespaced

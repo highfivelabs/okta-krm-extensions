@@ -52,21 +52,21 @@
       "body": "{\"externalId\":\"example-externalId\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"example-externalId\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
+      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"example-externalId\",\"id\":\"example-id\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v1/identity-sources/example-identitySourceId/users/example-externalId",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"example-externalId\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
+      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"example-externalId\",\"id\":\"example-id\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v1/identity-sources/example-identitySourceId/users/example-externalId",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"example-externalId\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
+      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"example-externalId\",\"id\":\"example-id\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
     },
     {
       "method": "PATCH",
@@ -74,14 +74,14 @@
       "body": "{\"externalId\":\"changed-externalId\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"changed-externalId\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
+      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"changed-externalId\",\"id\":\"example-id\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v1/identity-sources/example-identitySourceId/users/example-externalId",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"changed-externalId\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
+      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"changed-externalId\",\"id\":\"example-id\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
     },
     {
       "method": "PATCH",
@@ -89,14 +89,14 @@
       "body": "{\"externalId\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"hfl-live-drift\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
+      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"hfl-live-drift\",\"id\":\"example-id\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v1/identity-sources/example-identitySourceId/users/example-externalId",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"hfl-live-drift\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
+      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"hfl-live-drift\",\"id\":\"example-id\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
     },
     {
       "method": "PATCH",
@@ -104,14 +104,14 @@
       "body": "{\"externalId\":\"changed-externalId\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"changed-externalId\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
+      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"changed-externalId\",\"id\":\"example-id\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v1/identity-sources/example-identitySourceId/users/example-externalId",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"changed-externalId\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
+      "response": "{\"created\":\"2000-01-01T00:00:00Z\",\"externalId\":\"changed-externalId\",\"id\":\"example-id\",\"lastUpdated\":\"2000-01-01T00:00:00Z\"}\n"
     },
     {
       "method": "DELETE",

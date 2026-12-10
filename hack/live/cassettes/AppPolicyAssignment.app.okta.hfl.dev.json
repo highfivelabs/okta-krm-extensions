@@ -1,0 +1,91 @@
+{
+  "recorded": "2026-12-10T00:45:39Z",
+  "target": "Okta Integrator org",
+  "vars": {
+    "apaApp": "0oa1asqnwf69KScmd698",
+    "apaPolicy": "rst1asqkyyvVZdcAV698",
+    "arcaIssuer": "{{baseURL}}",
+    "arcaMember": "00g1asqov03bz5K4c698",
+    "arcaOrg": "{{redacted}}",
+    "arcaRS": "iam1asqoncc6vTlNr698",
+    "arcaRole": "cr01asqpp03uk2oFA698",
+    "arcaTarget": "00g1asqqofpFRgrZa698",
+    "argGroup": "00g1asqn02vFIjBdj698",
+    "argKeep": "00g1asqquissIlqYz698",
+    "argRole": "I5JE6VKQL5GUKTKCIVJFGSCJKBPUCRCNJFHA",
+    "argUser": "00u1asqllankLaNsh698"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v1/apps",
+      "body": "{\"label\":\"{{name}}-app\",\"settings\":{\"signOn\":{\"loginUrl\":\"https://{{name}}.example.com/login\"}},\"signOnMode\":\"AUTO_LOGIN\",\"visibility\":{\"autoSubmitToolbar\":false,\"hide\":{\"iOS\":false,\"web\":false}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_links\":{\"accessPolicy\":{\"href\":\"{{baseURL}}/api/v1/policies/rst19y29o1kfDk353698\"},\"appLinks\":[{\"href\":\"{{baseURL}}/home/{{tenant}}_hfllive2612100045e9f746app_1/0oa1asqnwf69KScmd698/aln1asqw5uugbQzZQ698\",\"name\":\"{{tenant}}_hfllive2612100045e9f746app_1_link\",\"type\":\"text/html\"}],\"deactivate\":{\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/lifecycle/deactivate\"},\"groups\":{\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/groups\"},\"logo\":[{\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/default.6770228fb0dab49a1695ef440a5279bb.png\",\"name\":\"medium\",\"type\":\"image/png\"}],\"policies\":{\"hints\":{\"allow\":[\"PUT\"]},\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/policies\"},\"profileEnrollment\":{\"href\":\"{{baseURL}}/api/v1/policies/rst19y29o1mWcG8j3698\"},\"uploadLogo\":{\"hints\":{\"allow\":[\"POST\"]},\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/logo\"},\"users\":{\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/users\"}},\"accessibility\":{\"errorRedirectUrl\":null,\"loginRedirectUrl\":null,\"selfService\":false},\"created\":\"2026-12-10T00:45:39.000Z\",\"credentials\":{\"revealPassword\":false,\"scheme\":\"EDIT_USERNAME_AND_PASSWORD\",\"signing\":{},\"userNameTemplate\":{\"template\":\"{{redacted}}\",\"type\":\"BUILT_IN\"}},\"features\":[],\"id\":\"0oa1asqnwf69KScmd698\",\"label\":\"{{name}}-app\",\"lastUpdated\":\"2026-12-10T00:45:39.000Z\",\"name\":\"{{tenant}}_hfllive2612100045e9f746app_1\",\"orn\":\"orn:okta:idp:{{redacted}}:apps:{{tenant}}_hfllive2612100045e9f746app_1:0oa1asqnwf69KScmd698\",\"settings\":{\"app\":{},\"emOptInStatus\":\"NONE\",\"implicitAssignment\":false,\"manualProvisioning\":false,\"notes\":{\"admin\":null,\"enduser\":null},\"notifications\":{\"vpn\":{\"helpUrl\":null,\"message\":null,\"network\":{\"connection\":\"DISABLED\"}}},\"signOn\":{\"loginUrl\":\"https://{{name}}.example.com/login\",\"redirectUrl\":null}},\"signOnMode\":\"AUTO_LOGIN\",\"status\":\"ACTIVE\",\"universalLogout\":{\"status\":\"UNSUPPORTED\"},\"visibility\":{\"appLinks\":{\"{{tenant}}_hfllive2612100045e9f746app_1_link\":true},\"autoLaunch\":false,\"autoSubmitToolbar\":false,\"hide\":{\"iOS\":false,\"web\":false}}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/policies",
+      "body": "{\"name\":\"{{name}}-p\",\"type\":\"ACCESS_POLICY\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"rst1asqkyyvVZdcAV698\",\"status\":\"ACTIVE\",\"name\":\"{{name}}-p\",\"priority\":1,\"system\":false,\"conditions\":null,\"created\":\"2026-12-10T00:45:40.000Z\",\"lastUpdated\":\"2026-12-10T00:45:40.000Z\",\"_links\":{\"mappings\":{\"href\":\"{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698/mappings\",\"hints\":{\"allow\":[\"GET\",\"POST\"]}},\"self\":{\"href\":\"{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698\",\"hints\":{\"allow\":[\"GET\",\"PUT\",\"DELETE\"]}},\"rules\":{\"href\":\"{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698/rules\",\"hints\":{\"allow\":[\"GET\",\"POST\"]}},\"userIdentificationPolicy\":{\"href\":\"{{baseURL}}/api/v1/policies/rst1asqkyyx1SAsx7698\",\"hints\":{\"allow\":[\"GET\"]}},\"deactivate\":{\"href\":\"{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698/lifecycle/deactivate\",\"hints\":{\"allow\":[\"POST\"]}}},\"type\":\"ACCESS_POLICY\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/policies/rst1asqkyyvVZdcAV698/app",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[]",
+      "link": "\u003c{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698/app?limit=20\u003e; rel=\"self\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/policies/rst1asqkyyvVZdcAV698/app",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[]",
+      "link": "\u003c{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698/app?limit=20\u003e; rel=\"self\""
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/apps/0oa1asqnwf69KScmd698/policies/rst1asqkyyvVZdcAV698",
+      "body": "{}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/policies/rst1asqkyyvVZdcAV698/app",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[{\"_links\":{\"accessPolicy\":{\"href\":\"{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698\"},\"appLinks\":[{\"href\":\"{{baseURL}}/home/{{tenant}}_hfllive2612100045e9f746app_1/0oa1asqnwf69KScmd698/aln1asqw5uugbQzZQ698\",\"name\":\"{{tenant}}_hfllive2612100045e9f746app_1_link\",\"type\":\"text/html\"}],\"deactivate\":{\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/lifecycle/deactivate\"},\"groups\":{\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/groups\"},\"logo\":[{\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/default.6770228fb0dab49a1695ef440a5279bb.png\",\"name\":\"medium\",\"type\":\"image/png\"}],\"policies\":{\"hints\":{\"allow\":[\"PUT\"]},\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/policies\"},\"policyMapping\":{\"href\":\"{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698/mappings/rsm1asqqrgkeh6mtG698\"},\"profileEnrollment\":{\"href\":\"{{baseURL}}/api/v1/policies/rst19y29o1mWcG8j3698\"},\"uploadLogo\":{\"hints\":{\"allow\":[\"POST\"]},\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/logo\"},\"users\":{\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/users\"}},\"accessibility\":{\"errorRedirectUrl\":null,\"loginRedirectUrl\":null,\"selfService\":false},\"created\":\"2026-12-10T00:45:39.000Z\",\"credentials\":{\"revealPassword\":false,\"scheme\":\"EDIT_USERNAME_AND_PASSWORD\",\"signing\":{},\"userNameTemplate\":{\"template\":\"{{redacted}}\",\"type\":\"BUILT_IN\"}},\"features\":[],\"id\":\"0oa1asqnwf69KScmd698\",\"label\":\"{{name}}-app\",\"lastUpdated\":\"2026-12-10T00:45:39.000Z\",\"name\":\"{{tenant}}_hfllive2612100045e9f746app_1\",\"orn\":\"orn:okta:idp:{{redacted}}:apps:{{tenant}}_hfllive2612100045e9f746app_1:0oa1asqnwf69KScmd698\",\"settings\":{\"app\":{},\"emOptInStatus\":\"NONE\",\"implicitAssignment\":false,\"manualProvisioning\":false,\"notes\":{\"admin\":null,\"enduser\":null},\"notifications\":{\"vpn\":{\"helpUrl\":null,\"message\":null,\"network\":{\"connection\":\"DISABLED\"}}},\"signOn\":{\"loginUrl\":\"https://{{name}}.example.com/login\",\"redirectUrl\":null}},\"signOnMode\":\"AUTO_LOGIN\",\"status\":\"ACTIVE\",\"universalLogout\":{\"status\":\"UNSUPPORTED\"},\"visibility\":{\"appLinks\":{\"{{tenant}}_hfllive2612100045e9f746app_1_link\":true},\"autoLaunch\":false,\"autoSubmitToolbar\":false,\"hide\":{\"iOS\":false,\"web\":false}}}]",
+      "link": "\u003c{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698/app?limit=20\u003e; rel=\"self\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/policies/rst1asqkyyvVZdcAV698/app",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[{\"_links\":{\"accessPolicy\":{\"href\":\"{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698\"},\"appLinks\":[{\"href\":\"{{baseURL}}/home/{{tenant}}_hfllive2612100045e9f746app_1/0oa1asqnwf69KScmd698/aln1asqw5uugbQzZQ698\",\"name\":\"{{tenant}}_hfllive2612100045e9f746app_1_link\",\"type\":\"text/html\"}],\"deactivate\":{\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/lifecycle/deactivate\"},\"groups\":{\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/groups\"},\"logo\":[{\"href\":\"https://ok14static.oktacdn.com/assets/img/logos/default.6770228fb0dab49a1695ef440a5279bb.png\",\"name\":\"medium\",\"type\":\"image/png\"}],\"policies\":{\"hints\":{\"allow\":[\"PUT\"]},\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/policies\"},\"policyMapping\":{\"href\":\"{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698/mappings/rsm1asqqrgkeh6mtG698\"},\"profileEnrollment\":{\"href\":\"{{baseURL}}/api/v1/policies/rst19y29o1mWcG8j3698\"},\"uploadLogo\":{\"hints\":{\"allow\":[\"POST\"]},\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/logo\"},\"users\":{\"href\":\"{{baseURL}}/api/v1/apps/0oa1asqnwf69KScmd698/users\"}},\"accessibility\":{\"errorRedirectUrl\":null,\"loginRedirectUrl\":null,\"selfService\":false},\"created\":\"2026-12-10T00:45:39.000Z\",\"credentials\":{\"revealPassword\":false,\"scheme\":\"EDIT_USERNAME_AND_PASSWORD\",\"signing\":{},\"userNameTemplate\":{\"template\":\"{{redacted}}\",\"type\":\"BUILT_IN\"}},\"features\":[],\"id\":\"0oa1asqnwf69KScmd698\",\"label\":\"{{name}}-app\",\"lastUpdated\":\"2026-12-10T00:45:39.000Z\",\"name\":\"{{tenant}}_hfllive2612100045e9f746app_1\",\"orn\":\"orn:okta:idp:{{redacted}}:apps:{{tenant}}_hfllive2612100045e9f746app_1:0oa1asqnwf69KScmd698\",\"settings\":{\"app\":{},\"emOptInStatus\":\"NONE\",\"implicitAssignment\":false,\"manualProvisioning\":false,\"notes\":{\"admin\":null,\"enduser\":null},\"notifications\":{\"vpn\":{\"helpUrl\":null,\"message\":null,\"network\":{\"connection\":\"DISABLED\"}}},\"signOn\":{\"loginUrl\":\"https://{{name}}.example.com/login\",\"redirectUrl\":null}},\"signOnMode\":\"AUTO_LOGIN\",\"status\":\"ACTIVE\",\"universalLogout\":{\"status\":\"UNSUPPORTED\"},\"visibility\":{\"appLinks\":{\"{{tenant}}_hfllive2612100045e9f746app_1_link\":true},\"autoLaunch\":false,\"autoSubmitToolbar\":false,\"hide\":{\"iOS\":false,\"web\":false}}}]",
+      "link": "\u003c{{baseURL}}/api/v1/policies/rst1asqkyyvVZdcAV698/app?limit=20\u003e; rel=\"self\""
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/apps/0oa1asqnwf69KScmd698/lifecycle/deactivate",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/apps/0oa1asqnwf69KScmd698",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/policies/rst1asqkyyvVZdcAV698",
+      "status": 204
+    }
+  ]
+}

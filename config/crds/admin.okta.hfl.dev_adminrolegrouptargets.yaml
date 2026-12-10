@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: okta_admin_role_targets
     hfl.dev/api-path: /api/v1/users/{userId}/roles/{roleAssignmentId}/targets/groups/{groupId}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: admin.okta.hfl.dev
   scope: Namespaced
