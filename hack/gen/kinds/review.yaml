@@ -7,7 +7,7 @@ params:
 fields:
   reviewerId: {type: string}
   note: {type: string}
-  reviewerLevel: {type: string, in a multi-level campaign.}
+  reviewerLevel: {type: string}
 required: [reviewerId, note]
 compareReturnedOnly: true
 sample: {campaignId: example-campaign-id, reviewId: example-review-id, reviewerId: example-user-id, note: Moved to the team lead}
