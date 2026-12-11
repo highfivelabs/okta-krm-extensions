@@ -49,37 +49,26 @@ spec:
             type: object
             properties:
               actions:
-                description: Action to apply to a user
                 type: object
                 properties:
                   assignUserToRealm:
-                    description: Action that assigns a user to a realm
                     type: object
                     properties:
                       realmId:
-                        description: ID of the realm
                         type: string
               conditions:
-                description: Conditions of applying realm assignment
                 type: object
                 properties:
                   expression:
-                    description: Conditional expression
                     type: object
                     properties:
                       value:
-                        description: Value of the condition expression
                         type: string
                   profileSourceId:
-                    description: ID of the profile source
                     type: string
               name:
-                description: Name of the realm
                 type: string
               priority:
-                description: 'The priority of the realm assignment. The lower the number, the higher the priority. This helps resolve conflicts between realm assignments.
-
-                  > **Note:** When you create realm assignments in bulk, realm assignment priorities must be unique.'
                 type: integer
               connectionRef:
                 type: object

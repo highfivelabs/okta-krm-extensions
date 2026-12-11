@@ -2,7 +2,7 @@ terraform: [okta_app_saml_app_settings]
 kind: AppSamlAppSettings
 shape: settings
 params:
-  appId: {type: string, description: The SAML app's ID.}
+  appId: {type: string}
 envelope: settings
 bodyEnvelope: settings
 fields:

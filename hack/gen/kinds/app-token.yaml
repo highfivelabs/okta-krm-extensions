@@ -3,7 +3,7 @@ kind: AppToken
 shape: settings
 params:
   appId: {type: string}
-  tokenId: {type: string, description: The token's ID.}
+  tokenId: {type: string}
 state:
   field: status
   description: "REVOKED revokes the token (DELETE /api/v1/apps/{appId}/tokens/{tokenId}); deleting the object does too."

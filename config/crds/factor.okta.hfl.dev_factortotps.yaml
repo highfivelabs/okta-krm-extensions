@@ -64,14 +64,12 @@ spec:
                   acceptableAdjacentIntervals:
                     type: integer
                   encoding:
-                    description: Shared secret encoding.
                     type: string
                     enum:
                     - base32
                     - base64
                     - hexadecimal
                   hmacAlgorithm:
-                    description: HMAC algorithm.
                     type: string
                     enum:
                     - HMacSHA1

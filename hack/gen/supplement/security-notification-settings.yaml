@@ -10,16 +10,13 @@ paths:
   /api/internal/org/settings/security-notification-settings:
     get:
       operationId: getSecurityNotificationSettings
-      summary: Retrieve the security notification email settings
       responses:
         '200':
-          description: The settings
           content:
             application/json:
               schema: {$ref: '#/components/schemas/SecurityNotificationSettings'}
     put:
       operationId: replaceSecurityNotificationSettings
-      summary: Replace the security notification email settings
       requestBody:
         required: true
         content:

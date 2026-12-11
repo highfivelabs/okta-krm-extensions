@@ -52,16 +52,12 @@ spec:
                 type: string
                 description: Fills {principalRateLimitId} in /api/v1/principal-rate-limits/{principalRateLimitId}.
               defaultConcurrencyPercentage:
-                description: The default percentage of a given concurrency limit threshold that the owning principal can consume
                 type: integer
               defaultPercentage:
-                description: The default percentage of a given rate limit threshold that the owning principal can consume
                 type: integer
               principalId:
-                description: The unique identifier of the principal. This is the ID of the API token or OAuth 2.0 app.
                 type: string
               principalType:
-                description: The type of principal, either an API token or an OAuth 2.0 app
                 type: string
               connectionRef:
                 type: object

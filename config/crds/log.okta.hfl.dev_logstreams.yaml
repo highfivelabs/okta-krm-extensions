@@ -49,32 +49,23 @@ spec:
             type: object
             properties:
               name:
-                description: Unique name for the log stream object
                 type: string
               type:
-                description: "Specifies the streaming provider used\n\nSupported providers:\n  * `aws_eventbridge` ([AWS EventBridge](https://aws.amazon.com/eventbridge))\n  * `splunk_cloud_logstreaming` ([Splunk Cloud](https://www.splunk.com/en_us/software/splunk-cloud-platform.html))\n\nSelect the provider type to see provider-specific configurations in the `settings` property:"
                 type: string
               settings:
-                description: Specifies the configuration for the `aws_eventbridge` log stream type. This configuration can't be modified after creation.
                 type: object
                 properties:
                   accountId:
-                    description: Your AWS account ID
                     type: string
                   eventSourceName:
-                    description: An alphanumeric name (no spaces) to identify this event source in AWS EventBridge
                     type: string
                   region:
-                    description: The destination AWS region where your event source is located
                     type: string
                   edition:
-                    description: Edition of the Splunk Cloud instance
                     type: string
                   host:
-                    description: "The domain name for your Splunk Cloud instance. Don't include `http` or `https` in the string. For example: `acme.splunkcloud.com`"
                     type: string
                   token:
-                    description: The HEC token for your Splunk Cloud HTTP Event Collector. The token value is set at object creation, but isn't returned.
                     type: string
               connectionRef:
                 type: object

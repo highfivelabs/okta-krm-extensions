@@ -55,33 +55,23 @@ spec:
                     type: object
                     properties:
                       properties:
-                        description: The `#base` object properties
                         type: object
                         properties:
                           description:
-                            description: Human readable description of the group
                             type: object
                             properties:
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: Name of the property as it exists in an external application
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               items:
                                 type: object
@@ -97,7 +87,6 @@ spec:
                                   type:
                                     type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -107,18 +96,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -129,7 +114,6 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -140,46 +124,32 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
-                                description: Determines whether a group attribute can be set at the individual or group level
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           name:
-                            description: Unique identifier for the group
                             type: object
                             properties:
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: Name of the property as it exists in an external application
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               items:
                                 type: object
@@ -195,7 +165,6 @@ spec:
                                   type:
                                     type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -205,18 +174,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -227,7 +192,6 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -238,52 +202,37 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
-                                description: Determines whether a group attribute can be set at the individual or group level
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                   custom:
-                    description: All custom profile properties are defined in a profile subschema with the resolution scope `#custom`
                     type: object
                     properties:
                       properties:
-                        description: The `#custom` object properties
                         type: object
                         additionalProperties:
                           type: object
                           properties:
                             description:
-                              description: Description of the property
                               type: string
                             enum:
-                              description: 'Enumerated value of the property.
-
-
-                                The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                               nullable: true
                               type: array
                               items:
                                 x-kubernetes-preserve-unknown-fields: true
                             externalName:
-                              description: Name of the property as it exists in an external application
                               type: string
                             externalNamespace:
-                              description: Namespace from the external application
                               type: string
                             format:
-                              description: Identifies the type of data represented by the string
                               type: string
                             items:
                               type: object
@@ -299,7 +248,6 @@ spec:
                                 type:
                                   type: string
                             master:
-                              description: Identifies where the property is mastered
                               type: object
                               properties:
                                 priority:
@@ -309,18 +257,14 @@ spec:
                                 type:
                                   type: string
                             maxLength:
-                              description: Maximum character length of a string property
                               nullable: true
                               type: integer
                             minLength:
-                              description: Minimum character length of a string property
                               nullable: true
                               type: integer
                             mutability:
-                              description: Defines the mutability of the property
                               type: string
                             oneOf:
-                              description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                               nullable: true
                               type: array
                               items:
@@ -331,7 +275,6 @@ spec:
                                   title:
                                     x-kubernetes-preserve-unknown-fields: true
                             permissions:
-                              description: Access control permissions for the property
                               nullable: true
                               type: array
                               items:
@@ -342,24 +285,18 @@ spec:
                                   principal:
                                     x-kubernetes-preserve-unknown-fields: true
                             required:
-                              description: Determines whether the property is required
                               nullable: true
                               type: boolean
                             scope:
-                              description: Determines whether a group attribute can be set at the individual or group level
                               type: string
                             title:
-                              description: User-defined display name for the property
                               type: string
                             type:
-                              description: Type of property
                               type: string
                             unique:
-                              description: Determines whether property values must be unique
                               nullable: true
                               type: boolean
               description:
-                description: Description for the schema
                 type: string
               properties:
                 type: object
@@ -375,7 +312,6 @@ spec:
                             $ref:
                               type: string
               title:
-                description: User-defined display name for the schema
                 type: string
               connectionRef:
                 type: object

@@ -49,23 +49,18 @@ spec:
             type: object
             properties:
               description:
-                description: The human-readable description of the user type
                 type: string
               displayName:
-                description: The human-readable name of the user type
                 type: string
               name:
-                description: The name of the user type. The name must start with A-Z or a-z and contain only A-Z, a-z, 0-9, or underscore (_) characters. This value becomes read-only after creation and can't be updated.
                 type: string
               _links:
                 type: object
                 properties:
                   self:
-                    description: Link to the resource (self)
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -73,16 +68,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   schema:
-                    description: The associated schema
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -90,7 +82,6 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href

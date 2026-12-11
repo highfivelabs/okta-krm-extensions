@@ -50,7 +50,6 @@ spec:
             properties:
               appId:
                 type: string
-                description: The SAML app's ID.
               app:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true

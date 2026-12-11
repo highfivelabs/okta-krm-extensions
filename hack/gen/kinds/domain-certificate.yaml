@@ -5,7 +5,7 @@ params:
   domainId: {type: string}
 fields:
   type: {type: string, enum: [PEM]}
-  certificate: {type: string, description: The PEM-encoded certificate.}
+  certificate: {type: string}
   certificateChain: {type: string}
   privateKey: {type: string}
 required: [type, certificate, certificateChain, privateKey]

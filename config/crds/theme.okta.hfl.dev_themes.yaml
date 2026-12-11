@@ -55,46 +55,25 @@ spec:
                 type: string
                 description: Fills {themeId} in /api/v1/brands/{brandId}/themes/{themeId}.
               emailTemplateTouchPointVariant:
-                description: 'Variant for email templates. You can publish a theme for email templates with different combinations of assets. Variants are preset combinations of those assets.
-
-                  '
                 type: string
                 default: OKTA_DEFAULT
               endUserDashboardTouchPointVariant:
-                description: 'Variant for the Okta End-User Dashboard. You can publish a theme for end-user dashboard with different combinations of assets. Variants are preset combinations of those assets.
-
-                  '
                 type: string
                 default: OKTA_DEFAULT
               errorPageTouchPointVariant:
-                description: 'Variant for the error page. You can publish a theme for error page with different combinations of assets. Variants are preset combinations of those assets.
-
-                  '
                 type: string
                 default: OKTA_DEFAULT
               loadingPageTouchPointVariant:
-                description: 'Variant for the Okta loading page. You can publish a theme for Okta loading page with different combinations of assets. Variants are preset combinations of those assets.
-
-                  '
                 type: string
               primaryColorContrastHex:
-                description: Primary color contrast hex code
                 type: string
               primaryColorHex:
-                description: Primary color hex code
                 type: string
               secondaryColorContrastHex:
-                description: Secondary color contrast hex code
                 type: string
               secondaryColorHex:
-                description: Secondary color hex code
                 type: string
               signInPageTouchPointVariant:
-                description: 'Variant for the Okta sign-in page. You can publish a theme for sign-in page with different combinations of assets. Variants are preset combinations of those assets.
-
-                  > **Note:**  For a non-`OKTA_DEFAULT` variant, `primaryColorHex` is used for button background color and `primaryColorContrastHex` is used to optimize the opacity for button text.
-
-                  '
                 type: string
               connectionRef:
                 type: object

@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {groupOrExternalId} in /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId}/membership/{memberExternalId}.
               memberExternalId:
-                description: The external ID of the user to be added as a member of the group in Okta
                 type: string
               connectionRef:
                 type: object

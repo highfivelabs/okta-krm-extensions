@@ -61,7 +61,6 @@ spec:
                     type: object
                     properties:
                       accessTokenLifetimeMinutes:
-                        description: Lifetime of the access token in minutes. The minimum is five minutes. The maximum is one day.
                         type: integer
                       inlineHook:
                         type: object
@@ -69,47 +68,37 @@ spec:
                           id:
                             type: string
                       refreshTokenLifetimeMinutes:
-                        description: Lifetime of the refresh token is the minimum access token lifetime.
                         type: integer
                       refreshTokenWindowMinutes:
-                        description: Timeframe when the refresh token is valid. The minimum is 10 minutes. The maximum is five years (2,628,000 minutes).
                         type: integer
               conditions:
                 type: object
                 properties:
                   grantTypes:
-                    description: Array of grant types that this condition includes. Determines the mechanism that Okta uses to authorize the creation of the tokens.
                     type: object
                     properties:
                       include:
-                        description: Array of grant types that this condition includes.
                         type: array
                         items:
                           type: string
                   people:
-                    description: Identifies Users and Groups that are used together
                     type: object
                     properties:
                       groups:
-                        description: Specifies a set of Groups whose Users are to be included
                         type: object
                         properties:
                           include:
-                            description: Groups to be included
                             type: array
                             items:
                               type: string
                       users:
-                        description: Specifies a set of Users to be included
                         type: object
                         properties:
                           include:
-                            description: Users to be included
                             type: array
                             items:
                               type: string
                   scopes:
-                    description: Array of scopes that the condition includes
                     type: object
                     properties:
                       include:
@@ -117,22 +106,17 @@ spec:
                         items:
                           type: string
               name:
-                description: Name of the rule
                 type: string
               priority:
-                description: Priority of the rule
                 type: integer
               status:
-                description: Status of the rule
                 type: string
                 enum:
                 - ACTIVE
                 - INACTIVE
               system:
-                description: Set to `true` for system rules. You can't delete system rules.
                 type: boolean
               type:
-                description: Rule type
                 type: string
                 enum:
                 - RESOURCE_ACCESS
@@ -140,11 +124,9 @@ spec:
                 type: object
                 properties:
                   self:
-                    description: Link to the resource (self)
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -152,16 +134,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   activate:
-                    description: Link to activate the resource
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -169,16 +148,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   deactivate:
-                    description: Link to deactivate the resource
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -186,7 +162,6 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href

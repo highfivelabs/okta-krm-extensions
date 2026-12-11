@@ -52,28 +52,20 @@ spec:
                 type: string
                 description: Fills {authServerId} in /api/v1/authorizationServers/{authServerId}/scopes/{scopeId}.
               consent:
-                description: Indicates whether a consent dialog is needed for the Scope
                 type: string
               default:
-                description: Indicates if this Scope is a default scope
                 type: boolean
               description:
-                description: Description of the Scope
                 type: string
               displayName:
-                description: Name of the end user displayed in a consent dialog
                 type: string
               metadataPublish:
-                description: Indicates whether the Scope is included in the metadata
                 type: string
               name:
-                description: Scope name
                 type: string
               optional:
-                description: Indicates whether the Scope is optional. When set to `true`, the user can skip consent for the scope.
                 type: boolean
               system:
-                description: Indicates if Okta created the Scope
                 type: boolean
               connectionRef:
                 type: object

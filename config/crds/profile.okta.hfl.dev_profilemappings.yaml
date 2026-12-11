@@ -52,14 +52,11 @@ spec:
                 type: string
                 description: Fills {mappingId} in /api/v1/mappings/{mappingId}.
               properties:
-                description: A target property, in string form, that maps to a valid [JSON Schema Draft](https://tools.ietf.org/html/draft-zyp-json-schema-04) document.
                 type: object
                 properties:
                   expression:
-                    description: Combination or single source properties that are mapped to the target property. See [Okta Expression Language](https://developer.okta.com/docs/reference/okta-expression-language/).
                     type: string
                   pushStatus:
-                    description: "Indicates whether to update target properties for user create and update or just for user create.\n\n- Having a pushStatus of `PUSH` causes properties in the target to be updated on create and update. \n- Having a pushStatus of `DONT_PUSH` causes properties in the target to be updated only on create."
                     type: string
               connectionRef:
                 type: object
