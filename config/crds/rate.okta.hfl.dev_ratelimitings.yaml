@@ -51,6 +51,7 @@ spec:
               defaultMode:
                 type: string
               useCaseModeOverrides:
+                description: A map of Per-Client Rate Limit Use Case to the applicable PerClientRateLimitMode. Overrides the `defaultMode` property for the specified use cases.
                 type: object
                 properties:
                   LOGIN_PAGE:

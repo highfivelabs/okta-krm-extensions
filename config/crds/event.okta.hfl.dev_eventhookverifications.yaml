@@ -51,7 +51,7 @@ spec:
               eventHookId:
                 type: string
               verificationStatus:
-                description: "The state to put it in, by its call (VERIFIED: POST /api/v1/eventHooks/{eventHookId}/lifecycle/verify). Unset: left as it is."
+                description: "VERIFIED: POST /api/v1/eventHooks/{eventHookId}/lifecycle/verify is made while the hook's status is another."
                 type: string
                 enum:
                 - VERIFIED
