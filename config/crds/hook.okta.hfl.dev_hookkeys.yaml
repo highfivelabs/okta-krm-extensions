@@ -49,6 +49,7 @@ spec:
             type: object
             properties:
               name:
+                description: Display name for the key
                 type: string
               connectionRef:
                 type: object
