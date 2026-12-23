@@ -3440,9 +3440,11 @@ kinds:
     brandid: example-brandId
     path: example-path
     representation:
-      webcredentials:
-        apps:
-        - ABCDE12345.com.example.app
+    - relation:
+      - delegate_permission/common.handle_all_urls
+      target:
+        namespace: android_app
+        package_name: com.example.app
   serverFields:
     _links: {}
   readiness: fake

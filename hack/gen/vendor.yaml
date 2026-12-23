@@ -48,6 +48,8 @@ overrides:
   # A condition's values are lists of names; the spec calls each an object.
   anyValue:
     /api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}: [conditions.include, conditions.exclude]
+    # assetlinks.json is a list; the spec calls every file's content an object.
+    /api/v1/brands/{brandId}/well-known-uris/{path}/customized: [representation]
   # API resources no Terraform type manages (hack/gen/api-kinds.patch).
   apiKinds:
     /api/v1/brands/{brandId}/pages/error/customized: CustomizedErrorPage
@@ -90,7 +92,7 @@ overrides:
     /api/v1/apps/{appId}/credentials/jwks/{keyId}: {kid: example-key, kty: RSA, use: sig, alg: RS256, e: AQAB, n: example-modulus, status: ACTIVE}
     /api/v1/brands/{brandId}/pages/error/preview: {pageContent: "<!DOCTYPE html><html><body>{{errorSummary}}</body></html>"}
     /api/v1/brands/{brandId}/well-known-uris/{path}/customized:
-      representation: {webcredentials: {apps: ["ABCDE12345.com.example.app"]}}
+      representation: [{relation: [delegate_permission/common.handle_all_urls], target: {namespace: android_app, package_name: com.example.app}}]
     /api/v1/iam/governance/bundles/{bundleId}:
       name: example-bundle
       entitlements: [{role: GROUP_MEMBERSHIP_ADMIN}]
@@ -528,7 +530,7 @@ describe:
     spec.detectionMethod: "STANDARD or ENHANCED."
   BrandWellKnownUri:
     spec.path: "apple-app-site-association, assetlinks.json or webauthn."
-    spec.representation: "The file's content, as a JSON object."
+    spec.representation: "The file's content: a list for assetlinks.json, an object for the others."
   GovernanceBundle:
     spec.entitlements: "Each entry's role, with its targets or resource sets. Okta does not answer them in the bundle, so a change made in Okta is not seen."
   TelephonyProvider:

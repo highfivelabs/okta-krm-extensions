@@ -54,9 +54,8 @@ spec:
                 type: string
                 description: apple-app-site-association, assetlinks.json or webauthn.
               representation:
-                type: object
                 x-kubernetes-preserve-unknown-fields: true
-                description: The file's content, as a JSON object.
+                description: "The file's content: a list for assetlinks.json, an object for the others."
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
