@@ -49,13 +49,8 @@ spec:
             type: object
             properties:
               certificateSourceType:
-                description: Certificate source type that indicates whether the certificate is provided by the user or Okta.
                 type: string
               domain:
-                description: 'Custom domain name
-
-
-                  > **Note:** You can''t use the reserved `drapp.{yourOrgSubDomain}.okta.com` domain.'
                 type: string
               connectionRef:
                 type: object

@@ -49,23 +49,17 @@ spec:
             type: object
             properties:
               name:
-                description: The name of the security events provider instance
                 type: string
               settings:
-                description: Information about the security events provider for signal ingestion
                 type: object
                 properties:
                   well_known_url:
-                    description: The published well-known URL of the security events provider (the SSF transmitter)
                     type: string
                   issuer:
-                    description: Issuer URL
                     type: string
                   jwks_url:
-                    description: The public URL where the JWKS public key is uploaded
                     type: string
               type:
-                description: The app type of the security events provider
                 type: string
               connectionRef:
                 type: object

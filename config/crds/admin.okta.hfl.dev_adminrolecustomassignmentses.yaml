@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {resourceSetIdOrLabel} in /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/bindings/{roleIdOrLabel}.
               members:
-                description: URLs to user and/or group instances that are assigned to the role
                 type: array
                 items:
                   type: string

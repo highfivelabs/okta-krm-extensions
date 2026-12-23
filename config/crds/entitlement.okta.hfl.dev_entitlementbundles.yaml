@@ -49,50 +49,33 @@ spec:
             type: object
             properties:
               target:
-                description: Representation of a resource
                 type: object
                 properties:
                   externalId:
-                    description: 'The Okta `app.id` of the resource.
-
-
-                      See [List applications](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Application/#tag/Application/operation/listApplications) to retrieve app IDs.
-
-                      '
                     type: string
                   type:
-                    description: The type of resource
                     type: string
                     enum:
                     - APPLICATION
                 required:
-                - externalId
                 - type
               entitlements:
-                description: Collection of entitlements and associated value identifiers
                 type: array
                 items:
-                  description: An entitlement with associated value identifiers
                   type: object
                   properties:
                     id:
-                      description: The `id` property of an entitlement
                       type: string
                     values:
-                      description: Collection of entitlement value identifiers
                       type: array
                       items:
-                        description: Entitlement value id
                         type: object
                         properties:
                           id:
-                            description: The `id` of the entitlement value
                             type: string
               name:
-                description: The unique name of the entitlement bundle
                 type: string
               description:
-                description: The human-readable description
                 type: string
               connectionRef:
                 type: object
@@ -140,6 +123,8 @@ spec:
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.target) || (has(self.fieldRefs) && 'target' in self.fieldRefs) || (has(self.secretRefs) && 'target' in self.secretRefs)
               message: spec.target is required (or set it from spec.fieldRefs.target or spec.secretRefs.target)
+            - rule: "!has(self.target) || has(self.target.externalId) || (has(self.fieldRefs) && 'target.externalId' in self.fieldRefs)"
+              message: spec.target.externalId is required (or set it from spec.fieldRefs.target.externalId)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

@@ -52,42 +52,30 @@ spec:
                 type: string
                 description: Fills {appId} in /api/v1/apps/{appId}/connections/default.
               baseUrl:
-                description: Only used for the Zscaler 2.0 (`zscalerbyz`) app. The base URL for the Zscaler 2.0 target app, which also contains the Zscaler ID.
                 type: string
               profile:
                 type: object
                 properties:
                   authScheme:
-                    description: A token is used to authenticate with the app. This property is only returned for the `TOKEN` authentication scheme.
                     type: string
                   token:
-                    description: Token used to authenticate with the app
                     type: string
                   clientId:
-                    description: Only used for the Okta Org2Org (`okta_org2org`) app. The unique client identifier for the OAuth 2.0 service app from the target org.
                     type: string
                   settings:
-                    description: Settings required for the Microsoft Office 365 provisioning connection
                     type: object
                     properties:
                       adminPassword:
-                        description: Microsoft Office 365 global administrator password
                         type: string
                       adminUsername:
-                        description: Microsoft Office 365 global administrator username
                         type: string
                     required:
                     - adminPassword
                     - adminUsername
                   signing:
-                    description: 'Only used for the Okta Org2Org (`okta_org2org`) app.
-
-
-                      The signing key rotation setting.'
                     type: object
                     properties:
                       rotationMode:
-                        description: The signing key rotation setting for the provisioning connection
                         type: string
                     required:
                     - rotationMode

@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the Behavior Detection Rule
                 type: string
               status:
                 type: string
@@ -65,7 +64,6 @@ spec:
                   granularity:
                     type: string
                   radiusKilometers:
-                    description: Required when `granularity` is `LAT_LONG`. Radius from the provided coordinates in kilometers.
                     type: integer
                   velocityKph:
                     type: integer

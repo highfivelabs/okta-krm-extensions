@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               subprocessorsAcknowledged:
-                description: Whether a customer has acknowledged Access Requests subprocessors
                 type: boolean
               connectionRef:
                 type: object

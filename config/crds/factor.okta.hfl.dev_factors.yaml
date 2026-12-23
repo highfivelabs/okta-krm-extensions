@@ -52,45 +52,32 @@ spec:
                 type: string
                 description: Fills {userId} in /api/v1/users/{userId}/factors/{factorId}.
               factorType:
-                description: Type of factor
                 type: string
               profile:
-                description: Specific attributes related to the factor
                 type: object
                 properties:
                   phoneExtension:
-                    description: Extension of the associated `phoneNumber`
                     nullable: true
                     type: string
                   phoneNumber:
-                    description: Phone number of the factor. Format phone numbers to use the [E.164 standard](https://www.itu.int/rec/T-REC-E.164/).
                     type: string
                   email:
-                    description: Email address of the user. This must be either the primary or secondary email address associated with the Okta user account.
                     type: string
                   credentialId:
-                    description: ID for the factor credential
                     type: string
                   deviceToken:
-                    description: Token used to identify the device
                     type: string
                   deviceType:
-                    description: Type of device
                     type: string
                   name:
-                    description: Name of the device
                     type: string
                   platform:
-                    description: OS version of the associated device
                     type: string
                   version:
-                    description: Installed version of Okta Verify
                     type: string
                   answer:
-                    description: Answer to the question
                     type: string
                   question:
-                    description: Unique key for the question
                     type: string
                     enum:
                     - disliked_food
@@ -114,62 +101,44 @@ spec:
                     - favorite_book_movie_character
                     - favorite_sports_player
                   keys:
-                    description: Cryptographic keys associated with the signed nonce factor
                     type: array
                     items:
-                      description: JSON Web Key (JWK) for signed nonce verification
                       type: object
                       properties:
                         crv:
-                          description: EC curve name (present only for EC keys)
                           type: string
                         e:
-                          description: RSA public exponent (present only for RSA keys)
                           type: string
                         jwkType:
-                          description: Purpose of the key
                           type: string
                           enum:
                           - proofOfPossession
                           - userVerification
                           - userVerificationBioOrPin
                         kid:
-                          description: Key ID
                           type: string
                         kty:
-                          description: Key type
                           type: string
                           enum:
                           - RSA
                           - EC
                         "n":
-                          description: RSA modulus (present only for RSA keys)
                           type: string
                         use:
-                          description: Key usage
                           type: string
                         x:
-                          description: EC x-coordinate (present only for EC keys)
                           type: string
                         x5c:
-                          description: X.509 certificate chain
                           type: array
                           items:
                             type: string
                         "y":
-                          description: EC y-coordinate (present only for EC keys)
                           type: string
                   sharedSecret:
-                    description: Unique secret key used to generate the OTP
                     type: string
                   authenticatorName:
-                    description: 'Human-readable name of the authenticator
-
-
-                      > **Note:** This name is set from the AAGUID metadata during enrollment. It can''t be changed in the Admin Console or by using any Okta APIs.'
                     type: string
               provider:
-                description: Provider for the factor. Each provider can support a subset of factor types.
                 type: string
                 enum:
                 - OKTA
@@ -184,13 +153,10 @@ spec:
                 type: object
                 properties:
                   passCode:
-                    description: OTP for the current time window
                     type: string
                   nextPassCode:
-                    description: OTP for the next time window
                     type: integer
               factorProfileId:
-                description: ID of an existing Custom TOTP factor profile. To create this, see [Custom TOTP factor](https://help.okta.com/okta_help.htm?id=ext-mfa-totp).
                 type: string
               connectionRef:
                 type: object

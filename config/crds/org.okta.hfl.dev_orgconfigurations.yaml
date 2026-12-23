@@ -49,37 +49,26 @@ spec:
             type: object
             properties:
               address1:
-                description: Primary address of the organization associated with the org
                 type: string
               address2:
-                description: Secondary address of the organization associated with the org
                 type: string
               city:
-                description: City of the organization associated with the org
                 type: string
               companyName:
-                description: Name of org
                 type: string
               country:
-                description: County of the organization associated with the org
                 type: string
               endUserSupportHelpURL:
-                description: Support link of org
                 type: string
               phoneNumber:
-                description: Phone number of the organization associated with the org
                 type: string
               postalCode:
-                description: Postal code of the organization associated with the org
                 type: string
               state:
-                description: State of the organization associated with the org
                 type: string
               supportPhoneNumber:
-                description: Support help phone of the organization associated with the org
                 type: string
               website:
-                description: Website of the organization associated with the org
                 type: string
               connectionRef:
                 type: object

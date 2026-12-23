@@ -52,18 +52,12 @@ spec:
                 type: object
                 properties:
                   domains:
-                    description: 'Array of allowed domains. No user in this realm can be created or updated unless they have a username and email from one of these domains.
-
-
-                      The following characters aren''t allowed in the domain name: `!$%^&()=*+,:;<>''[]|/?\`'
                     type: array
                     items:
                       type: string
                   name:
-                    description: Name of a realm
                     type: string
                   realmType:
-                    description: Used to store partner users. This property must be set to `PARTNER` to access Okta's external partner portal.
                     type: string
                     enum:
                     - PARTNER

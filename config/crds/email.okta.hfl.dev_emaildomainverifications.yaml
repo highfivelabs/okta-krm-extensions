@@ -51,7 +51,7 @@ spec:
               emailDomainId:
                 type: string
               validationStatus:
-                description: "VERIFIED: POST /api/v1/email-domains/{emailDomainId}/verify is made while the email domain's status is another."
+                description: "The state to put it in, by its call (VERIFIED: POST /api/v1/email-domains/{emailDomainId}/verify). Unset: left as it is."
                 type: string
                 enum:
                 - VERIFIED

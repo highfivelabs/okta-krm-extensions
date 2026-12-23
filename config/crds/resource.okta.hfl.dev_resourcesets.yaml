@@ -49,13 +49,10 @@ spec:
             type: object
             properties:
               description:
-                description: Description of the resource set
                 type: string
               label:
-                description: Unique name for the resource set
                 type: string
               resources:
-                description: The endpoint (URL) that references all resource objects included in the resource set. Resources are identified by either an Okta Resource Name (ORN) or by a REST URL format. See [Okta Resource Name](/openapi/okta-management/guides/roles/#okta-resource-name-orn).
                 type: array
                 items:
                   type: string

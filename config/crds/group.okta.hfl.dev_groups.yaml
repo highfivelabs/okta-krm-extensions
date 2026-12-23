@@ -49,22 +49,11 @@ spec:
             type: object
             properties:
               profile:
-                description: 'Profile for any group that is not imported from Active Directory. Specifies the standard
-
-                  and custom profile properties for a group.
-
-
-                  The `objectClass` for these groups is `okta:user_group`.
-
-
-                  You can extend group profiles with custom properties, but you must first add the properties to the group profile schema before you can reference them. Use the Profile Editor in the Admin Console or the [Schema'
                 type: object
                 properties:
                   description:
-                    description: Description of the group
                     type: string
                   name:
-                    description: Name of the group
                     type: string
               connectionRef:
                 type: object

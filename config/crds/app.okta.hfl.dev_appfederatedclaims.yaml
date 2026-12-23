@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {appId} in /api/v1/apps/{appId}/federated-claims/{claimId}.
               expression:
-                description: The Okta Expression Language expression to be evaluated at runtime
                 type: string
               name:
-                description: The name of the claim to be used in the produced token
                 type: string
               connectionRef:
                 type: object

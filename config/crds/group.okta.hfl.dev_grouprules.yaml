@@ -49,56 +49,43 @@ spec:
             type: object
             properties:
               actions:
-                description: Defines which users and groups to assign
                 type: object
                 properties:
                   assignUserToGroups:
-                    description: Contains the `groupIds` array
                     type: object
                     properties:
                       groupIds:
-                        description: Array of `groupIds` to which users are added
                         type: array
                         items:
                           type: string
               conditions:
-                description: Defines group rule conditions
                 type: object
                 properties:
                   expression:
-                    description: Defines Okta specific [group-rules expression](https://developer.okta.com/docs/reference/okta-expression-language/#expressions-in-group-rules)
                     type: object
                     properties:
                       type:
-                        description: Expression type. Only valid value is '`urn:okta:expression:1.0`'.
                         type: string
                       value:
-                        description: Okta expression that would result in a Boolean value
                         type: string
                   people:
-                    description: Defines conditions for `people` in a group rule
                     type: object
                     properties:
                       groups:
-                        description: Currently not supported
                         type: object
                         properties:
                           exclude:
-                            description: Currently not supported
                             type: array
                             items:
                               type: string
                       users:
-                        description: Defines conditions specific to user exclusion
                         type: object
                         properties:
                           exclude:
-                            description: Excluded `userIds` when processing rules
                             type: array
                             items:
                               type: string
               name:
-                description: Name of the group rule
                 type: string
               type:
                 type: string

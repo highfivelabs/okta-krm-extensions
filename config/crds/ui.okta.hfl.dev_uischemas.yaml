@@ -49,27 +49,21 @@ spec:
             type: object
             properties:
               uiSchema:
-                description: Properties of the UI schema
                 type: object
                 properties:
                   buttonLabel:
-                    description: Specifies the button label for the `Submit` button at the bottom of the enrollment form
                     type: string
                   elements:
                     type: array
                     items:
-                      description: Specifies the configuration of an input field on an enrollment form
                       type: object
                       properties:
                         label:
-                          description: Label name for the UI element
                           type: string
                         options:
-                          description: UI Schema element options object
                           type: object
                           properties:
                             format:
-                              description: Specifies how the input appears
                               type: string
                               enum:
                               - text
@@ -79,16 +73,12 @@ spec:
                               - radio_yes_no
                               - radio_true_false
                         scope:
-                          description: Specifies the property bound to the input field. It must follow the format `#/properties/PROPERTY_NAME` where `PROPERTY_NAME` is a variable name for an attribute in `profile editor`.
                           type: string
                         type:
-                          description: Specifies the relationship between this input element and `scope`. The `Control` value specifies that this input controls the value represented by `scope`.
                           type: string
                   label:
-                    description: Specifies the label at the top of the enrollment form under the logo
                     type: string
                   type:
-                    description: Specifies the type of layout
                     type: string
               connectionRef:
                 type: object

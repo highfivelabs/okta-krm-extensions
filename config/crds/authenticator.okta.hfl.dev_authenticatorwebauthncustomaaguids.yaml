@@ -52,29 +52,22 @@ spec:
                 type: string
                 description: Fills {authenticatorId} in /api/v1/authenticators/{authenticatorId}/aaguids/{aaguid}.
               aaguid:
-                description: An Authenticator Attestation Global Unique Identifier (AAGUID) is a 128-bit identifier indicating the model.
                 type: string
               attestationRootCertificates:
-                description: Contains the certificate and information about it
                 type: array
                 items:
                   type: object
                   properties:
                     x5c:
-                      description: X.509 certificate chain
                       type: string
               authenticatorCharacteristics:
-                description: Contains additional properties about custom AAGUID.
                 type: object
                 properties:
                   fipsCompliant:
-                    description: Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
                     type: boolean
                   hardwareProtected:
-                    description: Indicates whether the authenticator stores the private key on a hardware component
                     type: boolean
                   platformAttached:
-                    description: Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
                     type: boolean
               connectionRef:
                 type: object

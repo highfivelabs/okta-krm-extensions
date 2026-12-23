@@ -54,81 +54,56 @@ spec:
               agents:
                 type: array
                 items:
-                  description: Agent details
                   type: object
                   properties:
                     isHidden:
-                      description: Determines if an agent is hidden from the Admin Console
                       type: boolean
                     isLatestGAedVersion:
-                      description: Determines if the agent is on the latest generally available version
                       type: boolean
                     lastConnection:
-                      description: Unix timestamp in milliseconds when the agent last connected to Okta
                       type: integer
                     name:
-                      description: Agent name
                       type: string
                     operationalStatus:
-                      description: Operational status of a given agent
                       type: string
                     poolId:
-                      description: Pool ID
                       type: string
                     type:
-                      description: Agent types that are being monitored
                       type: string
                     updateMessage:
-                      description: Status message of the agent
                       type: string
                     updateStatus:
-                      description: Status for one agent regarding the status to auto-update that agent
                       type: string
                     version:
-                      description: Agent version number
                       type: string
               agentType:
-                description: Agent types that are being monitored
                 type: string
               enabled:
-                description: Indicates if auto-update is enabled for the agent pool
                 type: boolean
               name:
-                description: Name of the agent pool update
                 type: string
               notifyAdmin:
-                description: Indicates if the admin is notified about the update
                 type: boolean
               reason:
-                description: Reason for the update
                 type: string
               schedule:
-                description: The schedule of auto-update configured by the admin
                 type: object
                 properties:
                   cron:
-                    description: The schedule of the update in cron format. The cron settings are limited to only the day of the month or the nth-day-of-the-week configurations. For example, `0 8 ? * 6#3` indicates every third Saturday at 8:00 AM.
                     type: string
                   delay:
-                    description: Delay in days
                     type: integer
                   duration:
-                    description: Duration in minutes
                     type: integer
                   lastUpdated:
-                    description: Timestamp when the update finished (only for a successful or failed update, not for a cancelled update). Null is returned if the job hasn't finished once yet.
                     type: string
                   timezone:
-                    description: Timezone of where the scheduled job takes place
                     type: string
               sortOrder:
-                description: Specifies the sort order
                 type: integer
               status:
-                description: Overall state for the auto-update job from the admin perspective
                 type: string
               targetVersion:
-                description: The agent version to update to
                 type: string
               connectionRef:
                 type: object

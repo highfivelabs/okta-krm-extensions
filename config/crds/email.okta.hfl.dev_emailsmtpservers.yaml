@@ -49,63 +49,46 @@ spec:
             type: object
             properties:
               alias:
-                description: Human-readable name for your SMTP server
                 type: string
               enabled:
-                description: If `true`, all email traffic is routed through your SMTP server
                 type: boolean
               host:
-                description: Hostname or IP address of your SMTP server
                 type: string
               port:
-                description: Port number of your SMTP server
                 type: integer
               username:
-                description: Username that's used to access your SMTP server
                 type: string
               password:
-                description: The password of the user account that's used to sign in to your SMTP server
                 type: string
               clientId:
-                description: The client ID that's used to access your SMTP server. This client ID is obtained when you create an OAuth 2.0 app with your email provider.
                 type: string
               clientSecret:
-                description: The client secret that's used to access your SMTP server. This client secret is obtained when you create an OAuth 2.0 app with your email provider.
                 type: string
               scopes:
-                description: List of OAuth 2.0 scopes for your SMTP server. You must provide a scope that allows your email server to send emails.
                 type: array
                 items:
                   type: string
               tokenEndpoint:
-                description: The email provider's specific URL where the OAuth 2.0 app sends its credentials (or signed JWT) to exchange them for an access token
                 type: string
               tokenEndpointAuthMethod:
-                description: This method determines how your OAuth 2.0 app sends its credentials (`client_id` and `client_secret`) to the provider's server when requesting an access token.
                 type: string
                 enum:
                 - CLIENT_SECRET_BASIC
                 - CLIENT_SECRET_POST
               audience:
-                description: The URI of the authorization server that verifies the token. This is typically the token URI of your JWT.
                 type: string
               issuer:
-                description: The unique ID of the entity that creates the JWT. This can sometimes be the email address of the user who creates the JWT. Check with your email provider for the correct value.
                 type: string
               keyId:
-                description: The ID of the private key that's used to sign the JWT
                 type: string
               privateKey:
-                description: The secret RSA key that's used to cryptographically sign the JWT
                 type: string
               signingAlgorithm:
-                description: The signing algorithm that's used to sign the JWT
                 type: string
                 enum:
                 - RS256
                 default: RS256
               subject:
-                description: The email address of the user account that the OAuth 2.0 app impersonates to send emails
                 type: string
               connectionRef:
                 type: object
