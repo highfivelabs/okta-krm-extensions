@@ -457,7 +457,7 @@ describe:
   RolePermission:
     spec.permissiontype: "The permission, for example okta.users.read."
   ResourceSetResource:
-    spec.resourceOrnOrUrl: "The resource to add, as an ORN or a REST API URL. Fixed once made."
+    spec.resourceOrnOrUrl: "The resource to add, as an ORN or a REST API URL. Okta requires it when the resource is added; it is fixed after that."
   AppJsonWebKey:
     spec.status: "ACTIVE or INACTIVE, set when the key is added; it cannot be changed afterwards."
   OrgClientPrivilegesSetting:

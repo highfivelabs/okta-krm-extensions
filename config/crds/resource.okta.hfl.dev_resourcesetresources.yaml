@@ -62,7 +62,7 @@ spec:
                           type: string
               resourceOrnOrUrl:
                 type: string
-                description: The resource to add, as an ORN or a REST API URL. Fixed once made.
+                description: The resource to add, as an ORN or a REST API URL. Okta requires it when the resource is added; it is fixed after that.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
