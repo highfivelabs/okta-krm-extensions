@@ -139,3 +139,17 @@
          kind = src.get("kind") or ctx["camel"](words)
          # group: the API group's first label, where the Terraform type's
          # first word is not the area (Anthropic's anthropic_beta_agent: the
+@@ -654,6 +658,13 @@
+                                        "description": "The state to put it in, by its call ("
+                                        + ", ".join("%s: %s %s" % (v, c["method"], c["path"]) for v, c in sorted(calls.items())) + ")"
+                                        + (f"; deleting the object sets {st['delete']}." if st.get("delete") else ". Unset: left as it is.")}
++        if src.get("beforeDelete"):
++            # Calls the API needs before the delete (Okta's resource server
++            # key, deactivated first), as overrides.beforeDelete.
++            if "delete" not in desc:
++                sys.exit(f"{fn}: beforeDelete is for a kind with a delete")
++            desc["beforeDelete"] = [rest_operation(fn, "delete", c, params, fields, id_param, set(holder.values()))
++                                    for c in src["beforeDelete"]]
+         if src.get("multipart"):
+             bad = [f for f in src["multipart"] if f not in fields]
+             if bad or gql_ops:

@@ -61,6 +61,13 @@ overrides:
     /api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}: RolePermission
     /api/v1/apps/{appId}/credentials/jwks/{keyId}: AppJsonWebKey
     /api/v1/policies/{policyId}/mappings/{mappingId}: PolicyMapping
+    /api/v1/brands/{brandId}/pages/error/preview: PreviewErrorPage
+    /api/v1/brands/{brandId}/well-known-uris/{path}/customized: BrandWellKnownUri
+    /api/v1/iam/governance/bundles/{bundleId}: GovernanceBundle
+    /api/v1/telephony-providers/{customTelephonyProviderId}: TelephonyProvider
+    /governance/api/v1/collections/{collectionId}: Collection
+    /governance/api/v1/request-types/{requestTypeId}: RequestType
+    /governance/api/v1/risk-rules/{ruleId}: RiskRule
   apiSamples:
     /api/v1/brands/{brandId}/pages/error/customized: {pageContent: "<!DOCTYPE html><html><body>{{errorSummary}}</body></html>"}
     /api/v1/brands/{brandId}/pages/sign-out/customized: {type: EXTERNALLY_HOSTED, url: "https://www.example.com/signed-out"}
@@ -81,6 +88,38 @@ overrides:
       resourceOrnOrUrl: "orn:okta:idp:exampleOrg:apps"
       conditions: {Exclude: {"okta:ORN": ["orn:okta:idp:exampleOrg:apps:exampleApp"]}}
     /api/v1/apps/{appId}/credentials/jwks/{keyId}: {kid: example-key, kty: RSA, use: sig, alg: RS256, e: AQAB, n: example-modulus, status: ACTIVE}
+    /api/v1/brands/{brandId}/pages/error/preview: {pageContent: "<!DOCTYPE html><html><body>{{errorSummary}}</body></html>"}
+    /api/v1/brands/{brandId}/well-known-uris/{path}/customized:
+      representation: {webcredentials: {apps: ["ABCDE12345.com.example.app"]}}
+    /api/v1/iam/governance/bundles/{bundleId}:
+      name: example-bundle
+      entitlements: [{role: GROUP_MEMBERSHIP_ADMIN}]
+    /api/v1/telephony-providers/{customTelephonyProviderId}:
+      providerName: TWILIO
+      providerCapability: ALL
+      providerSid: example-account-sid
+      providerSettings: {sms: {twilioPhoneNumber: "+15555550100"}}
+    /governance/api/v1/collections/{collectionId}: {name: Example collection}
+    /governance/api/v1/request-types/{requestTypeId}:
+      name: Example request type
+      ownerId: "000000000000000000000000"
+      status: DRAFT
+      resourceSettings: {type: GROUPS, targetResources: [{resourceId: example-group-id}]}
+      approvalSettings: {type: SERIAL, approvals: [{approverType: MANAGER}]}
+    /governance/api/v1/risk-rules/{ruleId}:
+      name: Example separation of duties
+      type: SEPARATION_OF_DUTIES
+      resources: [{resourceOrn: "orn:okta:idp:00o1example:apps:salesforce:0oa1example"}]
+      conflictCriteria:
+        and:
+        - name: first
+          attribute: principal.effective_grants
+          operation: CONTAINS_ONE
+          value: {type: ENTITLEMENTS, value: [{id: example-entitlement-one, values: [{id: example-value-one}]}]}
+        - name: second
+          attribute: principal.effective_grants
+          operation: CONTAINS_ONE
+          value: {type: ENTITLEMENTS, value: [{id: example-entitlement-two, values: [{id: example-value-two}]}]}
   # A custom role's permission is made by a POST to its own path and replaced
   # by a PUT there.
   creates:
@@ -267,6 +306,7 @@ overrides:
   beforeDelete:
     /api/v1/apps/{appId}/credentials/jwks/{keyId}: [{method: POST, path: "/api/v1/apps/{appId}/credentials/jwks/{keyId}/lifecycle/deactivate"}]
     /api/v1/apps/{appId}: [{method: POST, path: "/api/v1/apps/{appId}/lifecycle/deactivate"}]
+    /api/v1/telephony-providers/{customTelephonyProviderId}: [{method: POST, path: "/api/v1/telephony-providers/{customTelephonyProviderId}/lifecycle/deactivate"}]
     /api/v1/authorizationServers/{authServerId}: [{method: POST, path: "/api/v1/authorizationServers/{authServerId}/lifecycle/deactivate"}]
     /api/v1/behaviors/{behaviorId}: [{method: POST, path: "/api/v1/behaviors/{behaviorId}/lifecycle/deactivate"}]
     /api/v1/eventHooks/{eventHookId}: [{method: POST, path: "/api/v1/eventHooks/{eventHookId}/lifecycle/deactivate"}]
@@ -288,6 +328,9 @@ overrides:
     /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/resources/{resourceId}: [resourceOrnOrUrl]
     /api/v1/captchas/{captchaId}: [secretKey]
     /api/v1/email-servers/{emailServerId}: [password]
+    # One of the spec's example answers has the token where providerSid is, so
+    # neither is kept in status.
+    /api/v1/telephony-providers/{customTelephonyProviderId}: [providerAuthToken, providerSid]
     /api/v1/push-providers/{pushProviderId}: [configuration.tokenSigningKey]
     # A provisioning connection reads back only its auth scheme and signing.
     /api/v1/apps/{appId}/connections/default: [profile.token, profile.clientId, profile.settings.adminUsername, profile.settings.adminPassword]
@@ -308,6 +351,8 @@ overrides:
     /api/v1/iam/roles/{roleIdOrLabel}: [permissions]
     /api/v1/iam/resource-sets/{resourceSetIdOrLabel}: [resources]
     /api/v1/email-domains/{emailDomainId}: [brandId, domain]
+    /api/v1/telephony-providers/{customTelephonyProviderId}: [providerName, providerCapability]
+    /governance/api/v1/risk-rules/{ruleId}: [type, resources]
     # An authenticator is found by its key, which never changes; its PUT
     # names it all the same (carry).
     /api/v1/authenticators/{authenticatorId}: [key]
@@ -336,11 +381,10 @@ overrides:
     /api/v1/meta/schemas/apps/{appId}/default: AppUserSchema
     /api/v1/meta/schemas/group/default: GroupSchema
     /governance/api/v2/my/catalogs/default/entries/{entryId}/requests/{requestId}: EndUserMyRequest
-  excludePaths:
-  # A request type (a template for access requests), which okta_request_v2
-  # matched by name; that type makes an access request
-  # (POST /governance/api/v2/requests), which the API cannot delete.
-  - /governance/api/v1/request-types/{requestTypeId}
+  # A telephony provider's and a risk rule's update name the item in its body.
+  updateID:
+    /api/v1/telephony-providers/{customTelephonyProviderId}: id
+    /governance/api/v1/risk-rules/{ruleId}: id
   adopt:
     # An authenticator is one Okta has for each key (okta_email, phone_number,
     # okta_verify, ...): Terraform finds the one of the spec's key and
@@ -445,6 +489,24 @@ overrides:
       delete: INACTIVE
 # What a schema can't say, in our own words (krm-rest-runtime's describe:).
 describe:
+  AuthServerResourceServerKey:
+    spec.kid: "The key's identifier in the authorization server's JSON Web Key Set."
+    spec.kty: "The key type, RSA."
+    spec.use: "What the key is for, enc."
+    spec.e: "The RSA public exponent."
+    spec.n: "The RSA public modulus."
+    spec.status: "ACTIVE makes this the key Okta encrypts with (POST .../lifecycle/activate), and the server's other key inactive. Unset: left as added, which is inactive."
+  CollectionResource:
+    spec.resourceOrn: "The app's ORN. Fixed once added."
+    spec.entitlements: "The entitlements of the app that the collection grants, each with its values' IDs."
+  PrivilegedAppServiceAccount:
+    spec.name: "The account's name in Privileged Access."
+    spec.username: "The account's user name in the app. Fixed once made."
+    spec.password: "The account's password. Set it with spec.secretRefs. Sent only when the account is made and never answered."
+    spec.containerOrn: "The ORN of the Okta app. Fixed once made."
+  PrivilegedOktaServiceAccount:
+    spec.name: "The account's name in Privileged Access."
+    spec.oktaUserId: "The ID of the Okta user to manage. Fixed once made."
   PolicyMapping:
     spec.policyid: "The ID of the device signal collection policy."
     spec.resourceId: "The ID of the app sign-in policy to map to it."
@@ -464,3 +526,11 @@ describe:
     spec.clientPrivilegesSetting: "true gives each new public client app the Super Admin role."
   BreachedCredentialProtectionConfiguration:
     spec.detectionMethod: "STANDARD or ENHANCED."
+  BrandWellKnownUri:
+    spec.path: "apple-app-site-association, assetlinks.json or webauthn."
+    spec.representation: "The file's content, as a JSON object."
+  GovernanceBundle:
+    spec.entitlements: "Each entry's role, with its targets or resource sets. Okta does not answer them in the bundle, so a change made in Okta is not seen."
+  TelephonyProvider:
+    spec.providerSid: "The provider account's ID. Written when the spec changes and not compared."
+    spec.providerAuthToken: "The provider account's token. Set it with spec.secretRefs; Okta never answers it."

@@ -1,0 +1,34 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# A custom authorization server's public key for encrypting access tokens.
+# Source: the pinned Okta OpenAPI spec, .../resourceservercredentials/keys.
+# Okta adds a key only as INACTIVE, activates it by a call, and deletes only
+# an inactive one, so this kind is written by hand.
+apiOnly: true
+kind: AuthServerResourceServerKey
+group: auth
+shape: crud
+params:
+  authServerId: {type: string}
+fields:
+  kid: {type: string}
+  kty: {type: string}
+  use: {type: string}
+  e: {type: string}
+  n: {type: string}
+  status:
+    type: string
+    enum: [ACTIVE]
+required: [kty, e, n]
+sample: {authServerId: example-auth-server-id, kid: example-key, kty: RSA, use: enc, e: AQAB, n: example-modulus, status: ACTIVE}
+create: {method: POST, path: "/api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys", body: {status: INACTIVE}}
+read: {method: GET, path: "/api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{id}"}
+delete: {method: DELETE, path: "/api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{id}"}
+beforeDelete:
+- {method: POST, path: "/api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{id}/lifecycle/deactivate"}
+# No INACTIVE call: Okta makes the other key inactive when one is activated,
+# and the delete deactivates first.
+state:
+  field: status
+  calls:
+    ACTIVE: {method: POST, path: "/api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{id}/lifecycle/activate"}

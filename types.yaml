@@ -3419,6 +3419,33 @@ kinds:
     created: '2023-02-21T20:08:24.000Z'
     lastUpdated: '2023-02-21T20:08:24.000Z'
   readiness: fake
+- kind: BrandWellKnownUri
+  group: brand.okta.hfl.dev
+  version: v1alpha1
+  plural: brandwellknownuris
+  shape: settings
+  read:
+    method: GET
+    path: /api/v1/brands/{brandId}/well-known-uris/{path}/customized
+  update:
+    method: PUT
+    path: /api/v1/brands/{brandId}/well-known-uris/{path}/customized
+  params:
+  - name: brandId
+    field: brandid
+  - name: path
+    field: path
+  terraform: []
+  sample:
+    brandid: example-brandId
+    path: example-path
+    representation:
+      webcredentials:
+        apps:
+        - ABCDE12345.com.example.app
+  serverFields:
+    _links: {}
+  readiness: fake
 - kind: BreachedCredentialProtectionConfiguration
   group: breached.okta.hfl.dev
   version: v1alpha1
@@ -3435,6 +3462,43 @@ kinds:
     detectionMethod: ENHANCED
   serverFields:
     _links: {}
+  readiness: fake
+- kind: Collection
+  group: collection.okta.hfl.dev
+  version: v1alpha1
+  plural: collections
+  shape: crud
+  create:
+    method: POST
+    path: /governance/api/v1/collections
+  read:
+    method: GET
+    path: /governance/api/v1/collections/{collectionId}
+  update:
+    method: PUT
+    path: /governance/api/v1/collections/{collectionId}
+  delete:
+    method: DELETE
+    path: /governance/api/v1/collections/{collectionId}
+  id:
+    param: collectionId
+    from: id
+  terraform: []
+  sample:
+    name: Example collection
+  serverFields:
+    _links:
+      resources:
+        href: example-href
+    counts:
+      principalAssignmentCount: 28
+      resourceCounts:
+        applications: 3
+    created: '2000-01-01T00:00:00Z'
+    createdBy: example-createdBy
+    lastUpdated: '2000-01-01T00:00:00Z'
+    lastUpdatedBy: example-lastUpdatedBy
+    orn: example-orn
   readiness: fake
 - kind: CustomizedErrorPage
   group: customized.okta.hfl.dev
@@ -3512,6 +3576,38 @@ kinds:
     lastUpdate: '2019-10-02T18:03:07.000Z'
     lastUpdatedBy: 00u217pyf72CdUrBt1c5
   readiness: fake
+- kind: GovernanceBundle
+  group: governance.okta.hfl.dev
+  version: v1alpha1
+  plural: governancebundles
+  shape: crud
+  create:
+    method: POST
+    path: /api/v1/iam/governance/bundles
+  read:
+    method: GET
+    path: /api/v1/iam/governance/bundles/{bundleId}
+  update:
+    method: PUT
+    path: /api/v1/iam/governance/bundles/{bundleId}
+  delete:
+    method: DELETE
+    path: /api/v1/iam/governance/bundles/{bundleId}
+  id:
+    param: bundleId
+    from: id
+  writeOnly:
+  - entitlements
+  terraform: []
+  sample:
+    name: example-bundle
+    entitlements:
+    - role: GROUP_MEMBERSHIP_ADMIN
+  serverFields:
+    _links: {}
+    orn: example-orn
+    status: example-status
+  readiness: fake
 - kind: OrgClientPrivilegesSetting
   group: org.okta.hfl.dev
   version: v1alpha1
@@ -3579,6 +3675,70 @@ kinds:
   serverFields:
     _links: {}
   readiness: fake
+- kind: PreviewErrorPage
+  group: preview.okta.hfl.dev
+  version: v1alpha1
+  plural: previewerrorpages
+  shape: upsert
+  read:
+    method: GET
+    path: /api/v1/brands/{brandId}/pages/error/preview
+  update:
+    method: PUT
+    path: /api/v1/brands/{brandId}/pages/error/preview
+  delete:
+    method: DELETE
+    path: /api/v1/brands/{brandId}/pages/error/preview
+  params:
+  - name: brandId
+    field: brandid
+  terraform: []
+  sample:
+    brandid: example-brandId
+    pageContent: <!DOCTYPE html><html><body>{{errorSummary}}</body></html>
+  readiness: fake
+- kind: RequestType
+  group: request.okta.hfl.dev
+  version: v1alpha1
+  plural: requesttypes
+  shape: crud
+  create:
+    method: POST
+    path: /governance/api/v1/request-types
+  read:
+    method: GET
+    path: /governance/api/v1/request-types/{requestTypeId}
+  delete:
+    method: DELETE
+    path: /governance/api/v1/request-types/{requestTypeId}
+  id:
+    param: requestTypeId
+    from: id
+  terraform: []
+  sample:
+    approvalSettings:
+      type: SERIAL
+      approvals:
+      - approverType: MANAGER
+    name: Example request type
+    ownerId: '000000000000000000000000'
+    resourceSettings:
+      type: GROUPS
+      targetResources:
+      - resourceId: example-group-id
+    status: DRAFT
+  serverFields:
+    _links:
+      requests:
+        href: example-href
+      self:
+        href: example-href
+    created: '2000-01-01T00:00:00Z'
+    createdBy: example-createdBy
+    lastUpdateSource: API
+    lastUpdated: '2000-01-01T00:00:00Z'
+    lastUpdatedBy: example-lastUpdatedBy
+  readiness: fake
 - kind: ResourceSetResource
   group: resource.okta.hfl.dev
   version: v1alpha1
@@ -3620,6 +3780,66 @@ kinds:
     lastUpdated: '2000-01-01T00:00:00Z'
     orn: example-orn
   readiness: fake
+- kind: RiskRule
+  group: risk.okta.hfl.dev
+  version: v1alpha1
+  plural: riskrules
+  shape: crud
+  create:
+    method: POST
+    path: /governance/api/v1/risk-rules
+  read:
+    method: GET
+    path: /governance/api/v1/risk-rules/{ruleId}
+  update:
+    method: PUT
+    path: /governance/api/v1/risk-rules/{ruleId}
+  delete:
+    method: DELETE
+    path: /governance/api/v1/risk-rules/{ruleId}
+  id:
+    param: ruleId
+    from: id
+  createOnly:
+  - resources
+  - type
+  updateID: id
+  terraform: []
+  sample:
+    conflictCriteria:
+      and:
+      - name: first
+        attribute: principal.effective_grants
+        operation: CONTAINS_ONE
+        value:
+          type: ENTITLEMENTS
+          value:
+          - id: example-entitlement-one
+            values:
+            - id: example-value-one
+      - name: second
+        attribute: principal.effective_grants
+        operation: CONTAINS_ONE
+        value:
+          type: ENTITLEMENTS
+          value:
+          - id: example-entitlement-two
+            values:
+            - id: example-value-two
+    name: Example separation of duties
+    resources:
+    - resourceOrn: orn:okta:idp:00o1example:apps:salesforce:0oa1example
+    type: SEPARATION_OF_DUTIES
+  serverFields:
+    _links:
+      self:
+        href: example-href
+    created: '2000-01-01T00:00:00Z'
+    createdBy: example-createdBy
+    lastUpdated: '2000-01-01T00:00:00Z'
+    lastUpdatedBy: example-lastUpdatedBy
+    status: ACTIVE
+  readiness: fake
 - kind: RolePermission
   group: role.okta.hfl.dev
   version: v1alpha1
@@ -3655,6 +3875,48 @@ kinds:
     created: '2000-01-01T00:00:00Z'
     label: okta.users.read
     lastUpdated: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: TelephonyProvider
+  group: telephony.okta.hfl.dev
+  version: v1alpha1
+  plural: telephonyproviders
+  shape: crud
+  create:
+    method: POST
+    path: /api/v1/telephony-providers
+  read:
+    method: GET
+    path: /api/v1/telephony-providers/{customTelephonyProviderId}
+  update:
+    method: PATCH
+    path: /api/v1/telephony-providers/{customTelephonyProviderId}
+  delete:
+    method: DELETE
+    path: /api/v1/telephony-providers/{customTelephonyProviderId}
+  beforeDelete:
+  - method: POST
+    path: /api/v1/telephony-providers/{customTelephonyProviderId}/lifecycle/deactivate
+  id:
+    param: customTelephonyProviderId
+    from: id
+  writeOnly:
+  - providerAuthToken
+  - providerSid
+  createOnly:
+  - providerCapability
+  - providerName
+  updateID: id
+  terraform: []
+  sample:
+    providerName: TWILIO
+    providerCapability: ALL
+    providerSid: example-account-sid
+    providerSettings:
+      sms:
+        twilioPhoneNumber: '+15555550100'
+  serverFields:
+    enabled: true
+    isPrimaryProvider: true
   readiness: fake
 - kind: AppSamlAppSettings
   group: app.okta.hfl.dev
@@ -3738,6 +4000,79 @@ kinds:
   terraform: []
   sample:
     preventBruteForceLockoutFromUnknownDevices: true
+  readiness: fake
+- kind: AuthServerResourceServerKey
+  group: auth.okta.hfl.dev
+  version: v1alpha1
+  plural: authserverresourceserverkeys
+  shape: crud
+  create:
+    method: POST
+    path: /api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys
+    body:
+      status: INACTIVE
+  read:
+    method: GET
+    path: /api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{id}
+  delete:
+    method: DELETE
+    path: /api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{id}
+  params:
+  - name: authServerId
+    field: authServerId
+  id:
+    param: id
+    from: id
+  state:
+    field: status
+    calls:
+      ACTIVE:
+        method: POST
+        path: /api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{id}/lifecycle/activate
+  beforeDelete:
+  - method: POST
+    path: /api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{id}/lifecycle/deactivate
+  terraform: []
+  sample:
+    authServerId: example-auth-server-id
+    kid: example-key
+    kty: RSA
+    use: enc
+    e: AQAB
+    "n": example-modulus
+    status: ACTIVE
+  readiness: fake
+- kind: CollectionResource
+  group: collection.okta.hfl.dev
+  version: v1alpha1
+  plural: collectionresources
+  shape: crud
+  create:
+    method: POST
+    path: /governance/api/v1/collections/{collectionId}/resources
+    envelope: data/0
+    bodyArray: true
+  read:
+    method: GET
+    path: /governance/api/v1/collections/{collectionId}/resources/{id}
+  update:
+    method: PUT
+    path: /governance/api/v1/collections/{collectionId}/resources/{id}
+  delete:
+    method: DELETE
+    path: /governance/api/v1/collections/{collectionId}/resources/{id}
+  params:
+  - name: collectionId
+    field: collectionId
+  id:
+    param: id
+    from: resourceId
+  createOnly:
+  - resourceOrn
+  terraform: []
+  sample:
+    collectionId: example-collection-id
+    resourceOrn: orn:okta:idp:00o1example:apps:salesforce:0oa1example
   readiness: fake
 - kind: DomainCertificate
   group: domain.okta.hfl.dev
@@ -3884,6 +4219,77 @@ kinds:
     - example-user-id-1
     - example-user-id-2
   readiness: live
+- kind: PrivilegedAppServiceAccount
+  group: privileged.okta.hfl.dev
+  version: v1alpha1
+  plural: privilegedappserviceaccounts
+  shape: crud
+  create:
+    method: POST
+    path: /privileged-access/api/v1/service-accounts
+  read:
+    method: GET
+    path: /privileged-access/api/v1/service-accounts/{id}
+  update:
+    method: PATCH
+    path: /privileged-access/api/v1/service-accounts/{id}
+  delete:
+    method: DELETE
+    path: /privileged-access/api/v1/service-accounts/{id}
+  id:
+    param: id
+    from: id
+  protect: Deleting it removes the account from Privileged Access, with any password Privileged Access holds for it.
+  writeOnly:
+  - password
+  createOnly:
+  - containerOrn
+  - password
+  - username
+  terraform: []
+  sample:
+    name: Example app account
+    username: service-account@example.com
+    password: set-with-secretRefs
+    containerOrn: orn:okta:idp:00o1example:apps:salesforce:0oa1example
+  serverFields:
+    containerGlobalName: salesforce
+    containerInstanceName: Salesforce
+    status: NO_ISSUES
+    statusDetail: STAGED
+  readiness: fake
+- kind: PrivilegedOktaServiceAccount
+  group: privileged.okta.hfl.dev
+  version: v1alpha1
+  plural: privilegedoktaserviceaccounts
+  shape: crud
+  create:
+    method: POST
+    path: /privileged-access/api/v1/okta-service-accounts
+  read:
+    method: GET
+    path: /privileged-access/api/v1/okta-service-accounts/{id}
+  update:
+    method: PATCH
+    path: /privileged-access/api/v1/okta-service-accounts/{id}
+  delete:
+    method: DELETE
+    path: /privileged-access/api/v1/okta-service-accounts/{id}
+  id:
+    param: id
+    from: id
+  protect: Deleting it ends Privileged Access's management of the account and suspends the Okta user.
+  createOnly:
+  - oktaUserId
+  terraform: []
+  sample:
+    name: Example service account
+    oktaUserId: example-user-id
+  serverFields:
+    username: service-account@example.com
+    status: NO_ISSUES
+    statusDetail: STAGED
+  readiness: fake
 - kind: RequestSequence
   group: request.okta.hfl.dev
   version: v1alpha1
