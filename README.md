@@ -5,15 +5,23 @@ Kubernetes kinds for the Okta configuration that Terraform's
 
 By the numbers: `okta/okta` is the #36 Terraform provider by downloads
 (113,259,327); version 7.1.0 has 163 resources. Operators
-cover 0. This repository adds **114 kinds** standing in for
-**160** of them. Each kind is listed below with its Terraform equivalent;
-the rest, and why, are under "Not covered".
+cover 0. This repository has **127 kinds**: 114 stand in for **160** of
+them, and 13 manage settings and objects Terraform has no resource for.
+Each kind is listed below with its Terraform equivalent; the rest, and why,
+are under "Not covered". Every API resource without a kind has its reason in
+[`docs/coverage/priority.csv`](docs/coverage/priority.csv).
 
 **Limits.** Several Terraform types share one API resource: okta_app_oauth, okta_app_saml, okta_app_bookmark and the other app types are one Application kind whose signOnMode picks the type; likewise IdentityProvider (oidc, saml, social), Policy, PolicyRule and ClientRoleAssignment (the okta_oauth2_v1_clients_role_* types: the role type is the body's). A Terraform type that manages a set (okta_app_group_assignments, okta_group_owners, okta_app_signon_policy_rules, okta_request_conditions, okta_group_memberships, okta_user_group_memberships, okta_admin_role_targets, okta_policy_profile_enrollment_apps) is one object per member here, of the member's kind.
 
 Some kinds manage less, or let go of more, than their Terraform type:
 
 - `AppUserSchema` and `GroupSchema` are an app's user schema and the group schema, settings Okta changes with a partial POST: an object sets the properties it names under `definitions` (one, as a schema property type does, or several) and is compared on those alone. Deleting the object leaves its properties in the schema: Okta removes a custom property only when a POST sets it to null, which the runtime does not send, so remove a custom property in the Admin Console or the API (Terraform's custom property types remove it on destroy; its base property types, like these kinds, leave it).
+- `ResourceSetResource` adds one resource to a resource set, with conditions, which Okta's call requires and its documentation shows only for excluding apps; `ResourceSet` names resources without conditions, at creation. `spec.resourceOrnOrUrl` is never read back and cannot change.
+- `RolePermission` is one permission of a custom role (`spec.permissiontype`). One already granted, for instance by `AdminRoleCustom` when it made the role, is taken over, and deleting the object removes it from the role. Okta keeps at least one permission on a role, so deleting the last one is expected to fail.
+- `AppJsonWebKey` is one public key of an OAuth client. Nothing in it can change after it is added (delete and recreate the object). Deleting deactivates the key first: Okta refuses that for the only active key of a `private_key_jwt` client and for the active encryption key, so add or activate another before deleting. Do not also set `settings.oauthClient.jwks` on the `Application` kind.
+- `OrgClientPrivilegesSetting`: `true` gives every new public client app the Super Admin role. Deleting the object leaves the setting; so do `OrgContact`, `AppFirstPartySettings`, `CustomizedSignOutPage`, `BreachedCredentialProtectionConfiguration` and the two attack protection kinds. Deleting a `CustomizedErrorPage` puts the default page back.
+- `AttackProtectionAuthenticatorSettings` and `AttackProtectionUserLockoutSettings` read a list of one, as Okta's Java SDK describes the answer; the spec these kinds are generated from describes a plain object. Neither has been run against a real org.
+- `DevicePostureCheck` uses an API Okta does not list as generally available, and Okta refuses to delete a check a device assurance policy uses.
 - `AdminRoleGroupTarget` is a group target of a user's admin role (the `groups` of okta_admin_role_targets); app targets (its `apps`) are not covered yet.
 - `AppPolicyAssignment` assigns an app to a policy (`PUT /api/v1/apps/{appId}/policies/{policyId}`), read from the policy's app list. Okta has no unassign: deleting the object leaves the app on the policy, as okta_app_access_policy_assignment does; okta_policy_profile_enrollment_apps instead moves the app back to the default profile enrollment policy, so make a second `AppPolicyAssignment` for that.
 - `AppConnection` sets an app's provisioning connection; turning it on or off (`/lifecycle/activate`, `/lifecycle/deactivate`, okta_app_connection's `action`) is not managed.
@@ -35,7 +43,8 @@ The kinds are generated, not hand-written. `hack/gen/vendor.yaml` pins
 Okta's OpenAPI spec; [krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s
 generator finds every resource the API exposes in a create/read/update/delete
 shape, keeps those that stand in for a Terraform resource in the gap list
-(`hack/gen/terraform-gaps.json`), and writes:
+(`hack/gen/terraform-gaps.json`) or are named in `overrides.apiKinds`
+(applied by `hack/gen/api-kinds.patch`), and writes:
 
 - `types.yaml`: per kind, its API calls, path parameters and Terraform equivalents
 - `config/crds/`: one CRD per kind, its spec the API's request body
@@ -97,7 +106,9 @@ needs governance permissions.
 | `app.okta.hfl.dev/v1alpha1` `AppConnection` | `okta_app_connection` | settings | `GET /api/v1/apps/{appId}/connections/default` | fake |
 | `app.okta.hfl.dev/v1alpha1` `AppFeatures` | `okta_app_features` | settings | `GET /api/v1/apps/{appId}/features/{featureName}` | fake |
 | `app.okta.hfl.dev/v1alpha1` `AppFederatedClaim` | `okta_app_federated_claim` | crud | `GET /api/v1/apps/{appId}/federated-claims/{claimId}` | live |
+| `app.okta.hfl.dev/v1alpha1` `AppFirstPartySettings` | — | settings | `GET /api/v1/first-party-app-settings/{appName}` | fake |
 | `app.okta.hfl.dev/v1alpha1` `AppGroupAssignment` | `okta_app_group_assignment`, `okta_app_group_assignments` | upsert | `GET /api/v1/apps/{appId}/groups/{groupId}` | live |
+| `app.okta.hfl.dev/v1alpha1` `AppJsonWebKey` | — | crud | `GET /api/v1/apps/{appId}/credentials/jwks/{keyId}` | fake |
 | `app.okta.hfl.dev/v1alpha1` `AppOauthApiScope` | `okta_app_oauth_api_scope` | crud | `GET /api/v1/apps/{appId}/grants/{grantId}` | fake |
 | `app.okta.hfl.dev/v1alpha1` `AppOauthPostLogoutRedirectUri` | `okta_app_oauth_post_logout_redirect_uri` | upsert | `GET /api/v1/apps/{appId}` | fake |
 | `app.okta.hfl.dev/v1alpha1` `AppOauthRedirectUri` | `okta_app_oauth_redirect_uri` | upsert | `GET /api/v1/apps/{appId}` | fake |
@@ -107,10 +118,12 @@ needs governance permissions.
 | `app.okta.hfl.dev/v1alpha1` `AppUser` | `okta_app_user` | crud | `GET /api/v1/apps/{appId}/users/{userId}` | live |
 | `app.okta.hfl.dev/v1alpha1` `AppUserSchema` | `okta_app_user_base_schema_property`, `okta_app_user_schema_property` | settings | `GET /api/v1/meta/schemas/apps/{appId}/default` | fake |
 | `application.okta.hfl.dev/v1alpha1` `Application` | `okta_app_auto_login`, `okta_app_basic_auth`, `okta_app_bookmark`, `okta_app_oauth`, `okta_app_saml`, `okta_app_secure_password_store`, `okta_app_shared_credentials`, `okta_app_swa`, `okta_app_three_field` | crud | `GET /api/v1/apps/{appId}` | live |
+| `attack.okta.hfl.dev/v1alpha1` `AttackProtectionAuthenticatorSettings` | — | settings | `GET /attack-protection/api/v1/authenticator-settings` | fake |
+| `attack.okta.hfl.dev/v1alpha1` `AttackProtectionUserLockoutSettings` | — | settings | `GET /attack-protection/api/v1/user-lockout-settings` | fake |
 | `auth.okta.hfl.dev/v1alpha1` `AuthServer` | `okta_auth_server` | crud | `GET /api/v1/authorizationServers/{authServerId}` | live |
 | `auth.okta.hfl.dev/v1alpha1` `AuthServerClaim` | `okta_auth_server_claim` | crud | `GET /api/v1/authorizationServers/{authServerId}/claims/{claimId}` | live |
-| `auth.okta.hfl.dev/v1alpha1` `AuthServerClaimDefault` | `okta_auth_server_claim_default` | crud | `GET /api/v1/authorizationServers/{authServerId}/claims/{claimId}` |
-| `auth.okta.hfl.dev/v1alpha1` `AuthServerDefault` | `okta_auth_server_default` | crud | `GET /api/v1/authorizationServers/{authServerId}` |
+| `auth.okta.hfl.dev/v1alpha1` `AuthServerClaimDefault` | `okta_auth_server_claim_default` | crud | `GET /api/v1/authorizationServers/{authServerId}/claims/{claimId}` | fake |
+| `auth.okta.hfl.dev/v1alpha1` `AuthServerDefault` | `okta_auth_server_default` | crud | `GET /api/v1/authorizationServers/{authServerId}` | fake |
 | `auth.okta.hfl.dev/v1alpha1` `AuthServerPolicy` | `okta_auth_server_policy` | crud | `GET /api/v1/authorizationServers/{authServerId}/policies/{policyId}` | live |
 | `auth.okta.hfl.dev/v1alpha1` `AuthServerPolicyRule` | `okta_auth_server_policy_rule` | crud | `GET /api/v1/authorizationServers/{authServerId}/policies/{policyId}/rules/{ruleId}` | live |
 | `auth.okta.hfl.dev/v1alpha1` `AuthServerScope` | `okta_auth_server_scope` | crud | `GET /api/v1/authorizationServers/{authServerId}/scopes/{scopeId}` | live |
@@ -119,11 +132,15 @@ needs governance permissions.
 | `authenticator.okta.hfl.dev/v1alpha1` `AuthenticatorWebauthnCustomAaguid` | `okta_authenticator_webauthn_custom_aaguid` | crud | `GET /api/v1/authenticators/{authenticatorId}/aaguids/{aaguid}` | fake |
 | `behavior.okta.hfl.dev/v1alpha1` `Behavior` | `okta_behavior` | crud | `GET /api/v1/behaviors/{behaviorId}` | live |
 | `brand.okta.hfl.dev/v1alpha1` `Brand` | `okta_brand` | crud | `GET /api/v1/brands/{brandId}` | live |
+| `breached.okta.hfl.dev/v1alpha1` `BreachedCredentialProtectionConfiguration` | — | settings | `GET /api/v1/breached-credential-protection/configuration` | fake |
 | `campaign.okta.hfl.dev/v1alpha1` `Campaign` | `okta_campaign` | crud | `GET /governance/api/v1/campaigns/{campaignId}` | fake |
 | `captcha.okta.hfl.dev/v1alpha1` `Captcha` | `okta_captcha` | crud | `GET /api/v1/captchas/{captchaId}` | live |
 | `client.okta.hfl.dev/v1alpha1` `ClientRoleAssignment` | `okta_app_oauth_role_assignment`, `okta_oauth2_v1_clients_role_access_certifications_admin`, `okta_oauth2_v1_clients_role_access_requests_admin`, `okta_oauth2_v1_clients_role_api_access_management_admin`, `okta_oauth2_v1_clients_role_app_admin`, `okta_oauth2_v1_clients_role_custom`, `okta_oauth2_v1_clients_role_group_membership_admin`, `okta_oauth2_v1_clients_role_help_desk_admin`, `okta_oauth2_v1_clients_role_org_admin`, `okta_oauth2_v1_clients_role_read_only_admin`, `okta_oauth2_v1_clients_role_report_admin`, `okta_oauth2_v1_clients_role_super_admin`, `okta_oauth2_v1_clients_role_user_admin`, `okta_oauth2_v1_clients_role_workflows_admin` | crud | `GET /oauth2/v1/clients/{clientId}/roles/{roleAssignmentId}` | fake |
+| `customized.okta.hfl.dev/v1alpha1` `CustomizedErrorPage` | — | upsert | `GET /api/v1/brands/{brandId}/pages/error/customized` | fake |
+| `customized.okta.hfl.dev/v1alpha1` `CustomizedSignOutPage` | — | settings | `GET /api/v1/brands/{brandId}/pages/sign-out/customized` | fake |
 | `customized.okta.hfl.dev/v1alpha1` `CustomizedSigninPage` | `okta_customized_signin_page` | upsert | `GET /api/v1/brands/{brandId}/pages/sign-in/customized` | live |
 | `device.okta.hfl.dev/v1alpha1` `Device` | `okta_device` | settings | `GET /api/v1/devices/{deviceId}` | fake |
+| `device.okta.hfl.dev/v1alpha1` `DevicePostureCheck` | — | crud | `GET /api/v1/device-posture-checks/{postureCheckId}` | fake |
 | `domain.okta.hfl.dev/v1alpha1` `Domain` | `okta_domain` | crud | `GET /api/v1/domains/{domainId}` | live |
 | `domain.okta.hfl.dev/v1alpha1` `DomainCertificate` | `okta_domain_certificate` | settings | `GET /api/v1/domains/{domainId}` | fake |
 | `domain.okta.hfl.dev/v1alpha1` `DomainVerification` | `okta_domain_verification` | settings | `GET /api/v1/domains/{domainId}` | fake |
@@ -159,18 +176,21 @@ needs governance permissions.
 | `log.okta.hfl.dev/v1alpha1` `LogStream` | `okta_log_stream` | crud | `GET /api/v1/logStreams/{logStreamId}` | fake |
 | `network.okta.hfl.dev/v1alpha1` `NetworkZone` | `okta_network_zone` | crud | `GET /api/v1/zones/{zoneId}` | live |
 | `org.okta.hfl.dev/v1alpha1` `OrgCaptcha` | `okta_captcha_org_wide_settings`, `okta_org_captcha` | upsert | `GET /api/v1/org/captcha` | fake |
+| `org.okta.hfl.dev/v1alpha1` `OrgClientPrivilegesSetting` | — | settings | `GET /api/v1/org/settings/clientPrivilegesSetting` | fake |
 | `org.okta.hfl.dev/v1alpha1` `OrgConfiguration` | `okta_org_configuration` | settings | `GET /api/v1/org` | fake |
+| `org.okta.hfl.dev/v1alpha1` `OrgContact` | — | settings | `GET /api/v1/org/contacts/{contactType}` | fake |
 | `org.okta.hfl.dev/v1alpha1` `OrgFactor` | `okta_factor` | settings | `GET /api/v1/org/factors/{factorId}` | fake |
 | `org.okta.hfl.dev/v1alpha1` `OrgSupport` | `okta_org_support` | settings | `GET /api/v1/org/privacy/oktaSupport` | fake |
 | `policy.okta.hfl.dev/v1alpha1` `Policy` | `okta_app_signon_policy`, `okta_policy_mfa`, `okta_policy_password`, `okta_policy_profile_enrollment`, `okta_policy_signon` | crud | `GET /api/v1/policies/{policyId}` | live |
 | `policy.okta.hfl.dev/v1alpha1` `PolicyDeviceAssurance` | `okta_policy_device_assurance_android`, `okta_policy_device_assurance_chromeos`, `okta_policy_device_assurance_ios`, `okta_policy_device_assurance_macos`, `okta_policy_device_assurance_windows` | crud | `GET /api/v1/device-assurances/{deviceAssuranceId}` | live |
-| `policy.okta.hfl.dev/v1alpha1` `PolicyMfaDefault` | `okta_policy_mfa_default` | crud | `GET /api/v1/policies/{policyId}` |
-| `policy.okta.hfl.dev/v1alpha1` `PolicyPasswordDefault` | `okta_policy_password_default` | crud | `GET /api/v1/policies/{policyId}` |
+| `policy.okta.hfl.dev/v1alpha1` `PolicyMapping` | — | crud | `GET /api/v1/policies/{policyId}/mappings/{mappingId}` | fake |
+| `policy.okta.hfl.dev/v1alpha1` `PolicyMfaDefault` | `okta_policy_mfa_default` | crud | `GET /api/v1/policies/{policyId}` | fake |
+| `policy.okta.hfl.dev/v1alpha1` `PolicyPasswordDefault` | `okta_policy_password_default` | crud | `GET /api/v1/policies/{policyId}` | fake |
 | `policy.okta.hfl.dev/v1alpha1` `PolicyRule` | `okta_app_signon_policy_rule`, `okta_app_signon_policy_rules`, `okta_entity_risk_policy_rule`, `okta_policy_rule_idp_discovery`, `okta_policy_rule_mfa`, `okta_policy_rule_password`, `okta_policy_rule_profile_enrollment`, `okta_policy_rule_signon` | crud | `GET /api/v1/policies/{policyId}/rules/{ruleId}` | live |
-| `post.okta.hfl.dev/v1alpha1` `PostAuthSessionPolicyRule` | `okta_post_auth_session_policy_rule` | crud | `GET /api/v1/policies/{policyId}/rules/{ruleId}` |
+| `post.okta.hfl.dev/v1alpha1` `PostAuthSessionPolicyRule` | `okta_post_auth_session_policy_rule` | crud | `GET /api/v1/policies/{policyId}/rules/{ruleId}` | fake |
 | `preview.okta.hfl.dev/v1alpha1` `PreviewSigninPage` | `okta_preview_signin_page` | upsert | `GET /api/v1/brands/{brandId}/pages/sign-in/preview` | live |
 | `principal.okta.hfl.dev/v1alpha1` `PrincipalRateLimit` | `okta_prinicipal_rate_limits` | settings | `GET /api/v1/principal-rate-limits/{principalRateLimitId}` | fake |
-| `profile.okta.hfl.dev/v1alpha1` `ProfileMapping` | `okta_profile_mapping` | settings | `GET /api/v1/mappings/{mappingId}` |
+| `profile.okta.hfl.dev/v1alpha1` `ProfileMapping` | `okta_profile_mapping` | settings | `GET /api/v1/mappings/{mappingId}` | fake |
 | `push.okta.hfl.dev/v1alpha1` `PushGroup` | `okta_push_group` | crud | `GET /api/v1/apps/{appId}/group-push/mappings/{mappingId}` | fake |
 | `push.okta.hfl.dev/v1alpha1` `PushProvider` | `okta_push_provider` | crud | `GET /api/v1/push-providers/{pushProviderId}` | live |
 | `rate.okta.hfl.dev/v1alpha1` `RateLimitAdminNotificationSettings` | `okta_rate_limit_admin_notification_settings` | settings | `GET /api/v1/rate-limit-settings/admin-notifications` | live |
@@ -185,11 +205,13 @@ needs governance permissions.
 | `request.okta.hfl.dev/v1alpha1` `RequestV2` | `okta_request_v2` | crud | `GET /governance/api/v2/requests/{requestId}` | fake |
 | `resource.okta.hfl.dev/v1alpha1` `ResourceSet` | `okta_resource_set` | crud | `GET /api/v1/iam/resource-sets/{resourceSetIdOrLabel}` | live |
 | `resource.okta.hfl.dev/v1alpha1` `ResourceOwner` | `okta_resource_owner` | settings | never read (`POST /governance/api/v1/resource-owners`) | fake |
+| `resource.okta.hfl.dev/v1alpha1` `ResourceSetResource` | — | crud | `GET /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/resources/{resourceId}` | fake |
 | `review.okta.hfl.dev/v1alpha1` `Review` | `okta_review` | settings | `GET /governance/api/v1/reviews/{reviewId}` | fake |
+| `role.okta.hfl.dev/v1alpha1` `RolePermission` | — | upsert | `GET /api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}` | fake |
 | `role.okta.hfl.dev/v1alpha1` `RoleSubscription` | `okta_role_subscription` | settings | `GET /api/v1/roles/{roleRef}/subscriptions/{notificationType}` | fake |
 | `security.okta.hfl.dev/v1alpha1` `SecurityEventsProvider` | `okta_security_events_provider` | crud | `GET /api/v1/security-events-providers/{securityEventProviderId}` | live |
 | `security.okta.hfl.dev/v1alpha1` `SecurityNotificationEmails` | `okta_security_notification_emails` | settings | `GET /api/internal/org/settings/security-notification-settings` | fake |
-| `session.okta.hfl.dev/v1alpha1` `SessionViolationPolicyRule` | `okta_session_violation_policy_rule` | crud | `GET /api/v1/policies/{policyId}/rules/{ruleId}` |
+| `session.okta.hfl.dev/v1alpha1` `SessionViolationPolicyRule` | `okta_session_violation_policy_rule` | crud | `GET /api/v1/policies/{policyId}/rules/{ruleId}` | fake |
 | `template.okta.hfl.dev/v1alpha1` `TemplateSms` | `okta_template_sms` | crud | `GET /api/v1/templates/sms/{templateId}` | fake |
 | `theme.okta.hfl.dev/v1alpha1` `Theme` | `okta_theme` | settings | `GET /api/v1/brands/{brandId}/themes/{themeId}` | live |
 | `threat.okta.hfl.dev/v1alpha1` `ThreatInsightConfiguration` | `okta_threat_insight_settings` | settings | `GET /api/v1/threats/configuration` | fake |
@@ -198,7 +220,7 @@ needs governance permissions.
 | `ui.okta.hfl.dev/v1alpha1` `UiSchema` | `okta_ui_schema` | crud | `GET /api/v1/meta/uischemas/{id}` | live |
 | `user.okta.hfl.dev/v1alpha1` `User` | `okta_user` | crud | `GET /api/v1/users/{id}` | live |
 | `user.okta.hfl.dev/v1alpha1` `UserAdminRoles` | `okta_user_admin_roles` | crud | `GET /api/v1/users/{userId}/roles/{roleAssignmentId}` | live |
-| `user.okta.hfl.dev/v1alpha1` `UserBaseSchemaProperty` | `okta_user_base_schema_property`, `okta_user_schema_property` | settings | `GET /api/v1/meta/schemas/user/{schemaId}` |
+| `user.okta.hfl.dev/v1alpha1` `UserBaseSchemaProperty` | `okta_user_base_schema_property`, `okta_user_schema_property` | settings | `GET /api/v1/meta/schemas/user/{schemaId}` | fake |
 | `user.okta.hfl.dev/v1alpha1` `UserRisk` | `okta_user_risk` | settings | `GET /api/v1/users/{userId}/risk` | fake |
 | `user.okta.hfl.dev/v1alpha1` `UserSubscription` | `okta_user_subscription` | settings | `GET /api/v1/users/{userId}/subscriptions/{notificationType}` | fake |
 | `user.okta.hfl.dev/v1alpha1` `UserType` | `okta_user_type` | crud | `GET /api/v1/meta/types/user/{typeId}` | live |

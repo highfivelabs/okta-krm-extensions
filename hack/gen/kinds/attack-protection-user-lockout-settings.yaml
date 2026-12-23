@@ -1,0 +1,15 @@
+# Whether Okta keeps unknown devices from locking a user out. Sources: the
+# pinned spec (/attack-protection/api/v1/user-lockout-settings) and Okta's Java
+# SDK spec (github.com/okta/okta-sdk-java, src/swagger/api.yaml), where the GET
+# answers a list of one and the PUT the object; the pinned spec gives the object
+# for both.
+apiOnly: true
+kind: AttackProtectionUserLockoutSettings
+group: attack
+shape: settings
+fields:
+  preventBruteForceLockoutFromUnknownDevices: {type: boolean}
+required: [preventBruteForceLockoutFromUnknownDevices]
+sample: {preventBruteForceLockoutFromUnknownDevices: true}
+read: {method: GET, path: /attack-protection/api/v1/user-lockout-settings, envelope: "0"}
+update: {method: PUT, path: /attack-protection/api/v1/user-lockout-settings}

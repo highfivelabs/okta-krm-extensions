@@ -1,0 +1,15 @@
+# Whether Okta verifies a knowledge factor second when two factors are
+# required. Sources: the pinned spec (/attack-protection/api/v1/authenticator-settings)
+# and Okta's Java SDK spec (github.com/okta/okta-sdk-java, src/swagger/api.yaml),
+# where the GET answers a list of one and the PUT the object; the pinned spec
+# gives the object for both.
+apiOnly: true
+kind: AttackProtectionAuthenticatorSettings
+group: attack
+shape: settings
+fields:
+  verifyKnowledgeSecondWhen2faRequired: {type: boolean}
+required: [verifyKnowledgeSecondWhen2faRequired]
+sample: {verifyKnowledgeSecondWhen2faRequired: true}
+read: {method: GET, path: /attack-protection/api/v1/authenticator-settings, envelope: "0"}
+update: {method: PUT, path: /attack-protection/api/v1/authenticator-settings}

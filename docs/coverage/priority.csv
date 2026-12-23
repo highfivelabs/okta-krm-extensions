@@ -1,0 +1,19 @@
+resource,tier,category,rationale
+/api/v1/apps/{appId}/credentials/csrs/{csrId},,action,"A certificate signing request is used up when its signed certificate is published, so a declared one would be generated again."
+/api/v1/apps/{appId}/credentials/secrets/{secretId},,held-secret,"The create and every read answer client_secret and secret_hash, which would be written into status."
+/api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys/{keyId},2,planned,"A public key with create, activate, deactivate and delete, like AppJsonWebKey."
+/api/v1/brands/{brandId}/pages/error/preview,3,planned,"The preview of a brand's error page, like PreviewSigninPage."
+/api/v1/brands/{brandId}/well-known-uris/{path}/customized,2,planned,"The customized content of a brand's well-known URI, a settings object with no delete."
+/api/v1/iam/governance/bundles/{bundleId},2,planned,"A governance bundle of admin role entitlements, whose entitlements are read from a link and not from the object."
+/api/v1/iam/resource-sets/{resourceSetIdOrLabel}/bindings/{roleIdOrLabel}/members,2,planned,"AdminRoleCustomAssignments sets a binding's members only when it makes the binding; a kind for one member would let them change."
+/api/v1/identity-sources/{identitySourceId}/sessions/{sessionId},,action,An import job that runs once and ends.
+/api/v1/idps/{idpId}/credentials/csrs/{idpCsrId},,action,"A certificate signing request is used up when its signed certificate is published, so a declared one would be generated again."
+/api/v1/telephony-providers/{customTelephonyProviderId},2,planned,A custom telephony provider; its providerAuthToken must come from a secret reference and is never read back.
+/api/v1/users/{userId}/roles/{roleAssignmentId}/targets/catalog/apps,,action,"Its only write makes all apps targets of the role, dropping the chosen ones; there is nothing to hold at a declared value."
+/governance/api/v1/collections/{collectionId},3,planned,A resource collection of Okta Identity Governance.
+/governance/api/v1/collections/{collectionId}/resources/{resourceId},3,planned,"One resource of a collection, added as a list of one and read by its ID."
+/governance/api/v1/my/settings,,no-stable-identity,"The settings are those of whichever user the API token belongs to, so the same object would change another user's with another token."
+/governance/api/v1/request-types/{requestTypeId},4,planned,An access request template with no update; request conditions cover the newer way to do the same.
+/governance/api/v1/risk-rules/{ruleId},2,planned,A separation-of-duties rule; its type and resources are fixed at creation and its PUT names the ID in the body.
+/privileged-access/api/v1/okta-service-accounts/{id},3,planned,"A service account for an Okta user in Okta Privileged Access, with no secret in any field."
+/privileged-access/api/v1/service-accounts/{id},3,planned,An app service account in Okta Privileged Access; its write-only password must come from a secret reference.
