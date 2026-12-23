@@ -15,252 +15,317 @@ kind: ClusterRole
 metadata:
   name: okta-krm-extensions-manager
 rules:
-- apiGroups: &id001
-  - admin.okta.hfl.dev
-  - agent.okta.hfl.dev
-  - api.okta.hfl.dev
-  - app.okta.hfl.dev
-  - application.okta.hfl.dev
-  - auth.okta.hfl.dev
-  - authenticator.okta.hfl.dev
-  - behavior.okta.hfl.dev
-  - brand.okta.hfl.dev
-  - captcha.okta.hfl.dev
-  - customized.okta.hfl.dev
-  - domain.okta.hfl.dev
-  - email.okta.hfl.dev
-  - entitlement.okta.hfl.dev
-  - event.okta.hfl.dev
-  - factor.okta.hfl.dev
-  - group.okta.hfl.dev
-  - hook.okta.hfl.dev
-  - identity.okta.hfl.dev
-  - idp.okta.hfl.dev
-  - inline.okta.hfl.dev
-  - link.okta.hfl.dev
-  - log.okta.hfl.dev
-  - network.okta.hfl.dev
-  - org.okta.hfl.dev
-  - policy.okta.hfl.dev
-  - preview.okta.hfl.dev
-  - push.okta.hfl.dev
-  - rate.okta.hfl.dev
-  - realm.okta.hfl.dev
-  - resource.okta.hfl.dev
-  - security.okta.hfl.dev
-  - template.okta.hfl.dev
-  - theme.okta.hfl.dev
-  - trusted.okta.hfl.dev
-  - ui.okta.hfl.dev
-  - user.okta.hfl.dev
-  resources:
-  - adminrolecustoms
-  - agentpoolupdates
-  - apiserviceintegrations
-  - apitokens
-  - appfeatureses
-  - appfederatedclaims
-  - appgroupassignments
-  - applications
-  - appusers
-  - authenticatormethodwebauthns
-  - authenticatorwebauthncustomaaguids
-  - authserverclaims
-  - authserverpolicies
-  - authserverpolicyrules
-  - authservers
-  - authserverscopes
-  - behaviors
-  - brands
-  - captchas
-  - customizedsigninpages
-  - domains
-  - emailcustomizations
-  - emaildomains
-  - emailsmtpservers
-  - emailtemplatesettingses
-  - entitlementbundles
-  - eventhooks
-  - factors
-  - grouproles
-  - grouprules
-  - groups
-  - hookkeys
-  - identityproviders
-  - identitysourcegroups
-  - identitysourceusers
-  - idpsamlkeys
-  - inlinehooks
-  - linkdefinitions
-  - logstreams
-  - networkzones
-  - orgcaptchas
-  - policies
-  - policydeviceassurances
-  - policyrules
-  - previewsigninpages
-  - pushgroups
-  - pushproviders
-  - ratelimitadminnotificationsettingses
-  - ratelimitwarningthresholdpercentages
-  - realmassignments
-  - realms
-  - resourcesets
-  - securityeventsproviders
-  - templatesmses
-  - themes
-  - trustedorigins
-  - uischemas
-  - useradminroleses
-  - userrisks
-  - users
-  - usertypes
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - adminrolecustoms/status
-  - agentpoolupdates/status
-  - apiserviceintegrations/status
-  - apitokens/status
-  - appfeatureses/status
-  - appfederatedclaims/status
-  - appgroupassignments/status
-  - applications/status
-  - appusers/status
-  - authenticatormethodwebauthns/status
-  - authenticatorwebauthncustomaaguids/status
-  - authserverclaims/status
-  - authserverpolicies/status
-  - authserverpolicyrules/status
-  - authservers/status
-  - authserverscopes/status
-  - behaviors/status
-  - brands/status
-  - captchas/status
-  - customizedsigninpages/status
-  - domains/status
-  - emailcustomizations/status
-  - emaildomains/status
-  - emailsmtpservers/status
-  - emailtemplatesettingses/status
-  - entitlementbundles/status
-  - eventhooks/status
-  - factors/status
-  - grouproles/status
-  - grouprules/status
-  - groups/status
-  - hookkeys/status
-  - identityproviders/status
-  - identitysourcegroups/status
-  - identitysourceusers/status
-  - idpsamlkeys/status
-  - inlinehooks/status
-  - linkdefinitions/status
-  - logstreams/status
-  - networkzones/status
-  - orgcaptchas/status
-  - policies/status
-  - policydeviceassurances/status
-  - policyrules/status
-  - previewsigninpages/status
-  - pushgroups/status
-  - pushproviders/status
-  - ratelimitadminnotificationsettingses/status
-  - ratelimitwarningthresholdpercentages/status
-  - realmassignments/status
-  - realms/status
-  - resourcesets/status
-  - securityeventsproviders/status
-  - templatesmses/status
-  - themes/status
-  - trustedorigins/status
-  - uischemas/status
-  - useradminroleses/status
-  - userrisks/status
-  - users/status
-  - usertypes/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - adminrolecustoms/finalizers
-  - agentpoolupdates/finalizers
-  - apiserviceintegrations/finalizers
-  - apitokens/finalizers
-  - appfeatureses/finalizers
-  - appfederatedclaims/finalizers
-  - appgroupassignments/finalizers
-  - applications/finalizers
-  - appusers/finalizers
-  - authenticatormethodwebauthns/finalizers
-  - authenticatorwebauthncustomaaguids/finalizers
-  - authserverclaims/finalizers
-  - authserverpolicies/finalizers
-  - authserverpolicyrules/finalizers
-  - authservers/finalizers
-  - authserverscopes/finalizers
-  - behaviors/finalizers
-  - brands/finalizers
-  - captchas/finalizers
-  - customizedsigninpages/finalizers
-  - domains/finalizers
-  - emailcustomizations/finalizers
-  - emaildomains/finalizers
-  - emailsmtpservers/finalizers
-  - emailtemplatesettingses/finalizers
-  - entitlementbundles/finalizers
-  - eventhooks/finalizers
-  - factors/finalizers
-  - grouproles/finalizers
-  - grouprules/finalizers
-  - groups/finalizers
-  - hookkeys/finalizers
-  - identityproviders/finalizers
-  - identitysourcegroups/finalizers
-  - identitysourceusers/finalizers
-  - idpsamlkeys/finalizers
-  - inlinehooks/finalizers
-  - linkdefinitions/finalizers
-  - logstreams/finalizers
-  - networkzones/finalizers
-  - orgcaptchas/finalizers
-  - policies/finalizers
-  - policydeviceassurances/finalizers
-  - policyrules/finalizers
-  - previewsigninpages/finalizers
-  - pushgroups/finalizers
-  - pushproviders/finalizers
-  - ratelimitadminnotificationsettingses/finalizers
-  - ratelimitwarningthresholdpercentages/finalizers
-  - realmassignments/finalizers
-  - realms/finalizers
-  - resourcesets/finalizers
-  - securityeventsproviders/finalizers
-  - templatesmses/finalizers
-  - themes/finalizers
-  - trustedorigins/finalizers
-  - uischemas/finalizers
-  - useradminroleses/finalizers
-  - userrisks/finalizers
-  - users/finalizers
-  - usertypes/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - core.okta.hfl.dev
-  resources:
-  - connections
-  verbs:
-  - get
-  - list
-  - watch
+# BEGIN generated CRD rules (hack/gen/rbac.py)
+- apiGroups: [core.okta.hfl.dev]
+  resources: [connections]
+  verbs: [get]
+- apiGroups: [admin.okta.hfl.dev]
+  resources: [adminrolecustomassignmentses, adminrolecustoms, adminrolegrouptargets]
+  verbs: [get, list, watch, update]
+- apiGroups: [admin.okta.hfl.dev]
+  resources: [adminrolecustomassignmentses/status, adminrolecustoms/status, adminrolegrouptargets/status]
+  verbs: [update]
+- apiGroups: [agent.okta.hfl.dev]
+  resources: [agentpoolupdates]
+  verbs: [get, list, watch, update]
+- apiGroups: [agent.okta.hfl.dev]
+  resources: [agentpoolupdates/status]
+  verbs: [update]
+- apiGroups: [api.okta.hfl.dev]
+  resources: [apiserviceintegrations, apitokens]
+  verbs: [get, list, watch, update]
+- apiGroups: [api.okta.hfl.dev]
+  resources: [apiserviceintegrations/status, apitokens/status]
+  verbs: [update]
+- apiGroups: [app.okta.hfl.dev]
+  resources: [appconnections, appfeatureses, appfederatedclaims, appgroupassignments, appoauthapiscopes, appoauthpostlogoutredirecturis, appoauthredirecturis, apppolicyassignments, appsamlappsettingses, apptokens, appusers, appuserschemas]
+  verbs: [get, list, watch, update]
+- apiGroups: [app.okta.hfl.dev]
+  resources: [appconnections/status, appfeatureses/status, appfederatedclaims/status, appgroupassignments/status, appoauthapiscopes/status, appoauthpostlogoutredirecturis/status, appoauthredirecturis/status, apppolicyassignments/status, appsamlappsettingses/status, apptokens/status, appusers/status, appuserschemas/status]
+  verbs: [update]
+- apiGroups: [application.okta.hfl.dev]
+  resources: [applications]
+  verbs: [get, list, watch, update]
+- apiGroups: [application.okta.hfl.dev]
+  resources: [applications/status]
+  verbs: [update]
+- apiGroups: [auth.okta.hfl.dev]
+  resources: [authserverclaimdefaults, authserverclaims, authserverdefaults, authserverpolicies, authserverpolicyrules, authservers, authserverscopes]
+  verbs: [get, list, watch, update]
+- apiGroups: [auth.okta.hfl.dev]
+  resources: [authserverclaimdefaults/status, authserverclaims/status, authserverdefaults/status, authserverpolicies/status, authserverpolicyrules/status, authservers/status, authserverscopes/status]
+  verbs: [update]
+- apiGroups: [authenticator.okta.hfl.dev]
+  resources: [authenticatormethodwebauthns, authenticators, authenticatorwebauthncustomaaguids]
+  verbs: [get, list, watch, update]
+- apiGroups: [authenticator.okta.hfl.dev]
+  resources: [authenticatormethodwebauthns/status, authenticators/status, authenticatorwebauthncustomaaguids/status]
+  verbs: [update]
+- apiGroups: [behavior.okta.hfl.dev]
+  resources: [behaviors]
+  verbs: [get, list, watch, update]
+- apiGroups: [behavior.okta.hfl.dev]
+  resources: [behaviors/status]
+  verbs: [update]
+- apiGroups: [brand.okta.hfl.dev]
+  resources: [brands]
+  verbs: [get, list, watch, update]
+- apiGroups: [brand.okta.hfl.dev]
+  resources: [brands/status]
+  verbs: [update]
+- apiGroups: [campaign.okta.hfl.dev]
+  resources: [campaigns]
+  verbs: [get, list, watch, update]
+- apiGroups: [campaign.okta.hfl.dev]
+  resources: [campaigns/status]
+  verbs: [update]
+- apiGroups: [captcha.okta.hfl.dev]
+  resources: [captchas]
+  verbs: [get, list, watch, update]
+- apiGroups: [captcha.okta.hfl.dev]
+  resources: [captchas/status]
+  verbs: [update]
+- apiGroups: [client.okta.hfl.dev]
+  resources: [clientroleassignments]
+  verbs: [get, list, watch, update]
+- apiGroups: [client.okta.hfl.dev]
+  resources: [clientroleassignments/status]
+  verbs: [update]
+- apiGroups: [customized.okta.hfl.dev]
+  resources: [customizedsigninpages]
+  verbs: [get, list, watch, update]
+- apiGroups: [customized.okta.hfl.dev]
+  resources: [customizedsigninpages/status]
+  verbs: [update]
+- apiGroups: [device.okta.hfl.dev]
+  resources: [devices]
+  verbs: [get, list, watch, update]
+- apiGroups: [device.okta.hfl.dev]
+  resources: [devices/status]
+  verbs: [update]
+- apiGroups: [domain.okta.hfl.dev]
+  resources: [domaincertificates, domains, domainverifications]
+  verbs: [get, list, watch, update]
+- apiGroups: [domain.okta.hfl.dev]
+  resources: [domaincertificates/status, domains/status, domainverifications/status]
+  verbs: [update]
+- apiGroups: [email.okta.hfl.dev]
+  resources: [emailcustomizations, emaildomains, emaildomainverifications, emailsmtpservers, emailtemplatesettingses]
+  verbs: [get, list, watch, update]
+- apiGroups: [email.okta.hfl.dev]
+  resources: [emailcustomizations/status, emaildomains/status, emaildomainverifications/status, emailsmtpservers/status, emailtemplatesettingses/status]
+  verbs: [update]
+- apiGroups: [end.okta.hfl.dev]
+  resources: [endusermyrequests]
+  verbs: [get, list, watch, update]
+- apiGroups: [end.okta.hfl.dev]
+  resources: [endusermyrequests/status]
+  verbs: [update]
+- apiGroups: [entitlement.okta.hfl.dev]
+  resources: [entitlementbundles, entitlements]
+  verbs: [get, list, watch, update]
+- apiGroups: [entitlement.okta.hfl.dev]
+  resources: [entitlementbundles/status, entitlements/status]
+  verbs: [update]
+- apiGroups: [event.okta.hfl.dev]
+  resources: [eventhooks, eventhookverifications]
+  verbs: [get, list, watch, update]
+- apiGroups: [event.okta.hfl.dev]
+  resources: [eventhooks/status, eventhookverifications/status]
+  verbs: [update]
+- apiGroups: [factor.okta.hfl.dev]
+  resources: [factors, factortotps]
+  verbs: [get, list, watch, update]
+- apiGroups: [factor.okta.hfl.dev]
+  resources: [factors/status, factortotps/status]
+  verbs: [update]
+- apiGroups: [feature.okta.hfl.dev]
+  resources: [features]
+  verbs: [get, list, watch, update]
+- apiGroups: [feature.okta.hfl.dev]
+  resources: [features/status]
+  verbs: [update]
+- apiGroups: [group.okta.hfl.dev]
+  resources: [groupmemberships, groupowners, grouproles, grouprules, groups, groupschemas]
+  verbs: [get, list, watch, update]
+- apiGroups: [group.okta.hfl.dev]
+  resources: [groupmemberships/status, groupowners/status, grouproles/status, grouprules/status, groups/status, groupschemas/status]
+  verbs: [update]
+- apiGroups: [hook.okta.hfl.dev]
+  resources: [hookkeys]
+  verbs: [get, list, watch, update]
+- apiGroups: [hook.okta.hfl.dev]
+  resources: [hookkeys/status]
+  verbs: [update]
+- apiGroups: [identity.okta.hfl.dev]
+  resources: [identityproviders, identitysourcegroupmemberships, identitysourcegroups, identitysourceusers]
+  verbs: [get, list, watch, update]
+- apiGroups: [identity.okta.hfl.dev]
+  resources: [identityproviders/status, identitysourcegroupmemberships/status, identitysourcegroups/status, identitysourceusers/status]
+  verbs: [update]
+- apiGroups: [idp.okta.hfl.dev]
+  resources: [idpsamlkeys]
+  verbs: [get, list, watch, update]
+- apiGroups: [idp.okta.hfl.dev]
+  resources: [idpsamlkeys/status]
+  verbs: [update]
+- apiGroups: [inline.okta.hfl.dev]
+  resources: [inlinehooks]
+  verbs: [get, list, watch, update]
+- apiGroups: [inline.okta.hfl.dev]
+  resources: [inlinehooks/status]
+  verbs: [update]
+- apiGroups: [label.okta.hfl.dev]
+  resources: [labels]
+  verbs: [get, list, watch, update]
+- apiGroups: [label.okta.hfl.dev]
+  resources: [labels/status]
+  verbs: [update]
+- apiGroups: [link.okta.hfl.dev]
+  resources: [linkdefinitions, linkvalues]
+  verbs: [get, list, watch, update]
+- apiGroups: [link.okta.hfl.dev]
+  resources: [linkdefinitions/status, linkvalues/status]
+  verbs: [update]
+- apiGroups: [log.okta.hfl.dev]
+  resources: [logstreams]
+  verbs: [get, list, watch, update]
+- apiGroups: [log.okta.hfl.dev]
+  resources: [logstreams/status]
+  verbs: [update]
+- apiGroups: [network.okta.hfl.dev]
+  resources: [networkzones]
+  verbs: [get, list, watch, update]
+- apiGroups: [network.okta.hfl.dev]
+  resources: [networkzones/status]
+  verbs: [update]
+- apiGroups: [org.okta.hfl.dev]
+  resources: [orgcaptchas, orgconfigurations, orgfactors, orgsupports]
+  verbs: [get, list, watch, update]
+- apiGroups: [org.okta.hfl.dev]
+  resources: [orgcaptchas/status, orgconfigurations/status, orgfactors/status, orgsupports/status]
+  verbs: [update]
+- apiGroups: [policy.okta.hfl.dev]
+  resources: [policies, policydeviceassurances, policymfadefaults, policypassworddefaults, policyrules]
+  verbs: [get, list, watch, update]
+- apiGroups: [policy.okta.hfl.dev]
+  resources: [policies/status, policydeviceassurances/status, policymfadefaults/status, policypassworddefaults/status, policyrules/status]
+  verbs: [update]
+- apiGroups: [post.okta.hfl.dev]
+  resources: [postauthsessionpolicyrules]
+  verbs: [get, list, watch, update]
+- apiGroups: [post.okta.hfl.dev]
+  resources: [postauthsessionpolicyrules/status]
+  verbs: [update]
+- apiGroups: [preview.okta.hfl.dev]
+  resources: [previewsigninpages]
+  verbs: [get, list, watch, update]
+- apiGroups: [preview.okta.hfl.dev]
+  resources: [previewsigninpages/status]
+  verbs: [update]
+- apiGroups: [principal.okta.hfl.dev]
+  resources: [principalratelimits]
+  verbs: [get, list, watch, update]
+- apiGroups: [principal.okta.hfl.dev]
+  resources: [principalratelimits/status]
+  verbs: [update]
+- apiGroups: [profile.okta.hfl.dev]
+  resources: [profilemappings]
+  verbs: [get, list, watch, update]
+- apiGroups: [profile.okta.hfl.dev]
+  resources: [profilemappings/status]
+  verbs: [update]
+- apiGroups: [push.okta.hfl.dev]
+  resources: [pushgroups, pushproviders]
+  verbs: [get, list, watch, update]
+- apiGroups: [push.okta.hfl.dev]
+  resources: [pushgroups/status, pushproviders/status]
+  verbs: [update]
+- apiGroups: [rate.okta.hfl.dev]
+  resources: [ratelimitadminnotificationsettingses, ratelimitings, ratelimitwarningthresholdpercentages]
+  verbs: [get, list, watch, update]
+- apiGroups: [rate.okta.hfl.dev]
+  resources: [ratelimitadminnotificationsettingses/status, ratelimitings/status, ratelimitwarningthresholdpercentages/status]
+  verbs: [update]
+- apiGroups: [realm.okta.hfl.dev]
+  resources: [realmassignments, realms]
+  verbs: [get, list, watch, update]
+- apiGroups: [realm.okta.hfl.dev]
+  resources: [realmassignments/status, realms/status]
+  verbs: [update]
+- apiGroups: [request.okta.hfl.dev]
+  resources: [requestconditions, requestsequences, requestsettingorganizations, requestsettingresources, requestv2s]
+  verbs: [get, list, watch, update]
+- apiGroups: [request.okta.hfl.dev]
+  resources: [requestconditions/status, requestsequences/status, requestsettingorganizations/status, requestsettingresources/status, requestv2s/status]
+  verbs: [update]
+- apiGroups: [resource.okta.hfl.dev]
+  resources: [resourceowners, resourcesets]
+  verbs: [get, list, watch, update]
+- apiGroups: [resource.okta.hfl.dev]
+  resources: [resourceowners/status, resourcesets/status]
+  verbs: [update]
+- apiGroups: [review.okta.hfl.dev]
+  resources: [reviews]
+  verbs: [get, list, watch, update]
+- apiGroups: [review.okta.hfl.dev]
+  resources: [reviews/status]
+  verbs: [update]
+- apiGroups: [role.okta.hfl.dev]
+  resources: [rolesubscriptions]
+  verbs: [get, list, watch, update]
+- apiGroups: [role.okta.hfl.dev]
+  resources: [rolesubscriptions/status]
+  verbs: [update]
+- apiGroups: [security.okta.hfl.dev]
+  resources: [securityeventsproviders, securitynotificationemailses]
+  verbs: [get, list, watch, update]
+- apiGroups: [security.okta.hfl.dev]
+  resources: [securityeventsproviders/status, securitynotificationemailses/status]
+  verbs: [update]
+- apiGroups: [session.okta.hfl.dev]
+  resources: [sessionviolationpolicyrules]
+  verbs: [get, list, watch, update]
+- apiGroups: [session.okta.hfl.dev]
+  resources: [sessionviolationpolicyrules/status]
+  verbs: [update]
+- apiGroups: [template.okta.hfl.dev]
+  resources: [templatesmses]
+  verbs: [get, list, watch, update]
+- apiGroups: [template.okta.hfl.dev]
+  resources: [templatesmses/status]
+  verbs: [update]
+- apiGroups: [theme.okta.hfl.dev]
+  resources: [themes]
+  verbs: [get, list, watch, update]
+- apiGroups: [theme.okta.hfl.dev]
+  resources: [themes/status]
+  verbs: [update]
+- apiGroups: [threat.okta.hfl.dev]
+  resources: [threatinsightconfigurations]
+  verbs: [get, list, watch, update]
+- apiGroups: [threat.okta.hfl.dev]
+  resources: [threatinsightconfigurations/status]
+  verbs: [update]
+- apiGroups: [trusted.okta.hfl.dev]
+  resources: [trustedorigins, trustedservers]
+  verbs: [get, list, watch, update]
+- apiGroups: [trusted.okta.hfl.dev]
+  resources: [trustedorigins/status, trustedservers/status]
+  verbs: [update]
+- apiGroups: [ui.okta.hfl.dev]
+  resources: [uischemas]
+  verbs: [get, list, watch, update]
+- apiGroups: [ui.okta.hfl.dev]
+  resources: [uischemas/status]
+  verbs: [update]
+- apiGroups: [user.okta.hfl.dev]
+  resources: [useradminroleses, userbaseschemaproperties, userrisks, users, usersubscriptions, usertypes]
+  verbs: [get, list, watch, update]
+- apiGroups: [user.okta.hfl.dev]
+  resources: [useradminroleses/status, userbaseschemaproperties/status, userrisks/status, users/status, usersubscriptions/status, usertypes/status]
+  verbs: [update]
+# END generated CRD rules
 - apiGroups:
   - ''
   resources:
