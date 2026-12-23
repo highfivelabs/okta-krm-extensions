@@ -54,16 +54,12 @@ spec:
                   type:
                     type: string
                   version:
-                    description: Version of the inline hook type. The currently supported version is `1.0.0`.
                     type: string
               name:
-                description: The display name of the inline hook
                 type: string
               type:
-                description: One of the inline hook types
                 type: string
               version:
-                description: Version of the inline hook type. The currently supported version is `1.0.0`.
                 type: string
               connectionRef:
                 type: object

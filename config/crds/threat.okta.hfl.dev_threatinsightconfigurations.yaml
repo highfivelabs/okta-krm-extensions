@@ -49,18 +49,12 @@ spec:
             type: object
             properties:
               action:
-                description: Specifies how Okta responds to authentication requests from suspicious IP addresses
                 type: string
                 enum:
                 - none
                 - audit
                 - block
               excludeZones:
-                description: 'Accepts a list of [Network Zone](/openapi/okta-management/management/networkzone/) IDs.
-
-                  IPs in the excluded network zones aren''t logged or blocked.
-
-                  This ensures that traffic from known, trusted IPs isn''t accidentally logged or blocked.'
                 type: array
                 items:
                   type: string

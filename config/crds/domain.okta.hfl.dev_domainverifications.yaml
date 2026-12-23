@@ -51,7 +51,7 @@ spec:
               domainId:
                 type: string
               validationStatus:
-                description: "VERIFIED: POST /api/v1/domains/{domainId}/verify is made while the domain's status is another (a domain with its certificate reads COMPLETED, and is verified again, harmlessly, on each sync)."
+                description: "The state to put it in, by its call (VERIFIED: POST /api/v1/domains/{domainId}/verify). Unset: left as it is."
                 type: string
                 enum:
                 - VERIFIED

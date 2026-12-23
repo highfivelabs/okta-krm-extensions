@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {userId} in /api/v1/users/{userId}/roles/{roleAssignmentId}.
               type:
-                description: 'Specify a [standard admin role](/openapi/okta-management/guides/roles/#standard-roles), an [IAM-based standard role](/openapi/okta-management/guides/roles/#iam-based-standard-roles), or `CUSTOM` for a custom role type:'
                 type: string
                 enum:
                 - ACCESS_CERTIFICATIONS_ADMIN
@@ -69,10 +68,8 @@ spec:
                 - WORKFLOWS_ADMIN
                 - CUSTOM
               resource-set:
-                description: Resource set ID
                 type: string
               role:
-                description: Custom role ID
                 type: string
               connectionRef:
                 type: object

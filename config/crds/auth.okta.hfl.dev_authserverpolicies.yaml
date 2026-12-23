@@ -52,65 +52,50 @@ spec:
                 type: string
                 description: Fills {authServerId} in /api/v1/authorizationServers/{authServerId}/policies/{policyId}.
               id:
-                description: ID of the Policy
                 type: string
               type:
-                description: Indicates that the Policy is an authorization server Policy
                 type: string
                 enum:
                 - OAUTH_AUTHORIZATION_POLICY
               name:
-                description: Name of the Policy
                 type: string
               conditions:
                 type: object
                 properties:
                   clients:
-                    description: Specifies which clients are included in the policy
                     type: object
                     properties:
                       cimd:
-                        description: <x-lifecycle-container><x-lifecycle class="oie"></x-lifecycle></x-lifecycle-container>The CIMD-registered apps or AI agents to include in the policy, identified by type and ID
                         type: array
                         items:
-                          description: <x-lifecycle-container><x-lifecycle class="oie"></x-lifecycle></x-lifecycle-container>Identifies a CIMD-registered app or AI agent to match against a client in a policy condition
                           type: object
                           properties:
                             matchType:
-                              description: <x-lifecycle-container><x-lifecycle class="oie"></x-lifecycle></x-lifecycle-container>The type of CIMD client to match
                               type: string
                             value:
-                              description: The ID of the app or agent to match, based on `matchType`. For `APP`, this is the app instance ID. For `AGENT`, this is the AI agent ID.
                               type: string
                       include:
-                        description: Which clients are included in the policy
                         type: array
                         items:
                           type: string
               description:
-                description: Description of the Policy
                 type: string
               priority:
-                description: Specifies the order in which this Policy is evaluated in relation to the other Policies in a custom authorization server
                 type: integer
               status:
-                description: Specifies whether requests have access to this Policy
                 type: string
                 enum:
                 - ACTIVE
                 - INACTIVE
               system:
-                description: Specifies whether Okta created this Policy
                 type: boolean
               _links:
                 type: object
                 properties:
                   self:
-                    description: Link to the resource (self)
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -118,16 +103,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   activate:
-                    description: Link to activate the resource
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -135,16 +117,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   deactivate:
-                    description: Link to deactivate the resource
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -152,16 +131,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   rules:
-                    description: Link to the authorization server policy's rules
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -169,7 +145,6 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href

@@ -55,28 +55,19 @@ spec:
                 type: string
                 description: Fills {groupId} in /api/v1/apps/{appId}/groups/{groupId}.
               lastUpdated:
-                description: Timestamp when the object was last updated
                 type: string
               priority:
-                description: 'Priority assigned to the group. If an app has more than one group assigned to the same user, then the group with the higher priority has its profile applied to the [application user](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/applicationusers).
-
-                  If a priority value isn''t specified, then the next highest priority is assigned by default.
-
-                  See [Assign attribute group pr'
                 type: integer
               profile:
-                description: "Specifies the profile properties applied to [application users](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/applicationusers) that are assigned to the app through group membership. \nSome reference properties are imported from the target app and can't be configured. See [profile](https://developer.okta.com/docs/api/openapi/okta-management/management/user/getuser#user"
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               _links:
                 type: object
                 properties:
                   self:
-                    description: Link to the resource (self)
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -84,16 +75,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   app:
-                    description: Link to the app resource
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -101,16 +89,13 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href
                   group:
-                    description: Link to the group resource
                     type: object
                     properties:
                       hints:
-                        description: Describes allowed HTTP verbs for the `href`
                         type: object
                         properties:
                           allow:
@@ -118,7 +103,6 @@ spec:
                             items:
                               type: string
                       href:
-                        description: Link URI
                         type: string
                     required:
                     - href

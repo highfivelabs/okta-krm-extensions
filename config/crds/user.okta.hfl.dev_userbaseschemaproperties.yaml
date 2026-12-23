@@ -52,60 +52,33 @@ spec:
                 type: string
                 description: Fills {schemaId} in /api/v1/meta/schemas/user/{schemaId}.
               definitions:
-                description: 'User profile subschemas
-
-
-                  The profile object for a user is defined by a composite schema of base and custom properties using a JSON path to reference subschemas. The `#base` properties are defined and versioned by Okta, while `#custom` properties are extensible. Custom property names for the profile object must be unique and can''t conflict with a property name defined in the `#base` subschema.'
                 type: object
                 properties:
                   base:
-                    description: 'All Okta-defined profile properties are defined in a profile subschema with the resolution scope `#base`. You can''t modify these properties, except to update permissions, to change the nullability of `firstName` and `lastName`, or to specify a pattern for `login`. They can''t be removed.
-
-
-                      The base user profile is based on the [System for Cross-domain Identity Management: Core Schema](https://tools.'
                     type: object
                     properties:
                       properties:
-                        description: The `#base` object properties
                         type: object
                         properties:
                           city:
-                            description: City or locality component of the user's address (`locality`)
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -115,18 +88,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -137,10 +106,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -151,58 +118,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           costCenter:
-                            description: Name of a cost center assigned to the user
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -212,18 +157,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -234,10 +175,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -248,58 +187,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           countryCode:
-                            description: Country name component of the user's address (`country`.) This property uses [ISO 3166-1 alpha 2 "short" code format](https://tools.ietf.org/html/draft-ietf-scim-core-schema-22#ref-ISO3166).
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -309,18 +226,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -331,10 +244,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -345,58 +256,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           department:
-                            description: Name of the user's department
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -406,18 +295,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -428,10 +313,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -442,58 +325,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           displayName:
-                            description: Name of the user, suitable for display to end users
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -503,18 +364,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -525,10 +382,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -539,58 +394,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           division:
-                            description: Name of the user's division
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -600,18 +433,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -622,10 +451,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -636,58 +463,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           email:
-                            description: Primary email address of the user. This property is formatted according to [RFC 5322 Section 3.2.3](https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3).
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -697,18 +502,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -719,10 +520,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -733,58 +532,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           employeeNumber:
-                            description: Organization or company assigned unique identifier for the user
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -794,18 +571,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -816,10 +589,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -830,58 +601,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           firstName:
-                            description: Given name of the user (`givenName`)
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -891,18 +640,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -913,10 +658,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -927,58 +670,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           honorificPrefix:
-                            description: Honorific prefix(es) of the user or title in most Western languages
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -988,18 +709,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -1010,10 +727,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -1024,58 +739,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           honorificSuffix:
-                            description: Honorific suffix(es) of the user
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -1085,18 +778,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -1107,10 +796,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -1121,58 +808,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           lastName:
-                            description: Family name of the user (`familyName`)
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -1182,18 +847,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -1204,10 +865,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -1218,61 +877,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           locale:
-                            description: 'User''s default location for purposes of localizing items such as currency, date time format, numerical representations, and so on.
-
-
-                              A locale value is a concatenation of the ISO 639-1 two-letter language code, an underscore, and the ISO 3166-1 two-letter country code. For example: `en_US` specifies the language English and country US. This value is `en_US` by default.'
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -1282,18 +916,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -1304,10 +934,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -1318,61 +946,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           login:
-                            description: 'Unique identifier for the user (`userName`)
-
-
-                              The login property is validated according to its pattern attribute, which is a string. By default, the attribute is null. When the attribute is null, the username is required to be formatted as an email address as defined by [RFC 6531 Section 3.3](http://tools.ietf.org/html/rfc6531#section-3.3). The pattern can be set through the API to one of the follo'
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -1382,18 +985,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -1404,10 +1003,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -1418,58 +1015,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           manager:
-                            description: The `displayName` of the user's manager
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -1479,18 +1054,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -1501,10 +1072,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -1515,58 +1084,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           managerId:
-                            description: The `id` of the user's manager
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -1576,18 +1123,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -1598,10 +1141,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -1612,58 +1153,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           middleName:
-                            description: Middle name(s) of the user
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -1673,18 +1192,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -1695,10 +1210,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -1709,58 +1222,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           mobilePhone:
-                            description: Mobile phone number of the user
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -1770,18 +1261,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -1792,10 +1279,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -1806,58 +1291,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           nickName:
-                            description: Casual way to address the user in real life
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -1867,18 +1330,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -1889,10 +1348,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -1903,58 +1360,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           organization:
-                            description: Name of the user's organization
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -1964,18 +1399,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -1986,10 +1417,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -2000,58 +1429,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           postalAddress:
-                            description: Mailing address component of the user's address
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -2061,18 +1468,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -2083,10 +1486,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -2097,58 +1498,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           preferredLanguage:
-                            description: User's preferred written or spoken languages. This property is formatted according to [RFC 7231 Section 5.3.5](https://tools.ietf.org/html/rfc7231#section-5.3.5).
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -2158,18 +1537,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -2180,10 +1555,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -2194,58 +1567,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           primaryPhone:
-                            description: Primary phone number of the user, such as home number
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -2255,18 +1606,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -2277,10 +1624,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -2291,58 +1636,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           profileUrl:
-                            description: URL of the user's online profile (for example, a web page.) This property is formatted according to the [Relative Uniform Resource Locators specification](https://tools.ietf.org/html/draft-ietf-scim-core-schema-22#ref-ISO3166).
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -2352,18 +1675,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -2374,10 +1693,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -2388,58 +1705,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           secondEmail:
-                            description: Secondary email address of the user typically used for account recovery. This property is formatted according to [RFC 5322 Section 3.2.3](https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3).
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -2449,18 +1744,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -2471,10 +1762,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -2485,58 +1774,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           state:
-                            description: State or region component of the user's address (`region`)
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -2546,18 +1813,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -2568,10 +1831,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -2582,58 +1843,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           streetAddress:
-                            description: Full street address component of the user's address
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -2643,18 +1882,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -2665,10 +1900,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -2679,58 +1912,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           timezone:
-                            description: User's time zone. This property is formatted according to the [IANA Time Zone database format](https://tools.ietf.org/html/rfc6557).
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -2740,18 +1951,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -2762,10 +1969,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -2776,58 +1981,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           title:
-                            description: User's title, such as "Vice President"
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -2837,18 +2020,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -2859,10 +2038,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -2873,61 +2050,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           userType:
-                            description: 'Used to describe the organization to the user relationship such as "Employee" or "Contractor".
-
-
-                              **Note:** The `userType` field is an arbitrary string value and isn''t related to the newer [User Types](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/UserType/) feature.'
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -2937,18 +2089,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -2959,10 +2107,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -2973,58 +2119,36 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                           zipCode:
-                            description: ZIP code or postal code component of the user's address (`postalCode`)
                             type: object
                             properties:
                               default:
-                                description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                                 x-kubernetes-preserve-unknown-fields: true
                               description:
-                                description: Description of the property
                                 type: string
                               enum:
-                                description: 'Enumerated value of the property.
-
-
-                                  The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                                 nullable: true
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               externalName:
-                                description: 'Name of the property as it exists in an external application
-
-
-                                  **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                  included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                  `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                                 type: string
                               externalNamespace:
-                                description: Namespace from the external application
                                 type: string
                               format:
-                                description: Identifies the type of data represented by the string
                                 type: string
                               master:
-                                description: Identifies where the property is mastered
                                 type: object
                                 properties:
                                   priority:
@@ -3034,18 +2158,14 @@ spec:
                                   type:
                                     type: string
                               maxLength:
-                                description: Maximum character length of a string property
                                 nullable: true
                                 type: integer
                               minLength:
-                                description: Minimum character length of a string property
                                 nullable: true
                                 type: integer
                               mutability:
-                                description: Defines the mutability of the property
                                 type: string
                               oneOf:
-                                description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                                 nullable: true
                                 type: array
                                 items:
@@ -3056,10 +2176,8 @@ spec:
                                     title:
                                       x-kubernetes-preserve-unknown-fields: true
                               pattern:
-                                description: For `string` property types, specifies the regular expression used to validate the property
                                 type: string
                               permissions:
-                                description: Access control permissions for the property
                                 nullable: true
                                 type: array
                                 items:
@@ -3070,64 +2188,41 @@ spec:
                                     principal:
                                       x-kubernetes-preserve-unknown-fields: true
                               required:
-                                description: Determines whether the property is required
                                 nullable: true
                                 type: boolean
                               scope:
                                 type: string
                               title:
-                                description: User-defined display name for the property
                                 type: string
                               type:
-                                description: Type of property
                                 type: string
                               unique:
-                                description: Determines whether property values must be unique
                                 nullable: true
                                 type: boolean
                   custom:
-                    description: "All custom profile properties are defined in a profile subschema with the resolution scope `#custom`.\n\n> **Notes:** \n> * When you refer to custom profile attributes that differ only by case, name collisions occur. This includes naming custom profile attributes the same as base profile attributes, for example, `firstName` and `FirstName`.\n> * Certain attributes are reserved and can't be used for cu"
                     type: object
                     properties:
                       properties:
-                        description: The `#custom` object properties
                         type: object
                         additionalProperties:
                           type: object
                           properties:
                             default:
-                              description: If specified, assigns the value as the default value for the custom attribute. This is a nullable property. If you don't specify a value for this custom attribute during user creation or update, the `default` is used instead of setting the value to `null` or empty.
                               x-kubernetes-preserve-unknown-fields: true
                             description:
-                              description: Description of the property
                               type: string
                             enum:
-                              description: 'Enumerated value of the property.
-
-
-                                The value of the property is limited to one of the values specified in the enum definition. The list of values for the enum must consist of unique elements.'
                               nullable: true
                               type: array
                               items:
                                 x-kubernetes-preserve-unknown-fields: true
                             externalName:
-                              description: 'Name of the property as it exists in an external application
-
-
-                                **NOTE**: When you add a custom property, only Identity Provider app user schemas require `externalName` to be
-
-                                included in the request body. If an existing custom Identity Provider app user schema property has an empty
-
-                                `externalName`, requests aren''t allowed to update other properties until the `externalName` is defined.'
                               type: string
                             externalNamespace:
-                              description: Namespace from the external application
                               type: string
                             format:
-                              description: Identifies the type of data represented by the string
                               type: string
                             master:
-                              description: Identifies where the property is mastered
                               type: object
                               properties:
                                 priority:
@@ -3137,18 +2232,14 @@ spec:
                                 type:
                                   type: string
                             maxLength:
-                              description: Maximum character length of a string property
                               nullable: true
                               type: integer
                             minLength:
-                              description: Minimum character length of a string property
                               nullable: true
                               type: integer
                             mutability:
-                              description: Defines the mutability of the property
                               type: string
                             oneOf:
-                              description: "Non-empty array of valid JSON schemas.\n\nThe `oneOf` key is only supported in conjunction with `enum` and provides a mechanism to return a display name for the `enum` value.<br>\nEach schema has the following format:\n\n```\n{\n  \"const\": \"enumValue\",\n  \"title\": \"display name\"\n}\n```\n\nWhen `enum` is used in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br>\nFor exam"
                               nullable: true
                               type: array
                               items:
@@ -3159,10 +2250,8 @@ spec:
                                   title:
                                     x-kubernetes-preserve-unknown-fields: true
                             pattern:
-                              description: For `string` property types, specifies the regular expression used to validate the property
                               type: string
                             permissions:
-                              description: Access control permissions for the property
                               nullable: true
                               type: array
                               items:
@@ -3173,23 +2262,18 @@ spec:
                                   principal:
                                     x-kubernetes-preserve-unknown-fields: true
                             required:
-                              description: Determines whether the property is required
                               nullable: true
                               type: boolean
                             scope:
                               type: string
                             title:
-                              description: User-defined display name for the property
                               type: string
                             type:
-                              description: Type of property
                               type: string
                             unique:
-                              description: Determines whether property values must be unique
                               nullable: true
                               type: boolean
               properties:
-                description: User Object Properties
                 type: object
                 properties:
                   profile:
@@ -3203,7 +2287,6 @@ spec:
                             $ref:
                               type: string
               title:
-                description: User-defined display name for the schema
                 type: string
               connectionRef:
                 type: object

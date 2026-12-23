@@ -55,134 +55,88 @@ spec:
                 type: string
                 description: Fills {featureName} in /api/v1/apps/{appId}/features/{featureName}.
               create:
-                description: 'Determines whether Okta assigns a new app account to each user managed by Okta.
-
-
-                  Okta doesn''t create a new account if it detects that the username specified in Okta already exists in the app.
-
-                  The user''s Okta username is assigned by default.
-
-                  '
                 type: object
                 properties:
                   lifecycleCreate:
-                    description: Determines whether to update a user in the app when a user in Okta is updated
                     type: object
                     properties:
                       status:
-                        description: Setting status
                         type: string
               update:
-                description: Determines whether updates to a user's profile are pushed to the app
                 type: object
                 properties:
                   lifecycleDeactivate:
-                    description: Determines whether deprovisioning occurs when the app is unassigned
                     type: object
                     properties:
                       status:
-                        description: Setting status
                         type: string
                   password:
-                    description: Determines whether Okta creates and pushes a password in the app for each assigned user
                     type: object
                     properties:
                       change:
-                        description: Determines whether a change in a user's password also updates the user's password in the app
                         type: string
                       seed:
-                        description: Determines whether the generated password is the user's Okta password or a randomly generated password
                         type: string
                       status:
-                        description: Setting status
                         type: string
                   profile:
-                    description: 'This setting determines whether a user in the app gets updated when they''re updated in Okta.
-
-
-                      If enabled, Okta updates a user''s attributes in the app when the app is assigned.
-
-                      Future changes made to the Okta user''s profile automatically overwrite the corresponding attribute value in the app.
-
-                      '
                     type: object
                     properties:
                       status:
-                        description: Setting status
                         type: string
               importRules:
-                description: Defines user import rules
                 type: object
                 properties:
                   userCreateAndMatch:
-                    description: Rules for matching and creating users
                     type: object
                     properties:
                       allowPartialMatch:
-                        description: Allows user import upon partial matching. Partial matching occurs when the first and last names of an imported user match those of an existing Okta user, even if the username or email attributes don't match.
                         type: boolean
                       autoActivateNewUsers:
-                        description: If set to `true`, imported new users are automatically activated.
                         type: boolean
                       autoConfirmExactMatch:
-                        description: If set to `true`, exact-matched users are automatically confirmed on activation. If set to `false`, exact-matched users need to be confirmed manually.
                         type: boolean
                       autoConfirmNewUsers:
-                        description: If set to `true`, imported new users are automatically confirmed on activation. This doesn't apply to imported users that already exist in Okta.
                         type: boolean
                       autoConfirmPartialMatch:
-                        description: If set to `true`, partially matched users are automatically confirmed on activation. If set to `false`, partially matched users need to be confirmed manually.
                         type: boolean
                       exactMatchCriteria:
-                        description: Determines the attribute to match users
                         type: string
                         enum:
                         - EMAIL
                         - USERNAME
               importSettings:
-                description: Defines import settings
                 type: object
                 properties:
                   schedule:
-                    description: Import schedule configuration
                     type: object
                     properties:
                       fullImport:
-                        description: Determines the full import schedule
                         type: object
                         properties:
                           expression:
-                            description: The import schedule in UNIX cron format
                             type: string
                           timezone:
-                            description: The import schedule time zone in Internet Assigned Numbers Authority (IANA) time zone name format
                             type: string
                         required:
                         - expression
                       incrementalImport:
-                        description: Determines the incremental import schedule
                         type: object
                         properties:
                           expression:
-                            description: The import schedule in UNIX cron format
                             type: string
                           timezone:
-                            description: The import schedule time zone in Internet Assigned Numbers Authority (IANA) time zone name format
                             type: string
                         required:
                         - expression
                       status:
-                        description: Setting status
                         type: string
                   username:
-                    description: Determines the Okta username for the imported user
                     type: object
                     properties:
                       userNameExpression:
-                        description: For `usernameFormat=CUSTOM`, specifies the Okta Expression Language statement for a username format that imported users use to sign in to Okta
                         type: string
                       usernameFormat:
-                        description: Determines the username format when users sign in to Okta
                         type: string
                         enum:
                         - EMAIL

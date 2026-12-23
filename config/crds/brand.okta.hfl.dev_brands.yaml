@@ -49,10 +49,6 @@ spec:
             type: object
             properties:
               name:
-                description: 'The name of the brand
-
-
-                  > **Note:** You can''t use the reserved `DRAPP_DOMAIN_BRAND` name.'
                 type: string
               connectionRef:
                 type: object

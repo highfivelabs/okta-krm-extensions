@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               name:
-                description: Display name of the push provider
                 type: string
               providerType:
                 type: string
@@ -57,19 +56,14 @@ spec:
                 type: object
                 properties:
                   fileName:
-                    description: (Optional) File name for Admin Console display
                     type: string
                   keyId:
-                    description: 10-character Key ID obtained from the Apple developer account
                     type: string
                   teamId:
-                    description: 10-character Team ID used to develop the iOS app
                     type: string
                   tokenSigningKey:
-                    description: APNs private authentication token signing key
                     type: string
                   serviceAccountJson:
-                    description: JSON containing the private service account key and service account details. See [Creating and managing service account keys](https://cloud.google.com/iam/docs/creating-managing-service-account-keys) for more information on creating service account keys in JSON.
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
               connectionRef:

@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {groupId} in /api/v1/groups/{groupId}/owners/{ownerId}.
               id:
-                description: The `id` of the group owner
                 type: string
               type:
-                description: The entity type of the owner
                 type: string
               connectionRef:
                 type: object

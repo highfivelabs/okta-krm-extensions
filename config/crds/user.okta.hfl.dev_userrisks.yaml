@@ -52,14 +52,12 @@ spec:
                 type: string
                 description: Fills {userId} in /api/v1/users/{userId}/risk.
               riskLevel:
-                description: The risk level associated with the user
                 type: string
                 enum:
                 - HIGH
                 - MEDIUM
                 - LOW
               riskReason:
-                description: The reason for the risk change. If not provided, the reason defaults to `override.by.admin`. Only alphanumeric characters, spaces, hyphens, commas, and periods are allowed.
                 type: string
               connectionRef:
                 type: object

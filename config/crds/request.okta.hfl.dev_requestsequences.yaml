@@ -53,7 +53,7 @@ spec:
               sequenceId:
                 type: string
               status:
-                description: DELETED deletes the sequence (DELETE /governance/api/v2/request-sequences/{sequenceId}); deleting the object does too.
+                description: "The state to put it in, by its call (DELETED: DELETE /governance/api/v2/request-sequences/{sequenceId}); deleting the object sets DELETED."
                 type: string
                 enum:
                 - DELETED

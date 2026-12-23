@@ -52,18 +52,14 @@ spec:
                 type: string
                 description: Fills {identitySourceId} in /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId}.
               externalId:
-                description: The external ID of the identity source group to be created
                 type: string
               profile:
-                description: Contains a set of external group attributes and their values that are mapped to Okta standard properties. See the group [`profile` object](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Group/#tag/Group/operation/getGroup!c=200&path=profile&t=response) and Declaration of a Custom Identity Source Schema in [Using anything as a source](https://help.okta.com/okta_help.htm?
                 type: object
                 properties:
                   description:
-                    description: Description of the group
                     nullable: true
                     type: string
                   displayName:
-                    description: Name of the group
                     type: string
               connectionRef:
                 type: object

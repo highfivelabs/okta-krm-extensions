@@ -52,30 +52,15 @@ spec:
                 type: string
                 description: Fills {entryId} in /governance/api/v2/my/catalogs/default/entries/{entryId}/requests/{requestId}.
               requesterFieldValues:
-                description: 'The requester input fields required by the approval system.
-
-
-                  **Note:** The fields required are determined by the approval system.
-
-
-                  For the Okta approval system, the required fields are defined in the approval sequence. Ensure that the requester
-
-                  input fields match up with this definition to avoid request approval flow failure.
-
-
-                  For external approval systems, the requester input fields are for recor'
                 type: array
                 items:
                   type: object
                   properties:
                     id:
-                      description: "The ID of a `requesterField`.\n\nFor `OKTA` request approval, this is typically the ID of an input field defined in an approval sequence.\n\nFor `EXTERNAL` request approval, this is the ID of an input field relevant to the external approval system.\n\nThe following are reserved identifiers:\n- `ACCESS_DURATION`: An identifier used to specify the duration of the access being requested. (**Note:**\n  This i"
                       type: string
                     label:
-                      description: A human-readable description of `requesterField`. It's used for display purposes and is optional
                       type: string
                     type:
-                      description: Type of value for the requester field.
                       type: string
                       enum:
                       - TEXT
@@ -85,18 +70,10 @@ spec:
                       - DURATION
                       - OKTA_USER_ID
                     value:
-                      description: "The value of `requesterField`, which depends on the type of the field:\n- `TEXT`: A multi-line string\n- `SELECT`: An option predefined by the approval system\n- `ISO_DATE`: An ISO formatted date string. for example, `2022-05-05T14:15:22Z`\n- `DURATION`: An ISO format duration expression with a maximum length of 5 characters. For example,\n  `P1D` indicates a duration of one day.\n- `OKTA_USER_ID`: Okta"
                       type: string
                     values:
-                      description: 'The values of `requesterField` with the type `MULTISELECT`.
-
-
-                        If the field type is `MULTISELECT`, this property is required.
-
-                        '
                       type: array
                       items:
-                        description: The value of a select option
                         type: string
                   required:
                   - id

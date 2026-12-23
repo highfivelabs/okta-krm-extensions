@@ -53,7 +53,6 @@ spec:
               domain:
                 type: string
               validationSubdomain:
-                description: Subdomain for the email sender's custom mail domain. Specify your subdomain when you configure a custom mail domain.
                 type: string
               displayName:
                 type: string

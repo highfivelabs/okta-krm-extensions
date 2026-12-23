@@ -49,13 +49,10 @@ spec:
             type: object
             properties:
               description:
-                description: Description of the role
                 type: string
               label:
-                description: Unique label for the role
                 type: string
               permissions:
-                description: Array of permissions that the role grants. See [Permissions](/openapi/okta-management/guides/permissions).
                 type: array
                 items:
                   type: string

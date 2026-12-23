@@ -52,49 +52,25 @@ spec:
                 type: string
                 description: Fills {appId} in /api/v1/apps/{appId}/users/{userId}.
               created:
-                description: Timestamp when the object was created
                 type: string
               credentials:
-                description: 'Specifies a user''s credentials for the app.
-
-                  This parameter can be omitted for apps with [sign-on mode](/openapi/okta-management/management/application/getapplication#application/getapplication/t=response&c=200&path=&d=0/signonmode) (`signOnMode`) or [authentication schemes](/openapi/okta-management/management/application/getapplication#application/getapplication/t=response&c=200&path=&d=0/credenti'
                 type: object
                 properties:
                   password:
-                    description: The user's password. This is a write-only property. An empty `password` object is returned to indicate that a password value exists.
                     type: object
                     properties:
                       value:
-                        description: Password value
                         type: string
                   userName:
-                    description: 'The user''s username in the app
-
-
-                      > **Note:** The [userNameTemplate](/openapi/okta-management/management/tags/application/other/createapplication#application/createapplication/t=response&c=200&path=&d=0/credentials/usernametemplate) in the application object defines the default username generated when a user is assigned to that app.
-
-                      > If you attempt to assign a username or password to an app with an'
                     type: string
               id:
-                description: Unique identifier for the Okta user
                 type: string
               lastUpdated:
-                description: Timestamp when the object was last updated
                 type: string
               profile:
-                description: 'Specifies the default and custom profile properties for a user.
-
-                  Properties that are visible in the Admin Console for an app assignment can also be assigned through the API.
-
-                  Some properties are reference properties that are imported from the target app and can''t be configured.
-
-                  See [profile](/openapi/okta-management/management/user/getuser#user/getuser/t=response&c=200&path=profile).
-
-                  '
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               scope:
-                description: Indicates if the assignment is direct (`USER`) or by group membership (`GROUP`). If not specified, Okta tries to determine the scope based on the assignment type.
                 type: string
                 enum:
                 - USER
