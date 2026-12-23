@@ -3359,6 +3359,303 @@ kinds:
     lastUpdated: '2000-01-01T00:00:00Z'
     lastUpdatedBy: example-lastUpdatedBy
   readiness: live
+- kind: AppFirstPartySettings
+  group: app.okta.hfl.dev
+  version: v1alpha1
+  plural: appfirstpartysettingses
+  shape: settings
+  read:
+    method: GET
+    path: /api/v1/first-party-app-settings/{appName}
+  update:
+    method: PUT
+    path: /api/v1/first-party-app-settings/{appName}
+  params:
+  - name: appName
+    field: appname
+  terraform: []
+  sample:
+    appname: example-appName
+    sessionIdleTimeoutMinutes: 15
+    sessionMaxLifetimeMinutes: 720
+  readiness: fake
+- kind: AppJsonWebKey
+  group: app.okta.hfl.dev
+  version: v1alpha1
+  plural: appjsonwebkeys
+  shape: crud
+  create:
+    method: POST
+    path: /api/v1/apps/{appId}/credentials/jwks
+  read:
+    method: GET
+    path: /api/v1/apps/{appId}/credentials/jwks/{keyId}
+  delete:
+    method: DELETE
+    path: /api/v1/apps/{appId}/credentials/jwks/{keyId}
+  beforeDelete:
+  - method: POST
+    path: /api/v1/apps/{appId}/credentials/jwks/{keyId}/lifecycle/deactivate
+  params:
+  - name: appId
+    field: appid
+  id:
+    param: keyId
+    from: id
+  writeOnly:
+  - alg
+  terraform: []
+  sample:
+    appid: example-appId
+    kid: example-key
+    kty: RSA
+    use: sig
+    alg: RS256
+    e: AQAB
+    "n": example-modulus
+    status: ACTIVE
+  serverFields:
+    _links: {}
+    created: '2023-02-21T20:08:24.000Z'
+    lastUpdated: '2023-02-21T20:08:24.000Z'
+  readiness: fake
+- kind: BreachedCredentialProtectionConfiguration
+  group: breached.okta.hfl.dev
+  version: v1alpha1
+  plural: breachedcredentialprotectionconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /api/v1/breached-credential-protection/configuration
+  update:
+    method: PUT
+    path: /api/v1/breached-credential-protection/configuration
+  terraform: []
+  sample:
+    detectionMethod: ENHANCED
+  serverFields:
+    _links: {}
+  readiness: fake
+- kind: CustomizedErrorPage
+  group: customized.okta.hfl.dev
+  version: v1alpha1
+  plural: customizederrorpages
+  shape: upsert
+  read:
+    method: GET
+    path: /api/v1/brands/{brandId}/pages/error/customized
+  update:
+    method: PUT
+    path: /api/v1/brands/{brandId}/pages/error/customized
+  delete:
+    method: DELETE
+    path: /api/v1/brands/{brandId}/pages/error/customized
+  params:
+  - name: brandId
+    field: brandid
+  terraform: []
+  sample:
+    brandid: example-brandId
+    pageContent: <!DOCTYPE html><html><body>{{errorSummary}}</body></html>
+  readiness: fake
+- kind: CustomizedSignOutPage
+  group: customized.okta.hfl.dev
+  version: v1alpha1
+  plural: customizedsignoutpages
+  shape: settings
+  read:
+    method: GET
+    path: /api/v1/brands/{brandId}/pages/sign-out/customized
+  update:
+    method: PUT
+    path: /api/v1/brands/{brandId}/pages/sign-out/customized
+  params:
+  - name: brandId
+    field: brandid
+  terraform: []
+  sample:
+    brandid: example-brandId
+    type: EXTERNALLY_HOSTED
+    url: https://www.example.com/signed-out
+  readiness: fake
+- kind: DevicePostureCheck
+  group: device.okta.hfl.dev
+  version: v1alpha1
+  plural: deviceposturechecks
+  shape: crud
+  create:
+    method: POST
+    path: /api/v1/device-posture-checks
+  read:
+    method: GET
+    path: /api/v1/device-posture-checks/{postureCheckId}
+  update:
+    method: PUT
+    path: /api/v1/device-posture-checks/{postureCheckId}
+  delete:
+    method: DELETE
+    path: /api/v1/device-posture-checks/{postureCheckId}
+  id:
+    param: postureCheckId
+    from: id
+  terraform: []
+  sample:
+    name: example-firewall-check
+    platform: MACOS
+    type: CUSTOM
+    variableName: exampleFirewall
+    query: SELECT CASE WHEN global_state = 0 THEN 0 ELSE 1 END AS firewall_enabled FROM alf;
+  serverFields:
+    _links: {}
+    createdBy: 00u217pyf72CdUrBt1c5
+    createdDate: '2019-10-02T18:03:07.000Z'
+    lastUpdate: '2019-10-02T18:03:07.000Z'
+    lastUpdatedBy: 00u217pyf72CdUrBt1c5
+  readiness: fake
+- kind: OrgClientPrivilegesSetting
+  group: org.okta.hfl.dev
+  version: v1alpha1
+  plural: orgclientprivilegessettings
+  shape: settings
+  read:
+    method: GET
+    path: /api/v1/org/settings/clientPrivilegesSetting
+  update:
+    method: PUT
+    path: /api/v1/org/settings/clientPrivilegesSetting
+  terraform: []
+  sample:
+    clientPrivilegesSetting: false
+  readiness: fake
+- kind: OrgContact
+  group: org.okta.hfl.dev
+  version: v1alpha1
+  plural: orgcontacts
+  shape: settings
+  read:
+    method: GET
+    path: /api/v1/org/contacts/{contactType}
+  update:
+    method: PUT
+    path: /api/v1/org/contacts/{contactType}
+  params:
+  - name: contactType
+    field: contacttype
+  terraform: []
+  sample:
+    contacttype: example-contactType
+    userId: example-user-id
+  serverFields:
+    _links: {}
+  readiness: fake
+- kind: PolicyMapping
+  group: policy.okta.hfl.dev
+  version: v1alpha1
+  plural: policymappings
+  shape: crud
+  create:
+    method: POST
+    path: /api/v1/policies/{policyId}/mappings
+  read:
+    method: GET
+    path: /api/v1/policies/{policyId}/mappings/{mappingId}
+  delete:
+    method: DELETE
+    path: /api/v1/policies/{policyId}/mappings/{mappingId}
+  params:
+  - name: policyId
+    field: policyid
+  id:
+    param: mappingId
+    from: id
+  writeOnly:
+  - resourceId
+  - resourceType
+  terraform: []
+  sample:
+    policyid: example-policyId
+    resourceId: example-policy-id
+    resourceType: ACCESS_POLICY
+  serverFields:
+    _links: {}
+  readiness: fake
+- kind: ResourceSetResource
+  group: resource.okta.hfl.dev
+  version: v1alpha1
+  plural: resourcesetresources
+  shape: crud
+  create:
+    method: POST
+    path: /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/resources
+  read:
+    method: GET
+    path: /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/resources/{resourceId}
+  update:
+    method: PUT
+    path: /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/resources/{resourceId}
+  delete:
+    method: DELETE
+    path: /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/resources/{resourceId}
+  params:
+  - name: resourceSetIdOrLabel
+    field: resourcesetidorlabel
+  id:
+    param: resourceId
+    from: id
+  writeOnly:
+  - resourceOrnOrUrl
+  createOnly:
+  - resourceOrnOrUrl
+  terraform: []
+  sample:
+    resourcesetidorlabel: example-resourceSetIdOrLabel
+    conditions:
+      Exclude:
+        okta:ORN:
+        - orn:okta:idp:exampleOrg:apps:exampleApp
+    resourceOrnOrUrl: orn:okta:idp:exampleOrg:apps
+  serverFields:
+    _links: {}
+    created: '2000-01-01T00:00:00Z'
+    lastUpdated: '2000-01-01T00:00:00Z'
+    orn: example-orn
+  readiness: fake
+- kind: RolePermission
+  group: role.okta.hfl.dev
+  version: v1alpha1
+  plural: rolepermissions
+  shape: upsert
+  create:
+    method: POST
+    path: /api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}
+  read:
+    method: GET
+    path: /api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}
+  update:
+    method: PUT
+    path: /api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}
+  delete:
+    method: DELETE
+    path: /api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}
+  params:
+  - name: roleIdOrLabel
+    field: roleidorlabel
+  - name: permissionType
+    field: permissiontype
+  terraform: []
+  sample:
+    roleidorlabel: example-roleIdOrLabel
+    permissiontype: example-permissionType
+    conditions:
+      include:
+        okta:ResourceAttribute/User/Profile:
+        - city
+  serverFields:
+    _links: {}
+    created: '2000-01-01T00:00:00Z'
+    label: okta.users.read
+    lastUpdated: '2000-01-01T00:00:00Z'
+  readiness: fake
 - kind: AppSamlAppSettings
   group: app.okta.hfl.dev
   version: v1alpha1
@@ -3409,6 +3706,38 @@ kinds:
   sample:
     appId: example-app-id
     tokenId: example-token-id
+  readiness: fake
+- kind: AttackProtectionAuthenticatorSettings
+  group: attack.okta.hfl.dev
+  version: v1alpha1
+  plural: attackprotectionauthenticatorsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /attack-protection/api/v1/authenticator-settings
+    envelope: '0'
+  update:
+    method: PUT
+    path: /attack-protection/api/v1/authenticator-settings
+  terraform: []
+  sample:
+    verifyKnowledgeSecondWhen2faRequired: true
+  readiness: fake
+- kind: AttackProtectionUserLockoutSettings
+  group: attack.okta.hfl.dev
+  version: v1alpha1
+  plural: attackprotectionuserlockoutsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /attack-protection/api/v1/user-lockout-settings
+    envelope: '0'
+  update:
+    method: PUT
+    path: /attack-protection/api/v1/user-lockout-settings
+  terraform: []
+  sample:
+    preventBruteForceLockoutFromUnknownDevices: true
   readiness: fake
 - kind: DomainCertificate
   group: domain.okta.hfl.dev

@@ -45,6 +45,46 @@ hardBlocks:
     and groups, start the import), which then ends; Okta keeps nothing to
     read back or delete.
 overrides:
+  # A condition's values are lists of names; the spec calls each an object.
+  anyValue:
+    /api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}: [conditions.include, conditions.exclude]
+  # API resources no Terraform type manages (hack/gen/api-kinds.patch).
+  apiKinds:
+    /api/v1/brands/{brandId}/pages/error/customized: CustomizedErrorPage
+    /api/v1/brands/{brandId}/pages/sign-out/customized: CustomizedSignOutPage
+    /api/v1/breached-credential-protection/configuration: BreachedCredentialProtectionConfiguration
+    /api/v1/device-posture-checks/{postureCheckId}: DevicePostureCheck
+    /api/v1/first-party-app-settings/{appName}: AppFirstPartySettings
+    /api/v1/org/contacts/{contactType}: OrgContact
+    /api/v1/org/settings/clientPrivilegesSetting: OrgClientPrivilegesSetting
+    /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/resources/{resourceId}: ResourceSetResource
+    /api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}: RolePermission
+    /api/v1/apps/{appId}/credentials/jwks/{keyId}: AppJsonWebKey
+    /api/v1/policies/{policyId}/mappings/{mappingId}: PolicyMapping
+  apiSamples:
+    /api/v1/brands/{brandId}/pages/error/customized: {pageContent: "<!DOCTYPE html><html><body>{{errorSummary}}</body></html>"}
+    /api/v1/brands/{brandId}/pages/sign-out/customized: {type: EXTERNALLY_HOSTED, url: "https://www.example.com/signed-out"}
+    /api/v1/breached-credential-protection/configuration: {detectionMethod: ENHANCED}
+    /api/v1/device-posture-checks/{postureCheckId}:
+      name: example-firewall-check
+      platform: MACOS
+      type: CUSTOM
+      variableName: exampleFirewall
+      query: "SELECT CASE WHEN global_state = 0 THEN 0 ELSE 1 END AS firewall_enabled FROM alf;"
+    /api/v1/first-party-app-settings/{appName}: {sessionIdleTimeoutMinutes: 15, sessionMaxLifetimeMinutes: 720}
+    /api/v1/org/contacts/{contactType}: {userId: example-user-id}
+    /api/v1/policies/{policyId}/mappings/{mappingId}: {resourceId: example-policy-id, resourceType: ACCESS_POLICY}
+    /api/v1/org/settings/clientPrivilegesSetting: {clientPrivilegesSetting: false}
+    /api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}:
+      conditions: {include: {"okta:ResourceAttribute/User/Profile": [city]}}
+    /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/resources/{resourceId}:
+      resourceOrnOrUrl: "orn:okta:idp:exampleOrg:apps"
+      conditions: {Exclude: {"okta:ORN": ["orn:okta:idp:exampleOrg:apps:exampleApp"]}}
+    /api/v1/apps/{appId}/credentials/jwks/{keyId}: {kid: example-key, kty: RSA, use: sig, alg: RS256, e: AQAB, n: example-modulus, status: ACTIVE}
+  # A custom role's permission is made by a POST to its own path and replaced
+  # by a PUT there.
+  creates:
+    /api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}: {path: "/api/v1/iam/roles/{roleIdOrLabel}/permissions/{permissionType}"}
   # An app's redirect URIs, each its own object: one value in the OIDC app's
   # settings.oauthClient lists, which Okta writes only with the whole app
   # (PUT /api/v1/apps/{appId}). Terraform's okta_app_oauth_redirect_uri and
@@ -225,6 +265,7 @@ overrides:
     /governance/api/v2/my/catalogs/default/entries/{entryId}/requests/{requestId}: "An access request cannot be deleted: Okta resolves it (approved, denied or expired)."
   # Okta deletes these only once deactivated (what the live run found).
   beforeDelete:
+    /api/v1/apps/{appId}/credentials/jwks/{keyId}: [{method: POST, path: "/api/v1/apps/{appId}/credentials/jwks/{keyId}/lifecycle/deactivate"}]
     /api/v1/apps/{appId}: [{method: POST, path: "/api/v1/apps/{appId}/lifecycle/deactivate"}]
     /api/v1/authorizationServers/{authServerId}: [{method: POST, path: "/api/v1/authorizationServers/{authServerId}/lifecycle/deactivate"}]
     /api/v1/behaviors/{behaviorId}: [{method: POST, path: "/api/v1/behaviors/{behaviorId}/lifecycle/deactivate"}]
@@ -241,6 +282,10 @@ overrides:
     /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/bindings/{roleIdOrLabel}: "{role}"
   # Never read back.
   writeOnly:
+    # Read as links to the two policies, not as it was asked for.
+    /api/v1/policies/{policyId}/mappings/{mappingId}: [resourceId, resourceType]
+    # A resource set's resource is read as its ORN, never as it was named.
+    /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/resources/{resourceId}: [resourceOrnOrUrl]
     /api/v1/captchas/{captchaId}: [secretKey]
     /api/v1/email-servers/{emailServerId}: [password]
     /api/v1/push-providers/{pushProviderId}: [configuration.tokenSigningKey]
@@ -259,6 +304,7 @@ overrides:
   # Taken by the create only, never read back; the update refuses them
   # (400 E0000003).
   createOnly:
+    /api/v1/iam/resource-sets/{resourceSetIdOrLabel}/resources/{resourceId}: [resourceOrnOrUrl]
     /api/v1/iam/roles/{roleIdOrLabel}: [permissions]
     /api/v1/iam/resource-sets/{resourceSetIdOrLabel}: [resources]
     /api/v1/email-domains/{emailDomainId}: [brandId, domain]
@@ -397,3 +443,24 @@ overrides:
         ACTIVE: {method: POST, path: "/api/v1/authenticators/{authenticatorId}/lifecycle/activate"}
         INACTIVE: {method: POST, path: "/api/v1/authenticators/{authenticatorId}/lifecycle/deactivate"}
       delete: INACTIVE
+# What a schema can't say, in our own words (krm-rest-runtime's describe:).
+describe:
+  PolicyMapping:
+    spec.policyid: "The ID of the device signal collection policy."
+    spec.resourceId: "The ID of the app sign-in policy to map to it."
+    spec.resourceType: "ACCESS_POLICY, the only type Okta takes."
+  AppFirstPartySettings:
+    spec.appname: "The Okta app, for example admin-console."
+  OrgContact:
+    spec.contacttype: "BILLING or TECHNICAL."
+    spec.userId: "The ID of the user who is this contact."
+  RolePermission:
+    spec.permissiontype: "The permission, for example okta.users.read."
+  ResourceSetResource:
+    spec.resourceOrnOrUrl: "The resource to add, as an ORN or a REST API URL. Fixed once made."
+  AppJsonWebKey:
+    spec.status: "ACTIVE or INACTIVE, set when the key is added; it cannot be changed afterwards."
+  OrgClientPrivilegesSetting:
+    spec.clientPrivilegesSetting: "true gives each new public client app the Super Admin role."
+  BreachedCredentialProtectionConfiguration:
+    spec.detectionMethod: "STANDARD or ENHANCED."
